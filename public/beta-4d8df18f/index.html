@@ -398,6 +398,14 @@
     .ed .tools button{padding:8px 9px}
     .alpha .tile .g{font-size:34px}
   }
+  .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:18px auto 0;font-size:14px;color:var(--soft);opacity:0;transition:opacity .5s}
+  .stats.on{opacity:1}
+  .stats b{color:var(--ink,inherit);font-size:17px;font-variant-numeric:tabular-nums;margin-right:4px}
+  .stats a{color:inherit;text-decoration:none}
+  .stats a:hover b{color:var(--accent)}
+  .stats .sep{opacity:.4}
+  body.loaded .stats{display:none}
+  @media (max-width:520px){.stats .sep{display:none}.stats{gap:4px 14px}}
 </style>
 </head>
 <body>
@@ -425,6 +433,12 @@
     </div>
     <input type="file" id="file" accept=".ttf,.otf,.woff,.woff2,font/*">
   </label>
+
+  <div class="stats" id="stats" aria-live="polite">
+    <span>✨ <b data-k="fonts">0</b>фонт монгол болсон</span><span class="sep">·</span>
+    <span><b data-k="people">0</b>хүн ашигласан</span><span class="sep">·</span>
+    <a href="/fontsan/">Фонт санд <b data-k="lib">0</b>фонт</a>
+  </div>
 
   <div class="bar">
     <div class="file"><b id="fname"></b><span id="fmeta"></span></div>
@@ -5475,6 +5489,23 @@ def font_info(data):
     } finally { $('dl').disabled = false; }
   });
   bootFix();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('stats'); if(!box) return;
+  fetch('/api/stats').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.fonts) return;
+    box.classList.add('on');
+    var els=box.querySelectorAll('b[data-k]'), t0=performance.now(), dur=1200;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(t){
+      var k=still?1:Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      els.forEach(function(el){ el.textContent=Math.round((d[el.dataset.k]||0)*e).toLocaleString('en-US'); });
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }).catch(function(){});
 })();
 </script>
 </body>
