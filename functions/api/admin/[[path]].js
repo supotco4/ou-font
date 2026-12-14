@@ -7,7 +7,7 @@
 // POST /api/admin/action    {kind: font|comment|feedback, id, action: hide|show|delete}
 import { json, isAdmin } from "../../_lib/util.js";
 
-const TABLES = { font: "lib_fonts", comment: "lib_comments", feedback: "feedback", freply: "feedback_replies" };
+const TABLES = { font: "lib_fonts", comment: "lib_comments", feedback: "feedback", freply: "feedback_replies", wish: "font_wishes" };
 
 export async function onRequest({ request, env, params }) {
   if (!(await isAdmin(request, env))) return json({ ok: false, error: "forbidden" }, 403);
@@ -20,7 +20,23 @@ export async function onRequest({ request, env, params }) {
            FROM downloads GROUP BY d ORDER BY d DESC LIMIT 60`).all();
       const tot = await db.prepare("SELECT COUNT(*) AS n, COUNT(DISTINCT ip_hash) AS people FROM downloads").first();
       const lib = await db.prepare("SELECT COUNT(*) AS n FROM lib_fonts WHERE status = 'public'").first();
-      return json({ ok: true, days: days.results || [], total: tot, library: lib });
+      const vdays = await db.prepare(
+        `SELECT date(created_at, '+9 hours') AS d, COUNT(*) AS views, COUNT(DISTINCT ip_hash) AS visitors
+           FROM page_views GROUP BY d ORDER BY d DESC LIMIT 60`).all();
+      const refs = await db.prepare(
+        `SELECT COALESCE(ref, '(шууд / тодорхойгүй)') AS ref, COUNT(DISTINCT ip_hash) AS visitors
+           FROM page_views WHERE created_at > datetime('now', '-30 days') GROUP BY ref ORDER BY visitors DESC LIMIT 15`).all();
+      const pages = await db.prepare(
+        `SELECT CASE WHEN path LIKE '/fontsan/f/%' THEN '/fontsan/f/…' ELSE path END AS path, COUNT(*) AS views, COUNT(DISTINCT ip_hash) AS visitors
+           FROM page_views WHERE created_at > datetime('now', '-30 days') GROUP BY 1 ORDER BY visitors DESC LIMIT 15`).all();
+      const conv = await db.prepare(
+        `SELECT (SELECT COUNT(DISTINCT ip_hash) FROM page_views WHERE path = '/' AND created_at > datetime('now', '-30 days')) AS home,
+                (SELECT COUNT(DISTINCT p.ip_hash) FROM page_views p WHERE p.path = '/' AND p.created_at > datetime('now', '-30 days')
+                   AND EXISTS (SELECT 1 FROM downloads d WHERE d.ip_hash = p.ip_hash AND d.created_at > datetime('now', '-30 days'))) AS dl,
+                (SELECT ROUND(100.0 * SUM(mobile) / MAX(COUNT(*), 1)) FROM page_views WHERE created_at > datetime('now', '-30 days')) AS mobile,
+                (SELECT MIN(created_at) FROM page_views) AS since`).first();
+      return json({ ok: true, days: days.results || [], total: tot, library: lib,
+        visits: vdays.results || [], refs: refs.results || [], pages: pages.results || [], conv });
     }
     if (what === "fonts") {
       const { results } = await db.prepare(
@@ -34,6 +50,11 @@ export async function onRequest({ request, env, params }) {
         `SELECT c.id, c.font_id, c.created_at, c.nickname, c.message, c.kind, c.letters, c.status, c.fixed_by,
                 f.title AS font_title
            FROM lib_comments c LEFT JOIN lib_fonts f ON f.id = c.font_id ORDER BY c.id DESC LIMIT 500`).all();
+      return json({ ok: true, items: results || [] });
+    }
+    if (what === "wishes") {
+      const { results } = await db.prepare(
+        "SELECT id, created_at, name, note, nickname, votes, status, done, font_id, done_at FROM font_wishes ORDER BY done, votes DESC, id DESC LIMIT 500").all();
       return json({ ok: true, items: results || [] });
     }
     if (what === "feedback") {
@@ -80,7 +101,12 @@ export async function onRequest({ request, env, params }) {
         await db.prepare("UPDATE lib_fonts SET parent_id = NULL WHERE parent_id = ?").bind(id).run();
       }
       if (b.kind === "feedback") await db.prepare("DELETE FROM feedback_replies WHERE feedback_id = ?").bind(id).run();
+      if (b.kind === "wish") await db.prepare("DELETE FROM font_wish_votes WHERE wish_id = ?").bind(id).run();
       await db.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
+    } else if (b.kind === "wish" && (b.action === "done" || b.action === "undone")) {
+      const fid = parseInt(b.font_id, 10) || null;
+      if (b.action === "done") await db.prepare("UPDATE font_wishes SET done = 1, font_id = ?, done_at = datetime('now') WHERE id = ?").bind(fid, id).run();
+      else await db.prepare("UPDATE font_wishes SET done = 0, font_id = NULL, done_at = NULL WHERE id = ?").bind(id).run();
     } else if (b.action === "reply" && b.kind === "feedback") {
       await db.prepare("UPDATE feedback SET reply = ? WHERE id = ?").bind(String(b.text || "").slice(0, 1000) || null, id).run();
     } else return json({ ok: false, error: "bad_request" }, 400);

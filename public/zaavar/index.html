@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фонт суулгах заавар — Windows, Mac, Canva, Photoshop, Word | Өү</title>
+<meta name="description" content="Татсан монгол фонтоо Windows, Mac компьютер, Canva, Photoshop, Illustrator, Word, PowerPoint, Figma-д хэрхэн суулгах вэ? Алхам алхмаар заавар.">
+<link rel="canonical" href="https://ou-font.pages.dev/zaavar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Өү">
+<meta property="og:title" content="Фонт суулгах заавар — Өү">
+<meta property="og:description" content="Монгол фонтоо компьютер, Canva, Photoshop, Word-д суулгах алхам алхмаар заавар.">
+<meta property="og:url" content="https://ou-font.pages.dev/zaavar/">
+<meta property="og:image" content="https://ou-font.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Unbounded MN";src:url(/ou-unbounded-bold.woff) format("woff");font-weight:600 900;font-display:swap;unicode-range:U+04AE-04AF,U+04E8-04E9}
+  @font-face{font-family:"Unbounded MN";src:url(/ou-unbounded-medium.woff) format("woff");font-weight:100 599;font-display:swap;unicode-range:U+04AE-04AF,U+04E8-04E9}
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --ink:#111113; --soft:#6b6b72; --faint:#a1a1a8;
+    --line:rgba(17,17,19,.08); --line2:rgba(17,17,19,.14);
+    --accent:#2f54eb; --accent-ink:#fff; --tile:#fafaf8;
+    --shadow:0 1px 2px rgba(17,17,19,.04), 0 12px 40px -12px rgba(17,17,19,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d0d0f; --surface:#151518; --ink:#f3f3f5; --soft:#9d9da6; --faint:#6a6a73;
+      --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+      --accent:#7b93ff; --accent-ink:#0d0d0f; --tile:#1a1a1e;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 48px -16px rgba(0,0,0,.6); }
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg)}
+  body{color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:70vh;pointer-events:none;z-index:0;
+    background:radial-gradient(40% 50% at 25% 40%, rgba(47,84,235,.10), transparent 70%),
+               radial-gradient(35% 45% at 80% 30%, rgba(255,140,90,.08), transparent 70%);filter:blur(10px)}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:22px 24px 80px}
+  nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;
+    font:700 13px/1 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.04em}
+  nav .links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav .navlink{font-size:13px;color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap}
+  nav .navlink:hover{color:var(--ink);background:var(--surface)}
+  nav .navlink[aria-current=page]{color:var(--ink);background:var(--surface)}
+  .page-h{text-align:center;margin-bottom:34px}
+  h1{font:700 clamp(32px,5vw,50px)/1.04 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.045em;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{color:var(--soft);font-size:16px;max-width:580px;margin:0 auto}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
+  .card .top{display:flex;align-items:flex-start;gap:14px;padding:24px 26px 0;flex-wrap:wrap}
+  .card .t{flex:1;min-width:220px}
+  .card .t p{color:var(--soft);font-size:13.5px;margin-top:4px}
+  .card .t p a{color:inherit}
+  .btn{font:600 14px/1 Inter,sans-serif;border:0;border-radius:99px;padding:13px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px -8px var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:18px 26px 0}
+  .seg{display:inline-flex;background:var(--tile);border:1px solid var(--line);border-radius:99px;padding:3px;flex-wrap:wrap}
+  .seg button{font:600 13px/1 Inter,sans-serif;border:0;background:transparent;color:var(--soft);padding:9px 14px;border-radius:99px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .size{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:13px}
+  .size input{width:120px;accent-color:var(--accent)}
+  .styles{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .styles a:hover{background:var(--tile)}
+  .styles a span{font:500 12px Inter,sans-serif;color:var(--faint);white-space:nowrap;flex-shrink:0}
+  .lic{padding:16px 26px 22px;color:var(--soft);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .lic a{color:inherit}
+  .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb, #16a34a 14%, transparent);color:#15803d}
+  @media (prefers-color-scheme: dark){ .tag{color:#4ade80} }
+  .soon{background:var(--surface);border:1px dashed var(--line2);border-radius:24px;padding:22px 26px;color:var(--soft);font-size:14.5px;margin-bottom:34px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .soon b{color:var(--ink)}
+  .soon .btn{margin-left:auto}
+  h3.sec{font:700 22px/1.2 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+  .libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .lt{aspect-ratio:1/1;background:var(--surface);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
+  .lt:hover{transform:translateY(-2px)}
+  .lt .g{flex:1;display:grid;place-items:center;font-size:46px;line-height:1;white-space:nowrap}
+  .lt .g.loading{color:var(--faint);font:13px Inter,sans-serif}
+  .lt .m{padding:10px 14px;border-top:1px solid var(--line);background:var(--tile)}
+  .lt .m b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lt .m span{display:block;color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .more{text-align:center;margin-top:16px}
+  footer{margin-top:48px;text-align:center;color:var(--faint);font-size:12.5px}
+  footer a{color:inherit}
+  footer .sep{margin:0 6px}
+  footer .by{color:var(--soft);font-weight:500}
+  @media (max-width:640px){ nav{margin-bottom:34px} .preview{font-size:36px} .libgrid{grid-template-columns:repeat(2,1fr)} .soon .btn{margin-left:0} }
+
+  .toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 34px;max-width:760px}
+  .toc a{font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px 28px;margin:0 auto 16px;max-width:760px;scroll-margin-top:16px}
+  .card h2{font:700 20px/1.2 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.03em;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 .ic{width:34px;height:34px;border-radius:10px;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:none}
+  .card .sub{color:var(--soft);font-size:14px;margin-bottom:14px}
+  .card ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+  .card li::marker{color:var(--accent);font-weight:600}
+  .card p{margin-top:10px}
+  .note{margin-top:14px;font-size:13.5px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--soft)}
+  .note b{color:var(--ink)}
+  .card a{color:var(--accent)}
+  kbd,.ui{font:600 12.5px/1 Inter,sans-serif;background:var(--tile);border:1px solid var(--line2);border-radius:6px;padding:3px 7px;white-space:nowrap;color:var(--ink)}
+  .faq summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none}
+  .faq summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}
+  .faq details[open] summary::before{content:"−"}
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:first-of-type{border-top:0}
+  .faq details p{margin:0 0 12px 20px;color:var(--soft)}
+  .cta{text-align:center;margin-top:28px}
+  .cta a{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
+  @media (max-width:640px){ .card{padding:20px 18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/"><div class="logo">ӨҮ</div>Өү</a>
+    <div class="links">
+      <a class="navlink" href="/">Фонт нэмэх</a>
+      <a class="navlink" href="/belen/">Бэлэн фонт</a>
+      <a class="navlink" href="/fontsan/">Фонт сан</a>
+      <a class="navlink" href="/sanal/">Санал хүсэлт</a>
+    </div>
+  </nav>
+
+  <section class="page-h">
+    <h1>Фонтоо <em>суулгах</em> заавар</h1>
+    <p class="lead">Татсан монгол фонтоо компьютер болон дуртай програмдаа хэрхэн суулгах вэ? Ихэнхдээ хоёрхон алхам.</p>
+  </section>
+
+  <div class="toc">
+    <a href="#windows">Windows</a><a href="#mac">Mac</a><a href="#canva">Canva</a><a href="#adobe">Photoshop, Illustrator</a><a href="#office">Word, PowerPoint</a><a href="#figma">Figma</a><a href="#phone">Утас</a><a href="#faq">Асуудал гарвал</a>
+  </div>
+
+  <section class="card" id="windows">
+    <h2><span class="ic">🪟</span>Windows</h2>
+    <p class="sub">Windows 10, 11</p>
+    <ol>
+      <li>Татсан файл <b>.zip</b> бол эхлээд дээр нь баруун товч дараад <span class="ui">Extract All</span> (Бүгдийг задлах) гэж задлаарай.</li>
+      <li><b>.ttf</b> эсвэл <b>.otf</b> файл дээр давхар дарна.</li>
+      <li>Нээгдсэн цонхны дээд талын <span class="ui">Install</span> (Суулгах) товчийг дарна.</li>
+      <li>Фонт ашиглах програмаа (Word, Photoshop гэх мэт) хаагаад дахин нээнэ.</li>
+    </ol>
+    <div class="note">Олон файлыг нэг дор суулгах бол бүгдийг нь сонгоод баруун товч → <span class="ui">Install</span> гэж дарна.</div>
+  </section>
+
+  <section class="card" id="mac">
+    <h2><span class="ic">🍎</span>Mac</h2>
+    <ol>
+      <li><b>.ttf</b> эсвэл <b>.otf</b> файл дээр давхар дарна. <b>Font Book</b> (Фонтын ном) нээгдэнэ.</li>
+      <li><span class="ui">Install</span> (Суулгах) товчийг дарна.</li>
+      <li>Програмаа дахин нээнэ.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="canva">
+    <h2><span class="ic">🎨</span>Canva</h2>
+    <p class="sub">Өөрийн фонт оруулах нь Canva Pro, Teams, Education эрхтэй хэрэглэгчдэд нээлттэй.</p>
+    <ol>
+      <li>Canva-гийн нүүр хуудаснаас <span class="ui">Brand</span> (Брэнд) хэсэг рүү орно.</li>
+      <li><span class="ui">Brand Kit</span> → <span class="ui">Fonts</span> хэсгийн <span class="ui">Upload a font</span> товчийг дарна.</li>
+      <li>Татсан <b>.ttf / .otf</b> файлаа сонгож, фонтыг ашиглах эрхтэй гэдгээ баталгаажуулна.</li>
+      <li>Загвар дээрээ фонтын жагсаалтаас нэрээр нь (ард нь <b>MN</b> гэж бичигдсэн) хайж олно.</li>
+    </ol>
+    <div class="note">Canva-гийн цэс хааяа өөрчлөгддөг. Олдохгүй бол Canva-гийн тусламжаас <b>«upload fonts»</b> гэж хайгаарай.</div>
+  </section>
+
+  <section class="card" id="adobe">
+    <h2><span class="ic">🖌️</span>Photoshop, Illustrator, InDesign</h2>
+    <ol>
+      <li>Дээрх <a href="#windows">Windows</a> эсвэл <a href="#mac">Mac</a>-ийн заавраар фонтоо компьютертоо суулгана.</li>
+      <li>Adobe програмаа бүрэн хаагаад дахин нээнэ.</li>
+      <li>Фонтын жагсаалтаас нэрээр нь хайна. Монгол үсэг нэмсэн хувилбар нь ихэвчлэн ард нь <b>MN</b> гэсэн нэртэй байна.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="office">
+    <h2><span class="ic">📝</span>Word, PowerPoint, Excel</h2>
+    <ol>
+      <li>Фонтоо компьютертоо суулгаад, Office програмаа дахин нээнэ.</li>
+      <li>Фонтын жагсаалтаас нэрээр нь сонгоно.</li>
+    </ol>
+    <div class="note"><b>Файлаа бусдад явуулах бол:</b> тэдний компьютерт энэ фонт байхгүй бол өөр фонтоор харагдана. Windows дээрх Word, PowerPoint-д <span class="ui">File</span> → <span class="ui">Options</span> → <span class="ui">Save</span> → <span class="ui">Embed fonts in the file</span> (Фонтыг файлд хадгалах)-ыг сонговол фонт файлтайгаа хамт явна. Эсвэл PDF болгож явуулаарай.</div>
+  </section>
+
+  <section class="card" id="figma">
+    <h2><span class="ic">✏️</span>Figma</h2>
+    <ol>
+      <li>Фонтоо компьютертоо суулгана.</li>
+      <li>Figma-г хөтчөөр ашигладаг бол Figma-гийн <b>font installer</b> (фонт суулгагч)-ийг суулгасан байх ёстой. Desktop апп ашигладаг бол шууд ажиллана.</li>
+      <li>Figma-г дахин ачаалаад фонтын жагсаалтаас хайна.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="phone">
+    <h2><span class="ic">📱</span>Утас (iPhone, Android)</h2>
+    <p>Утсанд фонт суулгах боломж хязгаарлагдмал бөгөөд апп бүрээс хамаардаг. Хамгийн хялбар нь фонтоо компьютер дээрээ Canva-д оруулах. Тэгвэл утасныхаа Canva аппад ч мөн адил харагдана.</p>
+  </section>
+
+  <section class="card faq" id="faq">
+    <h2><span class="ic">💬</span>Асуудал гарвал</h2>
+    <details><summary>Суулгасан ч програмд харагдахгүй байна</summary><p>Програмаа бүрэн хаагаад (дэвсгэрт ажиллаж байгаа бол түүнийг ч) дахин нээгээрэй. Шаардлагатай бол компьютерээ дахин асаана.</p></details>
+    <details><summary>Ө, Ү үсэг өөр фонтоор харагдаад байна</summary><p>Ижил нэртэй хуучин хувилбар суусан байж магадгүй. Фонтын жагсаалтаас ард нь <b>MN</b> гэсэн шинэ хувилбарыг сонгоорой. Хуучныг нь устгавал бүр найдвартай.</p></details>
+    <details><summary>.woff файл суухгүй байна</summary><p>Windows, Mac нь <b>.woff</b> файлыг суулгадаггүй, зөвхөн <b>.ttf</b>, <b>.otf</b> суулгана. Фонт сангаас одоо автоматаар .ttf/.otf болж татагдана. Хуучин .woff файл байгаа бол <a href="/">нүүр хуудсанд</a> оруулаад дахин татаарай.</p></details>
+    <details><summary>Фонтоо ажилдаа ашиглаж болох уу?</summary><p>Энэ нь фонтын анхны лицензээс хамаарна. Өү зөвхөн монгол үсэг нэмдэг, лицензийг өөрчилдөггүй. Арилжааны ажилд ашиглахаасаа өмнө фонтын зохиогчийн лицензийг шалгаарай.</p></details>
+    <details><summary>Өөр асуулт байна</summary><p><a href="/sanal/">Санал хүсэлт</a> хуудсанд бичээрэй. Хариулна.</p></details>
+  </section>
+
+  <div class="cta"><a href="/">Фонтоо монгол болгох →</a></div>
+
+  <footer><a href="/">Өү</a> <span class="sep">·</span> <a href="/fontsan/">Фонт сан</a> <span class="sep">·</span> <a href="/sanal/">Санал хүсэлт</a> <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
+</div>
+<script>try{if(!localStorage.getItem("ou-admin"))navigator.sendBeacon("/api/hit",JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
+</body>
+</html>

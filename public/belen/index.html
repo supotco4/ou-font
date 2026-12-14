@@ -160,7 +160,7 @@
     <div class="more"><a class="btn ghost" href="/fontsan/">Фонт санг бүтнээр нь үзэх →</a></div>
   </section>
 
-  <footer><a href="/">Өү</a> <span class="sep">·</span> Poppins © 2020 The Poppins Project Authors, SIL OFL 1.1 <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
+  <footer><a href="/">Өү</a> <span class="sep">·</span> <a href="/zaavar/">Суулгах заавар</a> <span class="sep">·</span> Poppins © 2020 The Poppins Project Authors, SIL OFL 1.1 <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
 </div>
 <script>
 (() => {
@@ -208,5 +208,6 @@
   }).catch(() => { $('lib').parentElement.hidden = true; });
 })();
 </script>
+<script>try{if(!localStorage.getItem("ou-admin"))navigator.sendBeacon("/api/hit",JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
 </body>
 </html>

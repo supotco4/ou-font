@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Өү — фонтод монгол үсэг (Ө, Ү) нэмэх үнэгүй хэрэгсэл</title>
+<title>Өү — фонтод монгол үсэг (Ө, Ү) нэмэх, монгол фонт үнэгүй татах</title>
 <meta name="description" content="Дуртай фонтдоо Ө, Ү болон бүх кирилл үсгийг фонтын өөрийн хэлбэрээр нэмнэ. Үнэгүй, бүртгэлгүй, файл тань компьютерээс гардаггүй.">
 <link rel="canonical" href="https://ou-font.pages.dev/">
 <meta property="og:type" content="website">
@@ -499,7 +499,7 @@
   <div class="msg" id="msg"></div>
 
 
-  <footer><a href="/fontsan/" style="color:inherit">Фонт сан</a> <span class="sep">·</span> <a href="/sanal" style="color:inherit">Санал хүсэлт</a> <span class="sep">·</span> Фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай. <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
+  <footer><a href="/fontsan/" style="color:inherit">Фонт сан</a> <span class="sep">·</span> <a href="/zaavar/" style="color:inherit">Суулгах заавар</a> <span class="sep">·</span> <a href="/sanal" style="color:inherit">Санал хүсэлт</a> <span class="sep">·</span> Фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай. <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
 </div>
 
 <div class="modal" id="howModal" hidden role="dialog" aria-modal="true" aria-labelledby="howTitle">
@@ -3797,7 +3797,10 @@ def font_info(data):
     $('engine').className = 'engine ' + state;
     $('engineText').textContent = text;
   }
-  function msg(t) { $('msg').textContent = t || ''; }
+  function msg(t, guide) {
+    $('msg').textContent = t || '';
+    if (guide) { const a = document.createElement('a'); a.href = '/zaavar/'; a.target = '_blank'; a.textContent = 'Хэрхэн суулгах вэ?'; a.style.color = 'var(--accent)'; $('msg').append(' · ', a); }
+  }
 
   const pyReady = (async () => {
     if (typeof loadPyodide !== 'function') throw new Error('Холболт тасарсан байна. Хуудсаа дахин ачаална уу.');
@@ -3931,8 +3934,8 @@ def font_info(data):
       const a = document.createElement('div'); a.className = 'ma';
       const yes = document.createElement('a'); yes.className = 'btn primary'; yes.textContent = 'Тийм, энэ — татах';
       yes.href = '/api/lib/' + it.id + '/font';
-      yes.download = (it.title || 'font').replace(/[^\p{L}\p{N}\- ]/gu, '').trim().replace(/\s+/g, '-') + '-MN.woff';
-      yes.onclick = () => { setTimeout(() => { closeMatch(false); msg('Фонт сангаас татлаа · ' + (it.title || '')); }, 200); };
+      yes.download = (it.title || 'font').replace(/[^\p{L}\p{N}\- ]/gu, '').trim().replace(/\s+/g, '-') + '-MN.woff'; yes.dataset.sfnt = '1';
+      yes.onclick = () => { setTimeout(() => { closeMatch(false); msg('Фонт сангаас татлаа · ' + (it.title || ''), true); }, 200); };
       const view = document.createElement('a'); view.className = 'btn ghost'; view.textContent = 'Фонт санд харах';
       view.href = '/fontsan/f/' + it.id; view.target = '_blank';
       a.append(yes, view);
@@ -5654,7 +5657,7 @@ def font_info(data):
         a.download = filename; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       }
-      msg('Татагдлаа · ' + fontName);
+      msg('Татагдлаа · ' + fontName, true);
       countDownload(r.ext);
       offerLibrary(r.bytes);
     } catch (e) {
@@ -5682,5 +5685,7 @@ def font_info(data):
   }).catch(function(){});
 })();
 </script>
+<script src="/sfnt.js"></script>
+<script>try{if(!localStorage.getItem("ou-admin"))navigator.sendBeacon("/api/hit",JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
 </body>
 </html>

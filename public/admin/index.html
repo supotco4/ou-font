@@ -18,6 +18,7 @@
   header a{color:var(--soft);text-decoration:none;font-size:13px}
   .login{max-width:380px;margin:12vh auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
   .login h2{font-size:18px}
+  [hidden]{display:none!important}
   input,textarea{font:inherit;padding:10px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
   .btn{font:600 13px/1 Inter,system-ui,sans-serif;border:0;border-radius:99px;padding:9px 14px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
   a.btn{text-decoration:none;display:inline-block}
@@ -83,6 +84,7 @@
       <button role="tab" data-t="fonts" aria-selected="false">Фонтууд</button>
       <button role="tab" data-t="comments" aria-selected="false">Сэтгэгдэл</button>
       <button role="tab" data-t="feedback" aria-selected="false">Санал хүсэлт</button>
+      <button role="tab" data-t="wishes" aria-selected="false">Фонт хүсэлт</button>
     </div>
     <div id="view"></div>
   </div>
@@ -114,7 +116,7 @@
   async function tab(t) {
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     const v = $('view'); v.innerHTML = ''; v.appendChild(el('div', 'empty', 'Ачаалж байна…'));
-    try { await ({ stats, fonts, comments, feedback })[t](v); } catch (e) { if (e.message !== 'forbidden') { v.innerHTML = ''; v.appendChild(el('div', 'err', 'Алдаа: ' + e.message)); } }
+    try { await ({ stats, fonts, comments, feedback, wishes })[t](v); } catch (e) { if (e.message !== 'forbidden') { v.innerHTML = ''; v.appendChild(el('div', 'err', 'Алдаа: ' + e.message)); } }
   }
   function statusCell(s) { return el('span', 'st ' + (s || 'public'), STL[s] || s); }
   function button(text, cls, fn) { const b = el('button', 'btn ' + (cls || 'ghost'), text); b.type = 'button'; b.onclick = async () => { b.disabled = true; try { await fn(); } finally { b.disabled = false; } }; return b; }
@@ -135,6 +137,36 @@
     const t = el('table'); t.innerHTML = '<thead><tr><th>Өдөр</th><th>Таталт</th><th>Хүн</th><th>Үүнээс бэлэн фонт</th></tr></thead>';
     const tb = el('tbody'); (j.days || []).forEach(d => { const r = el('tr'); r.append(el('td', '', d.d), el('td', '', d.n), el('td', '', d.people), el('td', '', d.belen || 0)); tb.appendChild(r); });
     t.appendChild(tb); v.appendChild(t);
+    visits(v, j);
+  }
+  function visits(v, j) {
+    const h = el('h2', '', 'Зочлолт'); h.style.cssText = 'margin:28px 0 6px;font-size:18px'; v.appendChild(h);
+    const c = j.conv || {};
+    if (!c.since) { v.appendChild(el('p', 'sub', 'Зочлолтын тоолуур дөнгөж эхэлсэн. Маргааш гэхэд тоо гарч эхэлнэ.')); return; }
+    v.appendChild(el('p', 'sub', 'Күүкигүй тоолуур · ' + jst(c.since) + '-аас хойш · таны өөрийн (админ) зочлолт тоологдохгүй'));
+    const vd = (j.visits || []).slice().reverse(), last = vd[vd.length - 1];
+    const cards = el('div', 'cards');
+    [[last ? last.visitors : 0, 'зочин (' + (last ? last.d.slice(5) : '-') + ')'],
+     [c.home ? Math.round(100 * (c.dl || 0) / c.home) + '%' : '–', 'нүүрт орсноос татсан (30 хоног)'],
+     [(c.mobile || 0) + '%', 'утаснаас (30 хоног)'],
+     [vd.reduce((a, d) => a + d.visitors, 0), 'зочин (бүх өдрийн нийлбэр)']]
+      .forEach(([n, l]) => { const k = el('div', 'card'); k.append(el('b', '', n), el('span', '', l)); cards.appendChild(k); });
+    v.appendChild(cards);
+    if (vd.length) {
+      const ch = el('div', 'chart'); ch.appendChild(el('div', '', 'Өдөр бүрийн зочин')).style.cssText = 'font-weight:600;margin-bottom:10px';
+      const bars = el('div', 'bars'); const max = Math.max(1, ...vd.map(d => d.visitors));
+      vd.forEach(d => { const b = el('div', 'b'); b.style.height = Math.max(3, d.visitors / max * 100) + '%'; b.dataset.t = d.d.slice(5) + ' · ' + d.visitors + ' зочин · ' + d.views + ' хуудас'; bars.appendChild(b); });
+      ch.appendChild(bars); v.appendChild(ch);
+    }
+    const two = el('div'); two.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px';
+    const tbl = (title, rows, k) => {
+      const t = el('table'); t.innerHTML = '<thead><tr><th>' + title + '</th><th>Зочин</th></tr></thead>';
+      const tb = el('tbody'); rows.forEach(r => { const tr = el('tr'); tr.append(el('td', '', r[k]), el('td', '', r.visitors)); tb.appendChild(tr); });
+      if (!rows.length) { const tr = el('tr'); const td = el('td', 'empty', 'Алга'); td.colSpan = 2; tr.appendChild(td); tb.appendChild(tr); }
+      t.appendChild(tb); return t;
+    };
+    two.append(tbl('Хаанаас ирсэн (30 хоног)', j.refs || [], 'ref'), tbl('Хуудас (30 хоног)', j.pages || [], 'path'));
+    v.appendChild(two);
   }
 
   async function fonts(v) {
@@ -231,6 +263,31 @@
       c5.appendChild(button('Устгах', 'bad', async () => { if (confirm('Энэ саналыг устгах уу?')) { await act('feedback', f.id, 'delete'); reload(); } }));
       r.append(c1, c2, c3, c4, c5); tb.appendChild(r);
     });
+  }
+
+  async function wishes(v) {
+    const j = await api('wishes'); v.innerHTML = '';
+    v.appendChild(el('p', 'sub', 'Хүмүүсийн монгол болгуулахыг хүссэн фонтууд. Фонтыг Фонт санд нэмсний дараа «Бэлэн» дарж фонтын дугаарыг (#) оруулбал хүсэлт дээр холбоос гарна.'));
+    const t = el('table'); t.innerHTML = '<thead><tr><th>👍</th><th>Фонт</th><th>Огноо</th><th>Төлөв</th><th></th></tr></thead>';
+    const tb = el('tbody'); t.appendChild(tb); v.appendChild(t);
+    const reload = () => wishes(v);
+    (j.items || []).forEach(w => {
+      const r = el('tr');
+      const c1 = el('td', '', String(w.votes));
+      const c2 = el('td'); c2.append(el('b', '', w.name), el('div', 'msg', w.note || ''), el('div', 'sub', w.nickname || 'Нэргүй'));
+      if (w.done) c2.appendChild(el('div', 'sub', '✓ Бэлэн' + (w.font_id ? ' · #' + w.font_id : '')));
+      const c3 = el('td', 'sub', jst(w.created_at));
+      const c4 = el('td'); c4.appendChild(statusCell(w.status));
+      const c5 = el('td', 'acts');
+      if (!w.done) c5.appendChild(button('Бэлэн', '', async () => {
+        const id = prompt('Фонт сан дахь фонтын дугаар (#) — мэдэхгүй бол хоосон орхи:', ''); if (id === null) return;
+        await act('wish', w.id, 'done', { font_id: id.replace(/\D/g, '') }); reload(); }));
+      else c5.appendChild(button('Буцаах', 'ghost', async () => { await act('wish', w.id, 'undone'); reload(); }));
+      c5.appendChild(button(w.status === 'public' ? 'Нуух' : 'Нийтлэх', 'ghost', async () => { await act('wish', w.id, w.status === 'public' ? 'hide' : 'show'); reload(); }));
+      c5.appendChild(button('Устгах', 'bad', async () => { if (confirm('Энэ хүсэлтийг устгах уу?')) { await act('wish', w.id, 'delete'); reload(); } }));
+      r.append(c1, c2, c3, c4, c5); tb.appendChild(r);
+    });
+    if (!tb.children.length) { const r = el('tr'); const c = el('td', 'empty', 'Хүсэлт алга'); c.colSpan = 5; r.appendChild(c); tb.appendChild(r); }
   }
 
   if (KEY) start(); else showLogin();
