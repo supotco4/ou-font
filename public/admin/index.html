@@ -55,6 +55,11 @@
   .err{color:var(--bad);font-size:13px}
   .reply{display:flex;gap:6px;margin-top:6px}
   .reply input{flex:1;padding:6px 10px;font-size:13px}
+  .reply textarea{flex:1;padding:6px 10px;font:inherit;font-size:13px;resize:vertical;border:1px solid var(--line,#ddd);border-radius:8px}
+  .thr{margin-top:8px;padding:6px 10px;border-left:2px solid var(--line,#ddd);font-size:13px}
+  .thr.off{opacity:.55}
+  .thr b{font-weight:600;font-size:12px}
+  .thr .acts{margin-top:4px;display:flex;gap:6px}
   @media (max-width:700px){ th:nth-child(3),td:nth-child(3){display:none} td.acts{white-space:normal} td.acts .btn{padding:8px 11px} }
 </style>
 </head>
@@ -207,9 +212,17 @@
       const c1 = el('td', '', KIND[f.kind] || f.kind);
       const c2 = el('td'); c2.append(el('div', '', f.nickname || 'Нэргүй'), el('div', 'msg', f.message));
       if (f.font) c2.append(el('div', 'sub', 'Фонт: ' + f.font));
-      const rp = el('div', 'reply'); const ri = el('input'); ri.placeholder = 'Хариу бичих…'; ri.value = f.reply || ''; ri.setAttribute('aria-label', 'Хариу');
+      const rp = el('div', 'reply'); const ri = el('textarea'); ri.rows = 3; ri.placeholder = 'Хариу бичих…'; ri.value = f.reply || ''; ri.setAttribute('aria-label', 'Хариу');
       rp.append(ri, button('Хадгалах', '', async () => { await act('feedback', f.id, 'reply', { text: ri.value }); ri.style.borderColor = 'var(--ok)'; }));
       c2.appendChild(rp);
+      (f.replies || []).forEach(x => {
+        const d = el('div', 'thr' + (x.status !== 'public' ? ' off' : ''));
+        d.append(el('b', '', (x.is_admin ? 'А.Хонгор' : (x.nickname || 'Нэргүй')) + ' · ' + jst(x.created_at) + (x.status !== 'public' ? ' · ' + x.status : '')), el('div', 'msg', x.message));
+        const ac = el('div', 'acts');
+        ac.appendChild(button(x.status === 'public' ? 'Нуух' : 'Нийтлэх', 'ghost', async () => { await act('freply', x.id, x.status === 'public' ? 'hide' : 'show'); feedback(v); }));
+        ac.appendChild(button('Устгах', 'bad', async () => { if (confirm('Энэ хариуг устгах уу?')) { await act('freply', x.id, 'delete'); feedback(v); } }));
+        d.appendChild(ac); c2.appendChild(d);
+      });
       const c3 = el('td', 'sub', jst(f.created_at));
       const c4 = el('td'); c4.appendChild(statusCell(f.status));
       const c5 = el('td', 'acts'); const reload = () => feedback(v);

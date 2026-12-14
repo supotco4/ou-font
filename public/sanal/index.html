@@ -136,6 +136,25 @@
   .post .text{white-space:pre-wrap;word-wrap:break-word;font-size:15px}
   .post .reply{white-space:pre-line;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px}
   .post .reply b{font-weight:600}
+  .thread{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding-left:14px;border-left:2px solid var(--line)}
+  .thread .tr{font-size:14px;line-height:1.5}
+  .thread .tr .tm{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--soft);margin-bottom:2px}
+  .thread .tr .tm b{color:var(--ink);font-weight:600}
+  .thread .tr .tx{white-space:pre-line;word-break:break-word}
+  .thread .tr.own{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  .badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--accent,#2f54eb);color:#fff}
+  .rbtn{margin-top:10px;background:none;border:0;padding:4px 0;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent,#2f54eb);cursor:pointer}
+  .rbtn:hover{text-decoration:underline}
+  .rform{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .rform textarea{width:100%;box-sizing:border-box;min-height:70px;font:inherit;font-size:14.5px;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:0;resize:vertical}
+  .rform textarea:focus,.rform input:focus{border-color:var(--accent,#2f54eb)}
+  .rform .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .rform input{flex:1;min-width:140px;font:inherit;font-size:14px;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:8px 12px;outline:0}
+  .rform button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+  .rform .send{background:var(--ink);color:var(--bg)}
+  .rform .cancel{background:transparent;color:var(--soft)}
+  .rform .rst{font-size:13px;color:var(--soft);min-height:1em}
+  .rform .rst.err{color:#c0392b}
   .post .rep{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:8px}
   .post .rep:hover{color:#e5484d}
   .more{align-self:center;margin-top:4px}
@@ -282,12 +301,64 @@
           r.appendChild(document.createTextNode(it.reply));
           card.appendChild(r);
         }
+        const reps = it.replies || [];
+        if (reps.length) {
+          const th = el('div', 'thread');
+          reps.forEach(x => {
+            const d = el('div', 'tr' + (x.is_admin ? ' own' : ''));
+            const m = el('div', 'tm'); m.appendChild(el('b', null, x.is_admin ? 'А.Хонгор' : (x.nickname || 'Нэргүй')));
+            if (x.is_admin) m.appendChild(el('span', 'badge', 'Сайтын эзэн'));
+            m.appendChild(el('span', null, fmtDate(x.created_at)));
+            d.append(m, el('div', 'tx', x.message)); th.appendChild(d);
+          });
+          card.appendChild(th);
+        }
+        const rb = el('button', 'rbtn', reps.length ? 'Хариулах (' + reps.length + ')' : 'Хариулах'); rb.type = 'button';
+        rb.onclick = () => openReply(card, rb, it.id);
+        card.appendChild(rb);
         box.appendChild(card);
       });
     } catch (e) {
       $('postsEmpty').style.display = '';
       $('postsEmpty').textContent = 'Саналуудыг ачаалж чадсангүй.';
     }
+  }
+  function adminKey() { try { return localStorage.getItem('ou-admin') || ''; } catch (e) { return ''; } }
+  function openReply(card, rb, id) {
+    if (card.querySelector('.rform')) { card.querySelector('.rform textarea').focus(); return; }
+    rb.hidden = true;
+    const f = el('form', 'rform'); f.noValidate = true;
+    const ta = el('textarea'); ta.maxLength = 500; ta.placeholder = 'Хариугаа бичнэ үү…'; ta.setAttribute('aria-label', 'Хариу');
+    const row = el('div', 'row');
+    const nk = el('input'); nk.type = 'text'; nk.maxLength = 40; nk.placeholder = 'Нэр эсвэл nickname (заавал биш)'; nk.autocomplete = 'nickname'; nk.setAttribute('aria-label', 'Нэр');
+    try { nk.value = localStorage.getItem('ou-nick') || ''; } catch (e) {}
+    const admin = !!adminKey(); if (admin) { nk.value = 'А.Хонгор'; nk.disabled = true; }
+    const send = el('button', 'send', 'Илгээх'); send.type = 'submit';
+    const cancel = el('button', 'cancel', 'Болих'); cancel.type = 'button';
+    const st = el('div', 'rst'); st.setAttribute('role', 'status');
+    row.append(nk, send, cancel); f.append(ta, row, st);
+    cancel.onclick = () => { f.remove(); rb.hidden = false; };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const message = ta.value.trim(); st.className = 'rst';
+      if (message.length < 2) { st.textContent = 'Хариугаа бичнэ үү.'; st.classList.add('err'); ta.focus(); return; }
+      send.disabled = true; st.textContent = 'Илгээж байна…';
+      if (!admin) try { localStorage.setItem('ou-nick', nk.value.trim()); } catch (e) {}
+      try {
+        const h = { 'content-type': 'application/json' }; if (admin) h['x-admin-key'] = adminKey();
+        const res = await fetch('/api/feedback', { method: 'POST', headers: h,
+          body: JSON.stringify({ parent_id: id, message, nickname: nk.value.trim() }) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (data.held) { st.textContent = 'Баярлалаа! Холбоос агуулсан тул шалгасны дараа харагдана.'; ta.value = ''; send.disabled = false; return; }
+          loadPosts(); return;
+        }
+        st.textContent = res.status === 429 ? 'Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоорой.' : 'Илгээж чадсангүй. Дахин оролдоно уу.';
+        st.classList.add('err');
+      } catch (err) { st.textContent = 'Илгээж чадсангүй. Дахин оролдоно уу.'; st.classList.add('err'); }
+      send.disabled = false;
+    };
+    card.appendChild(f); ta.focus();
   }
   try { const n = localStorage.getItem('ou-nick'); if (n) $('fbNick').value = n; } catch (e) {}
   $('fbNick').addEventListener('change', () => { try { localStorage.setItem('ou-nick', $('fbNick').value.trim()); } catch (e) {} });

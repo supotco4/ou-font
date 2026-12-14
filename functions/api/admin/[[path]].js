@@ -7,7 +7,7 @@
 // POST /api/admin/action    {kind: font|comment|feedback, id, action: hide|show|delete}
 import { json, isAdmin } from "../../_lib/util.js";
 
-const TABLES = { font: "lib_fonts", comment: "lib_comments", feedback: "feedback" };
+const TABLES = { font: "lib_fonts", comment: "lib_comments", feedback: "feedback", freply: "feedback_replies" };
 
 export async function onRequest({ request, env, params }) {
   if (!(await isAdmin(request, env))) return json({ ok: false, error: "forbidden" }, 403);
@@ -39,6 +39,11 @@ export async function onRequest({ request, env, params }) {
     if (what === "feedback") {
       const { results } = await db.prepare(
         "SELECT id, created_at, kind, message, font, nickname, status, reply FROM feedback ORDER BY id DESC LIMIT 500").all();
+      const { results: reps } = await db.prepare(
+        "SELECT id, feedback_id, created_at, message, nickname, is_admin, status FROM feedback_replies ORDER BY id").all();
+      const by = {};
+      (reps || []).forEach((r) => (by[r.feedback_id] = by[r.feedback_id] || []).push(r));
+      (results || []).forEach((f) => (f.replies = by[f.id] || []));
       return json({ ok: true, items: results || [] });
     }
     return json({ ok: false, error: "not_found" }, 404);
@@ -74,6 +79,7 @@ export async function onRequest({ request, env, params }) {
         await db.prepare("DELETE FROM lib_comments WHERE font_id = ?").bind(id).run();
         await db.prepare("UPDATE lib_fonts SET parent_id = NULL WHERE parent_id = ?").bind(id).run();
       }
+      if (b.kind === "feedback") await db.prepare("DELETE FROM feedback_replies WHERE feedback_id = ?").bind(id).run();
       await db.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
     } else if (b.action === "reply" && b.kind === "feedback") {
       await db.prepare("UPDATE feedback SET reply = ? WHERE id = ?").bind(String(b.text || "").slice(0, 1000) || null, id).run();
