@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Өү — фонтод монгол үсэг (Ө, Ү) нэмэх үнэгүй хэрэгсэл</title>
+<meta name="description" content="Дуртай фонтдоо Ө, Ү болон бүх кирилл үсгийг фонтын өөрийн хэлбэрээр нэмнэ. Үнэгүй, бүртгэлгүй, файл тань компьютерээс гардаггүй.">
+<link rel="canonical" href="https://ou-font.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Өү">
+<meta property="og:title" content="Өү — фонтоо монгол болго">
+<meta property="og:description" content="Дуртай фонтдоо Ө, Ү болон бүх кирилл үсгийг фонтын өөрийн хэлбэрээр нэмнэ. Үнэгүй, бүртгэлгүй, файл тань компьютерээс гардаггүй.">
+<meta property="og:url" content="https://ou-font.pages.dev/">
+<meta property="og:image" content="https://ou-font.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f6f3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Өү","url":"https://ou-font.pages.dev/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"mn","description":"Фонтод монгол кирилл үсэг (Ө, Ү) нэмэх үнэгүй хэрэгсэл","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"А.Хонгор"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Unbounded MN";src:url(/ou-unbounded-bold.woff) format("woff");font-weight:600 900;font-display:swap;unicode-range:U+04AE-04AF,U+04E8-04E9}
+  @font-face{font-family:"Unbounded MN";src:url(/ou-unbounded-medium.woff) format("woff");font-weight:100 599;font-display:swap;unicode-range:U+04AE-04AF,U+04E8-04E9}
+    :root{
+    --bg:#f6f6f3; --surface:#ffffff; --ink:#111113; --soft:#6b6b72; --faint:#a1a1a8;
+    --line:rgba(17,17,19,.08); --line2:rgba(17,17,19,.14);
+    --accent:#2f54eb; --accent-ink:#fff; --tile:#fafaf8; --warn:#9a5b00; --warn-bg:#fff6e5;
+    --shadow:0 1px 2px rgba(17,17,19,.04), 0 12px 40px -12px rgba(17,17,19,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d0d0f; --surface:#151518; --ink:#f3f3f5; --soft:#9d9da6; --faint:#6a6a73;
+      --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+      --accent:#7b93ff; --accent-ink:#0d0d0f; --tile:#1a1a1e; --warn:#f2c26b; --warn-bg:#2a2112;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 48px -16px rgba(0,0,0,.6); }
+  }
+  *{box-sizing:border-box;margin:0}
+  [hidden]{display:none!important}
+  html,body{background:var(--bg)}
+  body{color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:70vh;pointer-events:none;z-index:0;
+    background:radial-gradient(40% 50% at 25% 40%, rgba(47,84,235,.10), transparent 70%),
+               radial-gradient(35% 45% at 80% 30%, rgba(255,140,90,.08), transparent 70%);filter:blur(10px)}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:22px 24px 80px}
+
+  nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none;border-radius:10px}
+  .brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;
+    font:700 13px/1 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.04em}
+  .engine{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+  .engine.loading .dot{background:#e0a100;animation:pulse 1.2s ease-in-out infinite}
+  .engine.ready .dot{background:#22a06b}
+  .engine.err .dot{background:#e5484d}
+  @keyframes pulse{50%{opacity:.3}}
+
+  .hero{text-align:center;margin-bottom:40px;transition:all .4s ease}
+  h1{font:700 clamp(36px,6vw,64px)/1.02 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.045em;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{color:var(--soft);font-size:17px;max-width:520px;margin:0 auto}
+  body.loaded .hero{display:none}
+
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:64px 24px;cursor:pointer;transition:transform .2s ease,border-color .2s ease;position:relative;overflow:hidden}
+  .drop::after{content:"";position:absolute;inset:10px;border:1.5px dashed var(--line2);border-radius:20px;pointer-events:none;transition:border-color .2s}
+  .drop:hover{transform:translateY(-2px)}
+  .drop.over::after,.drop:hover::after{border-color:var(--accent)}
+  .drop .icon{width:56px;height:56px;border-radius:16px;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;
+    font:700 22px/1 "Unbounded MN",Unbounded,sans-serif;color:var(--accent);letter-spacing:-.05em}
+  .drop strong{font-size:17px;font-weight:600}
+  .drop small{color:var(--faint);font-size:13px;letter-spacing:.02em}
+  input[type=file]{display:none}
+  body.loaded .drop{flex-direction:row;gap:16px;padding:22px 28px;border-radius:22px;margin-bottom:16px;justify-content:flex-start;text-align:left}
+  body.loaded .drop::after{inset:7px;border-radius:16px}
+  body.loaded .drop .icon{width:44px;height:44px;border-radius:13px;font-size:17px;flex:none}
+  .drop .txt{display:flex;flex-direction:column;gap:6px;align-items:center}
+  body.loaded .drop .txt{gap:2px;align-items:flex-start}
+
+  .bar{display:none;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:12px 12px 12px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+  body.loaded .bar{display:flex}
+  .file{flex:1;min-width:0}
+  .file b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file span{color:var(--soft);font-size:13px}
+  .btn{font:600 14px/1 Inter,sans-serif;border:0;border-radius:99px;padding:13px 20px;cursor:pointer;transition:transform .15s ease,opacity .15s}
+  .btn:active{transform:scale(.97)}
+  .ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+  .primary{background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;gap:8px}
+  .primary:disabled{opacity:.4;cursor:default}
+  .primary svg,.upl svg{width:16px;height:16px}
+  .count{font-weight:600;font-size:12.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.22);margin-left:2px;font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){ .count{background:rgba(0,0,0,.18)} }
+  .stat{margin-top:18px;font-size:14px;color:var(--soft);display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+  .stat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .stat[hidden]{display:none}
+  .upl{display:inline-flex;align-items:center;gap:8px}
+
+  .notice{display:none;font-size:13.5px;color:var(--warn);background:var(--warn-bg);border-radius:14px;padding:11px 16px;margin-bottom:16px}
+  .notice.show{display:block}
+
+  .stage{display:none;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:10px}
+  body.loaded .stage{display:block}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{background:var(--tile);border-radius:20px;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .tile .g{font-size:clamp(72px,12vw,150px);line-height:1;padding-bottom:6%}
+  .alpha{display:none;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+  body.all .alpha{display:grid}
+  body.all .tiles{display:none}
+  .alpha .tile{border:0;font:inherit;color:inherit;padding:0;aspect-ratio:1/1.12;border-radius:14px}
+  .alpha .tile .g{font-size:40px;padding-bottom:0}
+  .alpha .tile.new::before{top:8px;right:8px;width:5px;height:5px}
+  .alpha .tile.edited::after{top:4px;left:7px;font-size:11px}
+  .alpha .tile .ed-hit{position:absolute;inset:0;border:0;background:transparent;border-radius:inherit;cursor:pointer}
+  .alpha .tile .ed-hit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .alpha .tile .g{pointer-events:none}
+  .howi{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--soft);font:600 11px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;opacity:.75}
+  .howi:hover,.howi:focus-visible{opacity:1;color:var(--accent);border-color:var(--accent)}
+  .ed .top .howbtn2{font:500 12.5px/1 Inter,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .ed .top .howbtn2[hidden]{display:none}
+  .howi.big{width:28px;height:28px;font-size:13px;right:12px;bottom:12px}
+  #howModal{z-index:60}
+  .libform{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .libform label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink)}
+  .libform small{color:var(--faint);font-weight:400}
+  .libform input:not([type=checkbox]),.libform textarea{font:15px Inter,sans-serif;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);resize:vertical}
+  .libform input:focus,.libform textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .libform .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--soft);line-height:1.45}
+  .libform .chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+  .libmsg{font-size:13px;color:var(--accent)}.libmsg:empty{display:none}
+  .recipes{display:none;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:24px}
+  body.all.loaded .recipes:not(:empty){display:block}
+  .recipes h2{font:700 20px/1.2 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+  .recipes .sub{color:var(--soft);font-size:14px;margin-bottom:16px}
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rcard{background:var(--tile);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:relative}
+  .rcard .eq{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rcard .sg{font-size:40px;line-height:1;min-width:52px;height:60px;padding:0 6px;border-radius:12px;background:var(--surface);display:grid;place-items:center;position:relative}
+  .rcard .sg i{position:absolute;right:-6px;top:-6px;font:700 11px/1 Inter,sans-serif;font-style:normal;color:#fff;background:var(--accent);border-radius:99px;padding:3px 5px}
+  .rcard .op{color:var(--faint);font-size:18px}
+  .rcard .rs{margin-left:auto;font-size:44px;line-height:1;height:64px;padding:0 12px;border-radius:12px;background:var(--surface);outline:2px solid var(--accent);outline-offset:-2px;display:grid;place-items:center;letter-spacing:4px}
+  .rcard p{margin:0;font-size:13.5px;line-height:1.45;color:var(--soft)}
+  .rcard p b{color:var(--ink);font-weight:600}
+  .rcard .redit{position:absolute;right:10px;bottom:10px;font:500 12px/1 Inter,sans-serif;border:1px solid var(--line2);background:var(--surface);color:var(--soft);border-radius:99px;padding:6px 9px;cursor:pointer}
+  .rcard .redit:hover{color:var(--accent);border-color:var(--accent)}
+  .rcard p{padding-right:64px}
+  @media (max-width:640px){.rgrid{grid-template-columns:1fr}}
+  .howi.pulse{animation:howpulse 1.6s ease-out infinite;opacity:1;color:var(--accent);border-color:var(--accent)}
+  @keyframes howpulse{0%{box-shadow:0 0 0 0 rgba(47,84,235,.55)}70%{box-shadow:0 0 0 12px rgba(47,84,235,0)}100%{box-shadow:0 0 0 0 rgba(47,84,235,0)}}
+  .coach{position:absolute;z-index:40;background:var(--ink);color:var(--bg);font:500 14px/1.35 Inter,sans-serif;padding:12px 38px 12px 14px;border-radius:14px;max-width:250px;box-shadow:0 12px 30px -8px rgba(0,0,0,.35);animation:coachin .35s ease-out,coachbob 2.4s ease-in-out .35s infinite;cursor:pointer}
+  .coach::after{content:"";position:absolute;right:var(--ax,18px);bottom:-7px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+  .coach .spark{display:inline-block;margin-right:6px;animation:spark 1.2s ease-in-out infinite}
+  .coach .x{position:absolute;right:10px;top:9px;background:none;border:0;color:inherit;opacity:.6;font:600 15px/1 Inter,sans-serif;cursor:pointer;padding:2px}
+  @keyframes coachin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes coachbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes spark{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.35) rotate(18deg);opacity:.75}}
+  @media (prefers-reduced-motion:reduce){.howi.pulse,.coach,.coach .spark{animation:none}}
+  .tile .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:var(--faint);letter-spacing:.01em}
+  .tile .cap i{font-style:normal;color:var(--soft)}
+  .tile.new::before{content:"";position:absolute;top:14px;right:14px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .sample{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;color:var(--ink);
+    font-size:clamp(28px,4.4vw,48px);line-height:1.22;padding:28px 22px 22px;min-height:220px;font-family:Inter,sans-serif}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 4px 22px;flex-wrap:wrap}
+  .foot .hint{color:var(--faint);font-size:13px}
+  .msg{font-size:13px;color:var(--soft);min-height:18px;text-align:right;margin-top:10px}
+
+
+  .fb{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 30px 26px}
+  .fb h2{font:700 22px/1.2 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+  .fb .sub{color:var(--soft);font-size:14px;margin-bottom:18px}
+  .kinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;border:0;padding:0}
+  .kinds legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .kinds input{position:absolute;opacity:0;pointer-events:none}
+  .kinds label{font-size:14px;font-weight:500;padding:9px 16px;border-radius:99px;border:1px solid var(--line2);cursor:pointer;color:var(--soft);transition:.15s}
+  .kinds input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .kinds input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+  .fb textarea,.fb input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:0;transition:border-color .15s}
+  .fb textarea{min-height:120px;resize:vertical;margin-bottom:10px}
+  .fb textarea:focus,.fb input[type=text]:focus{border-color:var(--accent)}
+  .fb .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .fb .row input[type=text]{flex:1;min-width:220px}
+  .fb .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fb .status{font-size:13.5px;color:var(--soft);margin-top:10px;min-height:20px}
+  .fb .status.ok{color:#22a06b}.fb .status.err{color:#e5484d}
+
+  .posts{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:12px}
+  .posts h3{font-size:15px;font-weight:600;margin-bottom:2px}
+  .posts .empty{color:var(--faint);font-size:14px}
+  .post{background:var(--tile);border-radius:18px;padding:16px 18px}
+  .post .meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--faint);margin-bottom:6px;flex-wrap:wrap}
+  .post .chip{font-weight:600;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--soft)}
+  .post .chip.bug{color:#c2410c}.post .chip.idea{color:var(--accent)}
+  .post .text{white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+  .post .reply{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+  .post .reply b{font-weight:600}
+  .post .rep{margin-left:auto;background:none;border:0;color:var(--faint);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:8px}
+  .post .rep:hover{color:#e5484d}
+  .more{align-self:center;margin-top:4px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  nav .links{display:flex;align-items:center;gap:10px}
+  nav .navlink{font-size:13px;color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:99px}
+  nav .navlink:hover{color:var(--ink);background:var(--surface)}
+  nav .libbtn{display:inline-flex;align-items:center;gap:9px;font:600 15px/1 Inter,sans-serif;color:var(--accent-ink);background:var(--accent);
+    text-decoration:none;padding:7px 18px 7px 7px;border-radius:99px;box-shadow:0 6px 20px -6px var(--accent);transition:transform .15s, box-shadow .15s}
+  nav .libbtn:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px var(--accent)}
+  nav .libbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  nav .libbtn .ic{width:30px;height:30px;border-radius:99px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 13px/1 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.03em}
+  nav .libbtn, nav .navlink{white-space:nowrap}
+  @media (max-width:520px){ nav .libbtn{font-size:14px;padding:5px 14px 5px 5px;gap:7px} nav .libbtn .ic{width:26px;height:26px;font-size:11px} nav .links{gap:4px} nav .navlink{padding:6px 8px} }
+  @media (max-width:430px){ nav .brand-name{display:none} }
+  @media (max-width:600px){ nav .links{flex-wrap:wrap;justify-content:flex-end;row-gap:6px} nav #engineText{display:none} nav .engine{padding:8px} }
+
+  .howbtn{font:inherit;font-size:11px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .howchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .howchips button{font:inherit;font-size:14px;font-weight:600;min-width:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .howchips button:hover{border-color:var(--accent)}
+  .modal{position:fixed;inset:0;background:rgba(10,10,12,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal[hidden]{display:none}
+  .modal .box{background:var(--surface);color:var(--ink);border-radius:24px;max-width:520px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .mlist{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .mitem{border:1px solid var(--line2);border-radius:18px;padding:14px 16px;background:var(--tile)}
+  .mitem .mh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .mitem .mh b{font-size:15px}
+  .mitem .mh span{color:var(--faint);font-size:12.5px}
+  .mitem .mh .same{color:var(--accent);font-weight:600;font-size:12px;background:color-mix(in srgb, var(--accent) 12%, transparent);padding:3px 8px;border-radius:99px}
+  .mitem .mp{font-size:30px;line-height:1.2;margin:8px 0 4px;word-break:break-word;min-height:36px}
+  .mitem .mp.loading{color:var(--faint);font:14px Inter,sans-serif}
+  .mitem .mc{font-size:12.5px;color:var(--soft);margin-bottom:10px}
+  .mitem .ma{display:flex;gap:8px;flex-wrap:wrap}
+  .mitem .ma .btn{padding:10px 14px;font-size:13.5px;text-decoration:none}
+  .fixbar{display:none;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin:12px 0 0;padding:14px 18px;border-radius:20px;
+    background:color-mix(in srgb, #f59e0b 9%, var(--surface));border:1px solid color-mix(in srgb, #f59e0b 45%, transparent)}
+  body.loaded .fixbar:not([hidden]){display:flex}
+  .fixbar .ft{flex:1;min-width:240px}
+  .fixbar .fl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .fixbar .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:color-mix(in srgb, #f59e0b 22%, transparent);color:#b45309}
+  @media (prefers-color-scheme: dark){ .fixbar .tag{color:#fbbf24} }
+  .fixbar .fl b{font-size:22px;letter-spacing:2px;line-height:1}
+  .fixbar .fl small{color:var(--faint);font-size:12.5px}
+  .fixbar p{margin-top:6px;color:var(--soft);font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+  .fixbar .fa{display:flex;gap:8px;flex-wrap:wrap}
+  #libModal .box{position:relative;overflow:hidden}
+  .libdone{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;z-index:2;animation:ldIn .25s ease-out both}
+  .libdone[hidden]{display:none}
+  .libdone .ck{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;animation:ldPop .55s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 12px 34px -10px var(--accent)}
+  .libdone .ck svg{width:44px;height:44px;stroke:var(--accent-ink);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:ldDraw .45s .3s ease-out forwards}
+  .libdone h4{font:700 26px/1.1 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.03em;margin-top:8px;animation:ldUp .4s .35s ease-out both}
+  .libdone p{color:var(--soft);font-size:14.5px;animation:ldUp .4s .45s ease-out both}
+  .libdone .ldbar{width:120px;height:3px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:10px}
+  .libdone .ldbar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:ldBar 2.6s linear both}
+  .libdone .cf{position:absolute;left:50%;top:42%;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:ldConf 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+  @keyframes ldIn{from{opacity:0}to{opacity:1}}
+  @keyframes ldPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+  @keyframes ldDraw{to{stroke-dashoffset:0}}
+  @keyframes ldUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes ldBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes ldConf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r))}}
+  #libModal.closing{animation:ldOut .35s ease-in forwards}
+  #libModal.closing .box{animation:ldShrink .35s ease-in forwards}
+  @keyframes ldOut{to{opacity:0}}
+  @keyframes ldShrink{to{transform:scale(.92) translateY(10px)}}
+  @media (prefers-reduced-motion: reduce){ .libdone *, .libdone, #libModal.closing, #libModal.closing .box{animation-duration:.01s !important;animation-delay:0s !important} .libdone .cf{display:none} .libdone .ck svg{stroke-dashoffset:0} }
+  .modal h3{font:700 18px/1.3 "Unbounded MN",Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:16px}
+  .modal .eq{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .modal .gl{background:var(--tile);border-radius:16px;min-width:92px;padding:8px 12px 6px;text-align:center}
+  .modal .gl .g{font-size:72px;line-height:1.15}
+  .modal .gl small{display:block;font-size:11px;color:var(--faint)}
+  .modal .gl.res{outline:2px solid var(--accent)}
+  .modal .op{font-size:26px;color:var(--faint)}
+  .modal p{color:var(--soft);font-size:15px;line-height:1.5;margin-bottom:18px}
+  .modal .close{float:right}
+  .modes{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);width:max-content;margin:0 auto 16px}
+  body:not(.loaded) .modes{margin-top:20px}
+  .modes button{font:600 14px/1 Inter,sans-serif;border:0;background:transparent;color:var(--soft);padding:11px 20px;border-radius:99px;cursor:pointer;transition:.15s}
+  .modes button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+  .modes button:disabled{cursor:default;opacity:.55}
+  .modes .beta{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:99px;border:1px solid var(--line2);margin-left:4px;vertical-align:1px}
+  .modes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tile{cursor:pointer}
+  .tile:hover{outline:1.5px solid var(--line2)}
+  .tile.edited::after{content:"✎";position:absolute;top:10px;left:14px;font-size:13px;color:var(--accent)}
+  .btn.sm{padding:9px 14px;font-size:13px}
+  .modal .eq + p + .row{display:flex;gap:8px;justify-content:flex-end}
+
+  .ed .box{max-width:1040px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 24px)}
+  .ed h3{margin:0}
+  .ed .top{display:flex;align-items:center;gap:12px}
+  .ed .top .meta{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .ed .gap{flex:1}
+  .ed .icon{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--soft);font:600 14px/1 Inter,sans-serif;cursor:pointer}
+  .ed .icon[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+  .ed .letters{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .ed .letters button{font:600 16px/1 Inter,sans-serif;min-width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;position:relative;flex:none}
+  .ed .letters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .ed .letters button:disabled{opacity:.3;cursor:default}
+  .ed .letters button.miss{border-style:dashed;color:var(--faint);background:transparent}
+  .ed .letters button.miss[aria-pressed=true]{background:var(--ink);color:var(--bg);border-style:solid}
+  .ed .edempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:300px;text-align:center;pointer-events:none;display:flex;flex-direction:column;gap:6px;color:var(--soft);font-size:13.5px;line-height:1.45;background:color-mix(in srgb, var(--surface) 85%, transparent);padding:14px 16px;border-radius:14px}
+  .ed .edempty[hidden]{display:none}
+  .ed .edempty b{color:var(--ink);font-size:14.5px}
+  .ed .letters button.mod::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .ed .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ed .seg{display:flex;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+  .ed .tools button{font:500 13px/1 Inter,sans-serif;padding:8px 11px;border-radius:9px;border:0;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .ed .tools > button{border:1px solid var(--line2);background:var(--surface);border-radius:12px;padding:10px 12px}
+  .ed .tools button:hover:not(:disabled){background:var(--surface)}
+  .ed .tools button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+  .ed .tools button:disabled{opacity:.35;cursor:default}
+  .ed .tools svg{width:15px;height:15px;fill:currentColor}
+  .ed .edmain{display:flex;gap:10px;min-height:0}
+  .ed .canvas{background:var(--tile);border-radius:18px;flex:1 1 auto;min-width:0;min-height:260px;height:58vh;position:relative;overflow:hidden;outline:0}
+  .ed .layers{width:220px;flex:none;background:var(--tile);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;height:58vh;min-height:260px}
+  .ed .layers .lh{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px}
+  .ed .layers .lh b{font-size:13px}
+  .ed .layers .lh span{font-size:12px;color:var(--faint)}
+  .ed .layers .ll{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+  .ed .layers .lnote{font-size:11.5px;color:var(--faint);line-height:1.35;padding:0 4px}
+  .ed .lay{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:3px}
+  .ed .lay.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .ed .lay.off .ln{opacity:.45;text-decoration:line-through}
+  .ed .lay button{border:0;background:transparent;color:var(--soft);border-radius:8px;cursor:pointer;height:28px;min-width:28px;display:grid;place-items:center;font-size:13px;padding:0}
+  .ed .lay button:hover{background:var(--tile);color:var(--ink)}
+  .ed .lay button[aria-pressed=true]{color:var(--ink)}
+  .ed .lay .ln{flex:1;min-width:0;justify-content:start;text-align:left;font:500 12.5px/1.2 Inter,sans-serif;color:var(--ink);padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+  .ed .lay .ln small{color:var(--faint);font-weight:400;margin-left:4px}
+  .ed .lay input{flex:1;min-width:0;font:500 12.5px Inter,sans-serif;padding:4px 6px;border-radius:7px;border:1px solid var(--accent);background:var(--surface);color:var(--ink)}
+  .ed .lay .lthumb{width:28px;height:28px;flex:none;border-radius:7px;background:var(--tile)}
+  .ed .lay .lthumb path{fill:var(--ink)}
+  .ed .shape.locked{pointer-events:none;opacity:.55}
+  .ed .canvas.pan{cursor:grab}.ed .canvas.panning{cursor:grabbing}
+  .ed .canvas.t-draw svg,.ed .canvas.t-rect svg,.ed .canvas.t-ellipse svg,.ed .canvas.t-add svg,.ed .canvas.t-crop svg{cursor:crosshair}
+  .ed .shapewrap{position:relative;display:flex}
+  .ed .frommenu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:10px;width:min(380px,86vw);max-height:300px;overflow:auto}
+  .ed .frommenu[hidden]{display:none}
+  .ed .letrow{display:flex;gap:6px;align-items:flex-start}
+  .ed .letrow .letters{flex:1;min-width:0}
+  .ed .morebtn{font:600 12.5px/1 Inter,sans-serif;height:36px;padding:0 12px;border-radius:10px;border:1px dashed var(--line2);background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap}
+  .ed .morebtn:hover,.ed .morebtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+  .ed .moremenu{left:auto;right:0;width:min(420px,90vw);max-height:min(420px,60vh)}
+  .ed .moremenu input[type=search]{width:100%;box-sizing:border-box;font:500 14px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--bg);color:var(--ink);margin:0 0 8px}
+  .ed .letters button.xtra{border-color:var(--line2);font-style:normal}
+  .ed .rotmenu{min-width:220px}
+  .ed .rotmenu .rotrow{display:flex;align-items:center;gap:6px;padding:6px 8px}
+  .ed .rotmenu .rotrow input{width:70px;font:500 13px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
+  .ed .rotmenu .rotrow button{width:auto;padding:6px 10px!important;background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:8px}
+  .ed .rotmenu small{display:block;padding:4px 8px 2px;color:var(--faint);font-size:11px}
+  .ed .frommenu p{font-size:12px;color:var(--soft);margin:2px 2px 8px;line-height:1.4}
+  .ed .frommenu .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;margin-bottom:8px}
+  .ed .frommenu .fg button{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:17px;cursor:pointer;padding:0}
+  .ed .frommenu .fg button:hover,.ed .frommenu .fg button:focus-visible{border-color:var(--accent);outline:none}
+  .ed .frommenu b{display:block;font-size:11.5px;color:var(--faint);font-weight:600;margin:2px 2px 4px}
+  .ed .shapemenu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:250px}
+  .ed .shapemenu[hidden]{display:none}
+  .ed .shapemenu button{justify-content:flex-start;padding:10px 12px !important;border-radius:10px !important;width:100%;text-align:left}
+  .ed .shapemenu button small{margin-left:auto;color:var(--faint);font-size:11.5px}
+  .ed .shapemenu button[aria-checked=true]{background:var(--tile) !important;color:var(--accent) !important}
+  .ed .hdl{stroke:#ff7a45;stroke-width:1;vector-effect:non-scaling-stroke}
+  .ed .hdot{fill:#ff7a45}
+  .ed #edSvg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none}
+  .ed .mini{position:absolute;right:12px;top:12px;width:84px;height:96px;background:var(--surface);border:1px solid var(--line);border-radius:12px;pointer-events:none;padding:8px}
+  .ed .mini svg{width:100%;height:100%}
+  .ed .mini path{fill:var(--ink)}
+  .ed .readout{position:absolute;left:12px;bottom:10px;font:12px Inter,sans-serif;color:var(--soft);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-variant-numeric:tabular-nums;pointer-events:none}
+  .ed .readout:empty{display:none}
+  .ed .help{position:absolute;right:12px;top:12px;bottom:12px;width:min(380px,calc(100% - 24px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px;align-content:start;box-shadow:var(--shadow);z-index:2}
+  .ed .help b{grid-column:1/-1;font-size:13px;margin-top:4px}
+  .ed .help span{color:var(--ink);font-weight:500}
+  .ed .help i{font-style:normal;color:var(--soft)}
+  .ed .guide{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
+  .ed .guide.base{stroke:var(--faint)}
+  .ed .guide.snap{stroke:#ff7a45;stroke-width:1.5}
+  .ed .glabel{fill:var(--faint);font-family:Inter,sans-serif}
+  .ed .ghost{fill:none;stroke:var(--faint);stroke-dasharray:4 4;stroke-width:1;vector-effect:non-scaling-stroke}
+  .ed .shape{fill:var(--ink);fill-opacity:.86;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;cursor:move}
+  .ed .shape.sel{fill:var(--accent);fill-opacity:.5}
+  .ed .hl{stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.7}
+  .ed .pt{fill:var(--surface);stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:grab}
+  .ed .pt.off{fill:var(--accent)}
+  .ed .pt.sel{fill:#ff7a45;stroke:#ff7a45}
+  .ed .pt:hover{stroke-width:3}
+  .ed .hit{fill:transparent;stroke:none;cursor:grab}
+  .ed .wline{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+  .ed .whit{stroke:transparent;stroke-width:16;vector-effect:non-scaling-stroke;cursor:ew-resize}
+  .ed .draft{fill:rgba(255,122,69,.12);stroke:#ff7a45;stroke-width:2;vector-effect:non-scaling-stroke}
+  .ed .segsel{fill:none;stroke:#ff7a45;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .ed .seghov{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.55;pointer-events:none}
+  .ed .marq{fill:rgba(47,84,235,.08);stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+  .ed .bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ed .hint{flex:1;color:var(--faint);font-size:12.5px;min-width:200px}
+  footer{margin-top:48px;text-align:center;color:var(--faint);font-size:12.5px}
+  footer .sep{margin:0 6px}
+  footer .by{color:var(--soft);font-weight:500}
+  @media (max-width:640px){
+    nav{margin-bottom:40px}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .tile .g{font-size:24vw}
+    .bar{flex-wrap:wrap}
+    .bar .file{flex-basis:100%}
+    .ed .box{padding:14px}
+    .ed .canvas{height:50vh}
+    .ed .box{overflow-y:auto}
+    .ed .edmain{flex-direction:column;flex:none}
+    .ed .canvas{flex:none;height:44vh}
+    .ed .layers{width:auto;height:auto;min-height:0;max-height:170px;flex:none}
+    .ed .layers .lnote{display:none}
+    .ed .mini{display:none}
+    .ed .tools button{padding:8px 9px}
+    .alpha .tile .g{font-size:34px}
+  }
+  .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:18px auto 0;font-size:14px;color:var(--soft);opacity:0;transition:opacity .5s}
+  .stats.on{opacity:1}
+  .stats b{color:var(--ink,inherit);font-size:17px;font-variant-numeric:tabular-nums;margin-right:4px}
+  .stats a{color:inherit;text-decoration:none}
+  .stats a:hover b{color:var(--accent)}
+  .stats .sep{opacity:.4}
+  body.loaded .stats{display:none}
+  @media (max-width:520px){.stats .sep{display:none}.stats{gap:4px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./" aria-label="Өү — нүүр хуудас"><div class="logo">ӨҮ</div><span class="brand-name">Өү</span></a>
+    <div class="links">
+      <a class="navlink" href="/belen/">Бэлэн фонт</a>
+      <a class="libbtn" href="/fontsan/"><span class="ic" aria-hidden="true">Aa</span>Фонт сан</a>
+      <a class="navlink" href="/sanal">Санал хүсэлт</a>
+      <div class="engine loading" id="engine"><span class="dot"></span><span id="engineText">Бэлтгэж байна</span></div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Фонтоо <em>Монгол</em><br>болгоё.</h1>
+    <p class="lead">Ө ө Ү ү, мөн дутуу кирилл үсгүүдийг фонтын өөрийн хэлбэрээс нь автоматаар үүсгэнэ. Файл тань таны төхөөрөмжөөс гарахгүй — татахдаа Фонт санд хадгалахыг өөрөө сонговол л нийтлэгдэнэ.</p>
+  </section>
+
+  <label class="drop" id="drop">
+    <div class="icon">Өү</div>
+    <div class="txt">
+      <strong>Фонтоо энд чирж оруулах</strong>
+      <small>эсвэл дарж сонгох · TTF · OTF · WOFF · WOFF2</small>
+    </div>
+    <input type="file" id="file" accept=".ttf,.otf,.woff,.woff2,font/*">
+  </label>
+
+  <div class="stats" id="stats" aria-live="polite">
+    <span>✨ <b data-k="fonts">0</b>фонт монгол болсон</span><span class="sep">·</span>
+    <span><b data-k="people">0</b>хүн ашигласан</span><span class="sep">·</span>
+    <a href="/fontsan/">Фонт санд <b data-k="lib">0</b>фонт</a>
+  </div>
+
+  <div class="bar">
+    <div class="file"><b id="fname"></b><span id="fmeta"></span></div>
+    <button class="btn primary" id="dl" disabled>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+      <span id="dlText">Татах</span>
+    </button>
+  </div>
+
+  <div class="fixbar" id="fixBar" hidden role="region" aria-label="Засах хүсэлт">
+    <div class="ft">
+      <div class="fl"><span class="tag">Засах хүсэлт</span><b id="fixLetters"></b><small id="fixBy"></small></div>
+      <p id="fixMsg"></p>
+    </div>
+    <div class="fa">
+      <button class="btn ghost" type="button" id="fixEdit">✎ Засварлагч нээх</button>
+      <button class="btn primary" type="button" id="fixSend">Засвараа илгээх</button>
+    </div>
+  </div>
+
+  <div class="modes" role="tablist" aria-label="Нэмэх үсэг">
+    <button type="button" role="tab" id="mOU" aria-selected="false">Зөвхөн Ө Ү</button>
+    <button type="button" role="tab" id="mAll" aria-selected="true">Бүх үсэг</button>
+  </div>
+
+  <div class="notice" id="notice"></div>
+  <div class="notice show" id="howBox" hidden style="color:var(--soft);background:var(--surface);border:1px solid var(--line)">
+    Програмаар үүсгэсэн үсгүүд. Дарж хэрхэн үүсгэснийг харна уу:
+    <div class="howchips" id="howChips"></div>
+  </div>
+
+  <section class="stage">
+    <div class="tiles">
+      <div class="tile new"><div class="g pv">Ө</div><div class="cap" id="c0"></div></div>
+      <div class="tile new"><div class="g pv">ө</div><div class="cap" id="c1"></div></div>
+      <div class="tile new"><div class="g pv">Ү</div><div class="cap" id="c2"></div></div>
+      <div class="tile new"><div class="g pv">ү</div><div class="cap" id="c3"></div></div>
+    </div>
+    <div class="alpha" id="alpha" aria-label="Бүх үсэг"></div>
+    <textarea class="sample pv" id="sample" spellcheck="false" rows="4">Өглөөний нар өндөр уулын оройд гэрэлтэв. Үүр цайх үеэр хүүхдүүд өөдрөг дуулав.
+АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ</textarea>
+    <div class="foot"><span class="hint">Текстийг засаж туршиж болно · үсэг дээр дарж өөрөө засна</span>
+      <button class="btn ghost sm" type="button" id="editBtn">✎ Үсэг засах</button></div>
+  </section>
+  <section class="recipes" id="recipes" aria-label="Үсэг бүрийг хэрхэн үүсгэсэн"></section>
+  <div class="msg" id="msg"></div>
+
+
+  <footer><a href="/fontsan/" style="color:inherit">Фонт сан</a> <span class="sep">·</span> <a href="/sanal" style="color:inherit">Санал хүсэлт</a> <span class="sep">·</span> Фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай. <span class="sep">·</span> <span class="by">А.Хонгор</span></footer>
+</div>
+
+<div class="modal" id="howModal" hidden role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="box">
+    <h3 id="howTitle"></h3>
+    <div class="eq" id="howEq"></div>
+    <p id="howText"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="howEdit">✎ Өөрөө засах</button>
+      <button class="btn ghost" type="button" id="howClose">Хаах</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="libModal" hidden role="dialog" aria-modal="true" aria-labelledby="libTitle">
+  <div class="box" style="max-width:500px">
+    <h3 id="libTitle">Фонт санд хадгалах уу?</h3>
+    <p id="libLead">Засварласан фонтоо <a href="/fontsan/" target="_blank" style="color:var(--accent)">Фонт сан</a>-д нийтэлбэл бусад хүмүүс харж, татаж, сэтгэгдэл үлдээж болно.</p>
+    <div class="libform">
+      <label>Нэр (nickname)<input id="libNick" maxlength="40" autocomplete="nickname" placeholder="жишээ нь: Хонгор"></label>
+      <label><span>Тайлбар <small>(заавал биш)</small></span><textarea id="libNote" maxlength="600" rows="3" placeholder="Юу зассан, ямар зорилгоор…"></textarea></label>
+      <label class="chk"><input type="checkbox" id="libLic"><span id="libLicText">Энэ фонтыг өөрчилж, бусдад түгээх эрх надад байгаа. Лиценз нь зөвшөөрдөг (жишээ нь SIL Open Font License, эсвэл миний өөрийн фонт).</span></label>
+      <div class="libmsg" id="libMsg" role="status"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px">
+      <button class="btn ghost" type="button" id="libNo">Үгүй</button>
+      <button class="btn primary" type="button" id="libYes" disabled>Фонт санд хадгалах</button>
+    </div>
+    <div class="libdone" id="libDone" hidden role="status" aria-live="polite">
+      <div class="ck"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 25l8 8 16-17"/></svg></div>
+      <h4>Баярлалаа!</h4>
+      <p id="libDoneText">Таны фонт Фонт санд нэмэгдлээ.</p>
+      <div class="ldbar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="matchModal" hidden role="dialog" aria-modal="true" aria-labelledby="matchTitle">
+  <div class="box" style="max-width:540px">
+    <h3 id="matchTitle">Энэ фонт мөн үү?</h3>
+    <p id="matchText">Таны оруулсан фонттой ижил фонт Фонт санд байна. Өмнө нь хэн нэгэн монгол үсэг нэмээд хадгалсан байж магадгүй.</p>
+    <div class="mlist" id="matchList"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px">
+      <button class="btn ghost" type="button" id="matchNo">Үгүй, өөрөө засна</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="askModal" hidden role="dialog" aria-modal="true" aria-labelledby="askTitle">
+  <div class="box" style="max-width:460px">
+    <h3 id="askTitle">Кирилл үсэг алга байна</h3>
+    <p id="askText"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn ghost" type="button" id="askNo">Үгүй, зөвхөн Ө Ү</button>
+      <button class="btn primary" type="button" id="askYes">«Бүх үсэг» рүү шилжих</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal ed" id="edModal" hidden role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="box">
+    <div class="top">
+      <h3 id="edTitle">Үсэг засах</h3>
+      <span class="meta" id="edWidth"></span>
+      <span class="gap"></span>
+      <button type="button" class="howbtn2" id="edHow" title="Програм энэ үсгийг хэрхэн үүсгэснийг харах">Хэрхэн үүсгэсэн бэ?</button>
+      <button type="button" class="icon" id="edHelpBtn" aria-expanded="false" title="Товчлолууд">?</button>
+    </div>
+    <div class="letrow">
+      <div class="letters" id="edLetters" role="toolbar" aria-label="Засах үсэг"></div>
+      <span class="shapewrap morewrap">
+        <button type="button" class="morebtn" id="edMore" aria-haspopup="menu" aria-expanded="false" title="Фонтын бусад тэмдэгтийг (латин, тоо, цэг таслал…) нээж засах">+ Бусад тэмдэгт</button>
+        <div class="frommenu moremenu" id="moreMenu" role="menu" aria-label="Засах тэмдэгт сонгох" hidden></div>
+      </span>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Хэрэгслүүд">
+      <div class="seg">
+        <button type="button" id="tMove" aria-pressed="true" title="Сонгох, зөөх (V)"><svg viewBox="0 0 16 16"><path d="M3 2l9 5.5-4 1 2.5 4.5-1.6.9L6.4 9.4 3 12z"/></svg>Сонгох</button>
+        <button type="button" id="tAdd" aria-pressed="false" title="Хүрээн дээр цэг нэмэх (A)"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.4"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Цэг</button>
+        <span class="shapewrap">
+          <button type="button" id="tDraw" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" title="Шинэ дүрс: цэгээр, дөрвөлжин, дугуй"><span id="tDrawIco"><svg viewBox="0 0 16 16"><path d="M2 13l3-9 6 2 3 7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span id="tDrawLbl">Дүрс</span> ▾</button>
+          <div class="shapemenu" id="shapeMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-shape="draw" aria-checked="true"><svg viewBox="0 0 16 16"><path d="M3 13C3 7 7 3 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="3" cy="13" r="1.8"/><circle cx="13" cy="3" r="1.8"/></svg>Цэгээр зурах <small>P · чирвэл муруй</small></button>
+            <button type="button" role="menuitemradio" data-shape="rect" aria-checked="false"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Дөрвөлжин <small>R · Shift = тэгш</small></button>
+            <button type="button" role="menuitemradio" data-shape="ellipse" aria-checked="false"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5.8" ry="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Дугуй <small>O · Shift = тойрог</small></button>
+          </div>
+        </span>
+      </div>
+      <div class="seg">
+        <span class="shapewrap">
+          <button type="button" id="tFrom" aria-haspopup="menu" aria-expanded="false" title="Өөр үсгийн хэлбэрийг энэ үсэг рүү нэмэх — хэрэгтэй хэсгийг нь «Тайрах»-аар үлдээнэ">⇲ Үсгээс авах ▾</button>
+          <div class="frommenu" id="fromMenu" role="menu" aria-label="Аль үсгээс авах" hidden></div>
+        </span>
+        <button type="button" id="tCrop" aria-pressed="false" title="Тайрах (K): сонгосон дүрсүүдээс чирсэн хүрээн доторх хэсгийг л үлдээнэ">✂ Тайрах</button>
+      </div>
+      <div class="seg">
+        <button type="button" id="tFlipH" disabled title="Хэвтээ толин тусгал — зүүн баруунаар нь эргүүлэх (Shift+H)"><svg viewBox="0 0 16 16"><path d="M8 1.5v13" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.6" fill="none"/><path d="M6.3 3.5 1.5 12.5h4.8z"/><path d="M9.7 3.5l4.8 9H9.7z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Толь ↔</button>
+        <button type="button" id="tFlipV" disabled title="Босоо толин тусгал — дээш доош нь эргүүлэх (Shift+V)"><svg viewBox="0 0 16 16"><path d="M1.5 8h13" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.6" fill="none"/><path d="M3.5 6.3l9-4.8v4.8z"/><path d="M3.5 9.7l9 4.8V9.7z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Толь ↕</button>
+        <span class="shapewrap">
+          <button type="button" id="tRot" disabled aria-haspopup="menu" aria-expanded="false" title="Эргүүлэх · [ ] — 15°, Shift+[ ] — 1°"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 1.8v4h-4z"/></svg>Эргүүлэх ▾</button>
+          <div class="shapemenu rotmenu" id="rotMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-rot="90">↻ 90° баруун тийш</button>
+            <button type="button" role="menuitem" data-rot="-90">↺ 90° зүүн тийш</button>
+            <button type="button" role="menuitem" data-rot="180">⟲ 180°</button>
+            <div class="rotrow"><input type="number" id="rotDeg" value="15" step="1" min="-360" max="360" aria-label="Эргүүлэх өнцөг (градус)"><span>°</span><button type="button" id="rotGo">Эргүүлэх</button></div>
+            <small>Гараар: [ ] — 15°, Shift + [ ] — 1°</small>
+          </div>
+        </span>
+      </div>
+      <div class="seg">
+        <button type="button" id="tCurve" disabled title="Сонгосон цэгийн дараах шулууныг муруй болгох">⌒ Муруй</button>
+        <button type="button" id="tDup" disabled title="Хувилах (Ctrl+D)">⧉ Хувилах</button>
+        <button type="button" id="tUnite" disabled title="Нэгтгэх: сонгосон дүрсүүдийг нэг дүрс болгоно. Ганц дүрс сонгосон бол давхцсан бусад дүрстэй нь нэгтгэнэ.">⊕ Нэгтгэх</button>
+        <button type="button" id="tSub" disabled title="Хасах: хамгийн сүүлд зурсан сонгосон дүрсийг бусад дүрсээс хасна.">⊖ Хасах</button>
+        <button type="button" id="tDel" disabled title="Устгах (Delete)">✕ Устгах</button>
+      </div>
+      <span class="gap"></span>
+      <div class="seg">
+        <button type="button" id="tUndo" disabled title="Буцаах (Ctrl+Z)">↶</button>
+        <button type="button" id="tRedo" disabled title="Дахин хийх (Ctrl+Shift+Z)">↷</button>
+      </div>
+      <div class="seg">
+        <button type="button" id="zOut" title="Жижигрүүлэх (−)">−</button>
+        <button type="button" id="zFit" title="Бүтэн харах (0)">⤢</button>
+        <button type="button" id="zIn" title="Томруулах (+)">+</button>
+      </div>
+      <button type="button" id="tReset" title="Програмын үүсгэсэн хэлбэрт буцаах">Анхны хэлбэр</button>
+    </div>
+    <div class="edmain">
+    <div class="canvas" id="edCanvas" tabindex="0">
+      <svg id="edSvg" aria-label="Үсгийн хэлбэр"></svg>
+      <div class="mini" aria-hidden="true"><svg id="edMini"></svg></div>
+      <div class="readout" id="edRead"></div>
+      <div class="edempty" id="edEmpty" hidden>
+        <b>Энэ үсэг фонтод байхгүй байна</b>
+        <span>«Дүрс»-ээр зурж, эсвэл өөр үсгээс хэсгийг нь хуулж (Ctrl+C) энд буулгаад (Ctrl+V) нэмээрэй.</span>
+      </div>
+      <div class="help" id="edHelp" hidden>
+        <b>Хулгана</b>
+        <span>Хоосон газар чирэх</span><i>олон цэг сонгох</i>
+        <span>Shift + товших</span><i>сонголтод нэмэх / хасах</i>
+        <span>Шугам дээр товших</span><i>хоёр цэгийн хоорондох шугамыг сонгох</i>
+        <span>Дүрс дээр товших</span><i>дүрсийг бүтнээр сонгох</i>
+        <span>Shift + чирэх</span><i>зөвхөн хэвтээ / босоо зөөх</i>
+        <span>Хүрээн дээр давхар товших</span><i>цэг нэмэх</i>
+        <span>Дугуй</span><i>томруулах / жижигрүүлэх</i>
+        <span>Space + чирэх, дунд товч</span><i>харагдах хэсгийг зөөх</i>
+        <b>Гар</b>
+        <span>V · A</span><i>сонгох · цэг нэмэх</i>
+        <span>P · R · O</span><i>цэгээр зурах · дөрвөлжин · дугуй</i>
+        <span>Цэгээр зурахдаа чирэх</span><i>муруй цэг (бариулуудыг гаргана)</i>
+        <span>Сумнууд (Shift ×10)</span><i>сонгосныг 1 нэгжээр зөөх</i>
+        <span>Ctrl+A · Esc</span><i>бүгдийг сонгох · сонголт цуцлах</i>
+        <span>Ctrl+C · Ctrl+V · Ctrl+D</span><i>хуулах · буулгах (өөр үсэгт ч) · хувилах</i>
+        <span>Ctrl+Z · Ctrl+Shift+Z</span><i>буцаах · дахин хийх</i>
+        <span>Delete</span><i>устгах</i>
+        <span>⊕ Нэгтгэх</span><i>сонгосон дүрсүүдийг нэг дүрс болгох</i>
+        <span>⊖ Хасах</span><i>сүүлд зурсан дүрсийг бусдаас хасах (жишээ нь тэгш өнцөгт зураад хас)</i>
+        <span>Shift+H · Shift+V</span><i>сонгосныг хэвтээ · босоо толин тусгал</i>
+        <span>[ · ]</span><i>сонгосныг 15° эргүүлэх (Shift — 1°)</i>
+        <span>+ · − · 0</span><i>томруулах · жижигрүүлэх · бүтэн харах</i>
+        <b>Давхарга</b>
+        <span>👁 · 🔒</span><i>нуух (фонтод орохгүй) · түгжих (засагдахгүй)</i>
+        <span>Нэр дээр давхар товших</span><i>нэр солих</i>
+      </div>
+    </div>
+    <aside class="layers" aria-label="Давхаргууд">
+      <div class="lh"><b>Давхарга</b><span id="layCount"></span></div>
+      <div class="ll" id="layList" role="list"></div>
+      <p class="lnote">Шинэ дүрс бүр тусдаа давхарга болно. Нуусан давхарга фонтод орохгүй.</p>
+    </aside>
+    </div>
+    <div class="bottom">
+      <span class="hint" id="edHint"></span>
+      <button class="btn ghost" type="button" id="edCancel">Болих</button>
+      <button class="btn primary" type="button" id="edSave">Хадгалах</button>
+    </div>
+  </div>
+</div>
+
+<script type="text/plain" id="pysrc">__PYSRC__</script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let py = null, srcBytes = null, srcName = '', info = null, faceN = 0, currentFace = null, overwrite = false;
+  const BETA = __BETA__;
+  let mode = BETA ? 'all' : 'ou', edits = {}, baseBytes = null, extraCps = [];
+  try { const sm = localStorage.getItem('ou-mode'); if (sm === 'ou' || sm === 'all') mode = sm; } catch (e) {}
+
+  function engine(state, text) {
+    $('engine').className = 'engine ' + state;
+    $('engineText').textContent = text;
+  }
+  function msg(t) { $('msg').textContent = t || ''; }
+
+  const pyReady = (async () => {
+    if (typeof loadPyodide !== 'function') throw new Error('Холболт тасарсан байна. Хуудсаа дахин ачаална уу.');
+    const p = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+    await p.loadPackage(['fonttools']);
+    try { await p.loadPackage(['brotli']); } catch (e) {}
+    p.FS.writeFile('/home/pyodide/mnfont.py', $('pysrc').textContent);
+    p.runPython('import sys, json; sys.path.insert(0, "/home/pyodide"); import mnfont');
+    py = p;
+  })();
+  pyReady.then(() => engine('ready', 'Бэлэн'))
+         .catch(e => engine('err', 'Ачаалж чадсангүй'));
+
+  function bytesFromPy(proxy) {
+    const buf = proxy.getBuffer('u8'); const a = buf.data.slice(); buf.release(); return a;
+  }
+  function shortErr(e) { const l = String(e && e.message || e).trim().split('\n'); return l[l.length - 1]; }
+
+  // ----- input -----
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  document.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) { endFix(); loadFile(f); } });
+  $('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) { endFix(); loadFile(f); } e.target.value = ''; });
+
+  async function loadFile(file) {
+    srcName = file.name; overwrite = false; edits = {}; baseBytes = null; extraCps = [];
+    srcBytes = new Uint8Array(await file.arrayBuffer());
+    msg('Уншиж байна…');
+    try { await pyReady; } catch (e) { msg('Боловсруулагч ачаалагдаагүй байна. Хуудсаа дахин ачаална уу.'); return; }
+    try {
+      py.globals.set('src_js', srcBytes);
+      info = JSON.parse(py.runPython('json.dumps(mnfont.font_info(bytes(src_js.to_py())))'));
+    } catch (e) { msg('Энэ файлыг фонт гэж уншиж чадсангүй.'); return; }
+    $('fname').textContent = info.family + ' ' + info.style;
+    $('fmeta').textContent = info.format + ' · ' + info.glyphs + ' тэмдэгт';
+    document.body.classList.add('loaded');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    notice();
+    captions();
+    renderAlpha();
+    regenerate();
+    srcSha = '';
+    if (fixCtx) { startFixUI(); return; }
+    const mine = srcBytes;
+    const found = await checkLibrary(mine);
+    if (mine !== srcBytes) return;
+    if (found) showMatches(found); else askAllLetters();
+  }
+  // ----- fixing a "Засах хүсэлт" from the Фонт сан: /?fix=<font id>&req=<request id> -----
+  var fixCtx = null;
+  function endFix() {
+    if (!fixCtx) return;
+    fixCtx = null; $('fixBar').hidden = true;
+    try { setMode(localStorage.getItem('ou-mode') || 'ou', true); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  }
+  function startFixUI() {
+    const r = fixCtx.req || {};
+    $('fixLetters').textContent = r.letters || '';
+    $('fixBy').textContent = (r.nickname ? r.nickname + ' · ' : '') + (fixCtx.title || '');
+    $('fixMsg').textContent = r.message || 'Энэ фонтын үсгийг засаад «Засвараа илгээх» дарна уу.';
+    $('fixSend').disabled = false; $('fixSend').textContent = 'Засвараа илгээх';
+    $('fixBar').hidden = false;
+    const first = [...(r.letters || '')].map(c => c.codePointAt(0)).find(cp => ALL_CPS.includes(cp));
+    setTimeout(() => { if (baseBytes) openEditor(first || 0x0410); }, 300);
+  }
+  $('fixEdit').onclick = () => { const r = (fixCtx && fixCtx.req) || {}; const cp = [...(r.letters || '')].map(c => c.codePointAt(0)).find(c => ALL_CPS.includes(c)); openEditor(cp || 0x0410); };
+  $('fixSend').onclick = () => {
+    if (!fixCtx || !py || !srcBytes) return;
+    if (!Object.keys(activeEdits()).length) { msg('Эхлээд үсгээ засаад «Хадгалах» дарна уу.'); $('fixEdit').focus(); return; }
+    let r; try { r = build(outFamily()); } catch (e) { msg('Алдаа: ' + shortErr(e)); return; }
+    offerLibrary(r.bytes);
+  };
+  async function bootFix() {
+    const q = new URLSearchParams(location.search);
+    const id = parseInt(q.get('fix'), 10), req = parseInt(q.get('req'), 10) || null;
+    if (!id) return;
+    msg('Фонт сангаас ачаалж байна…');
+    try {
+      const lj = await (await fetch('/api/lib')).json();
+      const it = (lj.items || []).find(x => x.id === id);
+      if (!it) { msg('Энэ фонт Фонт санд олдсонгүй.'); return; }
+      const root = it.parent_id || it.id;
+      let rq = null;
+      if (req) { try { const cj = await (await fetch('/api/lib/' + root + '/comments')).json(); rq = (cj.items || []).find(c => c.id === req && c.kind === 'request') || null; } catch (e) {} }
+      const fr = await fetch('/api/lib/' + id + '/font' + (it.v ? '?v=' + it.v : ''));
+      if (!fr.ok) { msg('Фонтыг ачаалж чадсангүй.'); return; }
+      const buf = await fr.arrayBuffer();
+      fixCtx = { id, root, reqId: rq && !rq.fixed_font_id ? req : null, req: rq, title: (it.title || '').replace(/\s+MN$/, '') };
+      if (rq && rq.fixed_font_id) msg('Энэ хүсэлтийг ' + (rq.fixed_by || 'хэн нэгэн') + ' аль хэдийн зассан байна. Та дахин засаж шинэ хувилбар оруулж болно.');
+      setMode('all', true);
+      await loadFile(new File([buf], (it.title || 'font') + '.woff'));
+    } catch (e) { msg('Фонт сангаас ачаалж чадсангүй (сүлжээ).'); }
+  }
+  function outFamily() { return /\sMN$/.test(info.family) ? info.family : info.family + ' MN'; }
+  // ----- is this font already in the Фонт сан? -----
+  let srcSha = '', matchFocus = null;
+  async function sha256Hex(bytes) {
+    try { const d = await crypto.subtle.digest('SHA-256', bytes); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+    catch (e) { return ''; }
+  }
+  async function checkLibrary(bytes) {
+    srcSha = await sha256Hex(bytes);
+    const q = new URLSearchParams({ sha: srcSha, family: info.family || '', style: info.style || '' });
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 4000);
+      const r = await fetch('/api/lib/match?' + q, { signal: ctl.signal }); clearTimeout(tm);
+      const j = await r.json();
+      return j && j.items && j.items.length ? j.items : null;
+    } catch (e) { return null; }
+  }
+  function showMatches(items) {
+    const list = $('matchList'); list.innerHTML = '';
+    const exact = items.some(it => it.same_file);
+    $('matchTitle').textContent = 'Энэ фонт мөн үү?';
+    $('matchText').textContent = exact
+      ? 'Яг энэ фонтыг өмнө нь хэн нэгэн засаад Фонт санд хадгалсан байна. Шууд татаж авч болно.'
+      : 'Фонт санд ижил нэртэй фонт байна. Хэрэв таны фонт мөн бол засварласан хувилбарыг нь шууд татаж болно.';
+    items.slice(0, 3).forEach(it => {
+      let ch = {}; try { ch = JSON.parse(it.changes || '{}'); } catch (e) {}
+      const d = document.createElement('div'); d.className = 'mitem';
+      const h = document.createElement('div'); h.className = 'mh';
+      const b = document.createElement('b'); b.textContent = it.title || 'Нэргүй фонт';
+      const by = document.createElement('span'); by.textContent = (it.nickname || 'Нэргүй') + ' · ' + String(it.created_at || '').slice(0, 10);
+      h.append(b, by);
+      if (it.same_file) { const sm = document.createElement('span'); sm.className = 'same'; sm.textContent = 'Яг ижил файл'; h.appendChild(sm); }
+      const p = document.createElement('div'); p.className = 'mp loading'; p.textContent = 'Ачаалж байна…';
+      const c = document.createElement('div'); c.className = 'mc';
+      c.textContent = (ch.mode === 'all' ? 'Бүх үсэг' : 'Зөвхөн Ө Ү') + (ch.added ? ' · Нэмсэн: ' + ch.added : '') + (ch.edited ? ' · Гараар зассан: ' + ch.edited : '');
+      const a = document.createElement('div'); a.className = 'ma';
+      const yes = document.createElement('a'); yes.className = 'btn primary'; yes.textContent = 'Тийм, энэ — татах';
+      yes.href = '/api/lib/' + it.id + '/font';
+      yes.download = (it.title || 'font').replace(/[^\p{L}\p{N}\- ]/gu, '').trim().replace(/\s+/g, '-') + '-MN.woff';
+      yes.onclick = () => { setTimeout(() => { closeMatch(false); msg('Фонт сангаас татлаа · ' + (it.title || '')); }, 200); };
+      const view = document.createElement('a'); view.className = 'btn ghost'; view.textContent = 'Фонт санд харах';
+      view.href = '/fontsan/f/' + it.id; view.target = '_blank';
+      a.append(yes, view);
+      d.append(h, p, c, a); list.appendChild(d);
+      const fam = 'libm' + it.id;
+      new FontFace(fam, 'url(/api/lib/' + it.id + '/font)').load().then(ff => {
+        document.fonts.add(ff); p.style.fontFamily = '"' + fam + '", Inter, sans-serif'; p.classList.remove('loading');
+        p.textContent = 'Өглөө үүр цайх · Монгол';
+      }).catch(() => { p.textContent = ''; p.style.minHeight = '0'; });
+    });
+    matchFocus = document.activeElement;
+    $('matchModal').hidden = false;
+    const first = list.querySelector('.btn'); if (first) first.focus();
+  }
+  function closeMatch(thenAsk) {
+    $('matchModal').hidden = true;
+    if (matchFocus && matchFocus.focus) matchFocus.focus();
+    if (thenAsk) askAllLetters(); else maybeCoach();
+  }
+  $('matchNo').onclick = () => closeMatch(true);
+  $('matchModal').addEventListener('click', e => { if (e.target === $('matchModal')) closeMatch(true); });
+  $('matchModal').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeMatch(true); } });
+  // ----- one-time hint: "press the ? on a letter" -----
+  let coachEl = null, coachT = null;
+  function coachSeen() { try { return localStorage.getItem('ou-howhint') === '1'; } catch (e) { return false; } }
+  function hideCoach(remember) {
+    if (coachEl) { coachEl.remove(); coachEl = null; }
+    document.querySelectorAll('.howi.pulse').forEach(b => b.classList.remove('pulse'));
+    if (remember) try { localStorage.setItem('ou-howhint', '1'); } catch (e) {}
+  }
+  function placeCoach() {
+    if (!coachEl) return;
+    const t = coachEl._target;
+    if (!t || !t.isConnected || !t.offsetParent) { hideCoach(false); return; }
+    const r = t.getBoundingClientRect(), cw = coachEl.offsetWidth, ch = coachEl.offsetHeight;
+    let left = r.left + r.width / 2 + window.scrollX - cw + 25;
+    left = Math.max(window.scrollX + 8, left);
+    coachEl.style.left = left + 'px';
+    coachEl.style.top = (r.top + window.scrollY - ch - 12) + 'px';
+    coachEl.style.setProperty('--ax', Math.max(10, Math.min(cw - 24, left + cw - (r.left + r.width / 2 + window.scrollX) - 7)) + 'px');
+  }
+  function maybeCoach() {
+    clearTimeout(coachT);
+    coachT = setTimeout(() => {
+      if (coachSeen() || !info || !$('askModal').hidden || !$('edModal').hidden || !$('howModal').hidden) return;
+      const target = mode === 'all' ? document.querySelector('#alpha .howi') : document.querySelector('.tiles .tile .howi');
+      if (!target || !target.offsetParent) return;
+      hideCoach(false);
+      document.querySelectorAll(mode === 'all' ? '#alpha .howi' : '.tiles .howi').forEach(b => b.classList.add('pulse'));
+      coachEl = document.createElement('div'); coachEl.className = 'coach'; coachEl.setAttribute('role', 'status');
+      coachEl.innerHTML = '<span class="spark">✨</span>Үсгийн доорх <b>?</b> дээр дарж хэрхэн үүсгэснийг хараарай<button class="x" type="button" aria-label="Хаах">✕</button>';
+      coachEl._target = target;
+      coachEl.onclick = () => hideCoach(true);
+      document.body.appendChild(coachEl);
+      placeCoach();
+    }, 700);
+  }
+  window.addEventListener('resize', placeCoach);
+  document.addEventListener('click', e => { if (coachEl && e.target.closest && e.target.closest('.howi')) hideCoach(true); }, true);
+
+  // In "Ө Ү only" mode, offer the all-letters tab when the font lacks Cyrillic
+  let askFocus = null;
+  function askAllLetters() {
+    if (mode !== 'ou' || !info || info.cyr >= 64 || (info.suggest && info.suggest.faux)) { maybeCoach(); return; }
+    const miss = (info.cyrMissing || '').length;
+    $('askTitle').textContent = info.cyr === 0 ? 'Энэ фонтод кирилл үсэг алга' : 'Энэ фонтод ' + miss + ' кирилл үсэг дутуу';
+    $('askText').textContent = (info.cyr === 0
+      ? 'Зөвхөн Ө Ү нэмбэл бусад монгол үсэг өөр фонтоор харагдана. '
+      : 'Дутуу үсгүүд (' + info.cyrMissing.slice(0, 20) + (miss > 20 ? '…' : '') + ') өөр фонтоор харагдана. ')
+      + '«Бүх үсэг» таб дутуу бүх үсгийг фонтын өөрийн хэлбэрээс үүсгэнэ.';
+    askFocus = document.activeElement;
+    $('askModal').hidden = false; $('askYes').focus();
+  }
+  function closeAsk() { $('askModal').hidden = true; if (askFocus && askFocus.focus) askFocus.focus(); maybeCoach(); }
+  $('askYes').onclick = () => { closeAsk(); setMode('all'); };
+  $('askNo').onclick = closeAsk;
+  $('askModal').addEventListener('click', e => { if (e.target === $('askModal')) closeAsk(); });
+  $('askModal').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeAsk(); } });
+
+  function notice() {
+    const n = $('notice'); const has = Object.values(info.has).every(Boolean);
+    let t = '';
+    if (has && !overwrite) t = 'Энэ фонтод Ө, Ү аль хэдийн байна. ';
+    else if (mode === 'ou') t = '';
+    else if (info.cyr < 64 && info.suggest && !info.suggest.faux) t = (info.cyr === 0 ? 'Энэ фонтод кирилл үсэг байхгүй байсан тул' : 'Дутуу кирилл үсгүүдийг') + ' фонтын өөрийн үсгүүдээс автоматаар үүсгэлээ.' +
+      (info.fauxFound ? ' Латин үсгийн байранд кирилл хэлбэр зурагдсаныг таньж ашиглалаа: ' + info.fauxFound + '.' : '') +
+      ' Үр дүнг доорх жишээ текстээр шалгаарай.';
+    else if (info.cyr === 0) t = 'Энэ фонтын латин үсгүүдэд кирилл маягийн хэлбэр зурагдсан тул бусад кирилл үсгийг автоматаар үүсгэх боломжгүй. Зөвхөн Ө ө Ү ү нэмэгдэнэ.';
+    else if (info.cyr < 64) t = 'Дутуу кирилл үсэг: ' + info.cyrMissing + '. Эдгээр нь өөр фонтоор харагдана.';
+    n.innerHTML = '';
+    n.appendChild(document.createTextNode(t));
+    if (has && !overwrite) {
+      const a = document.createElement('a'); a.href = '#'; a.textContent = 'Шинээр үүсгэж солих';
+      a.style.color = 'inherit'; a.style.fontWeight = '600';
+      a.onclick = e => { e.preventDefault(); overwrite = true; notice(); regenerate(); };
+      n.appendChild(a);
+    }
+    n.classList.toggle('show', !!t);
+    renderHowChips();
+  }
+  function renderHowChips() {
+    const box = $('howChips'); box.innerHTML = '';
+    const m = (mode === 'all' && autoMap()) || {};
+    const keys = Object.keys(m).filter(k => m[k].make || m[k].t !== 'none' || m[k].src2);
+    keys.forEach(k => {
+      const ch = String.fromCharCode(+k), st = m[k];
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = ch;
+      b.setAttribute('aria-label', ch + ' үсгийг хэрхэн үүсгэснийг харах');
+      b.onclick = () => showHow(ch, st);
+      box.appendChild(b);
+    });
+    $('howBox').hidden = true; // the full list below the letters replaces these chips
+  }
+
+  function captions() {
+    const ue = info.ue || [null, null];
+    const lab = (k, src, low) => {
+      if (!k) return '';
+      if (k[0] === 'copy') return '<i>' + k[1] + '</i>-ээс хуулсан';
+      if (k[0] === 'fork' || k[0] === 'xfork') return '<i>' + k[1] + '</i> + <i>' + (low && !info.capslike ? 'l' : 'I') + '</i>-ээс угсарсан';
+      if (k[0] === 'stem') return '<i>' + k[1] + '</i> + доош сүүл';
+      return '';
+    };
+    $('c0').innerHTML = '<i>О</i> + зураас';
+    $('c1').innerHTML = '<i>о</i> + зураас';
+    $('c2').innerHTML = lab(ue[0]);
+    $('c3').innerHTML = lab(ue[1], null, true);
+  }
+
+  function activeEdits() {
+    const e = {};
+    Object.keys(edits).forEach(k => { if (mode === 'all' || OU.includes(+k) || !ALL_CPS.includes(+k)) e[k] = edits[k]; });
+    return e;
+  }
+  function build(family) {
+    py.globals.set('src_js', srcBytes);
+    py.globals.set('opts_js', JSON.stringify({ overwrite, family: family || '', onlyOU: mode === 'ou',
+      map: mode === 'all' ? autoMap() : null }));
+    py.globals.set('edits_js', JSON.stringify(activeEdits()));
+    const res = py.runPython(
+      'out, base, ext = mnfont.build_all(bytes(src_js.to_py()), json.loads(opts_js), json.loads(edits_js))\n' +
+      '(out, base, ext)');
+    const o = res.get(0); const bytes = bytesFromPy(o); o.destroy();
+    const b = res.get(1); baseBytes = bytesFromPy(b); b.destroy();
+    const ext = res.get(2); res.destroy();
+    try { howNotes = JSON.parse(py.runPython('json.dumps(mnfont.HOW_NOTES)')) || {}; } catch (e) { howNotes = {}; }
+    return { bytes, ext };
+  }
+
+  // ----- mode tabs -----
+  const OU = [0x04E8, 0x04E9, 0x04AE, 0x04AF];
+  function setMode(m, quiet) {
+    mode = m;
+    if (!fixCtx) try { localStorage.setItem('ou-mode', m); } catch (e) {}
+    $('mOU').setAttribute('aria-selected', m === 'ou'); $('mAll').setAttribute('aria-selected', m === 'all');
+    document.body.classList.toggle('all', m === 'all');
+    if (info) renderAlpha();
+    if (!quiet && info) { notice(); regenerate(); if (coachEl) maybeCoach(); }
+  }
+  $('mOU').onclick = () => setMode('ou');
+  $('mAll').onclick = () => setMode('all');
+  $('mAll').title = 'Дутуу бүх кирилл үсгийг үүсгэнэ';
+  setMode(mode, true);
+
+  async function regenerate() {
+    if (!py || !srcBytes) return;
+    msg('');
+    try {
+      const r = build('');
+      if (!r.bytes.length) { $('dl').disabled = true; return; }
+      $('dl').disabled = false;
+      $('dlText').textContent = 'Татах .' + r.ext;
+      const face = new FontFace('MNPreview' + (++faceN), r.bytes.slice().buffer);
+      await face.load();
+      document.fonts.add(face);
+      if (currentFace) document.fonts.delete(currentFace);
+      currentFace = face;
+      document.querySelectorAll('.pv').forEach(el => { el.style.fontFamily = '"' + face.family + '", Inter, sans-serif'; });
+      markEdited();
+    } catch (e) { msg('Алдаа гарлаа: ' + shortErr(e)); }
+  }
+
+
+
+  // ----- automatic Cyrillic for fonts that lack it -----
+  function autoMap() {
+    if (!info || !info.suggest || info.suggest.faux) return null;
+    const m = {};
+    info.suggest.letters.forEach(l => { if (!l.has && l.sug) m[l.cp] = l.sug; });
+    return Object.keys(m).length ? m : null;
+  }
+
+  // ----- "how was this letter made?" -----
+  const RECIPES = {
+    'З': [['B'], 'Фонтод «3» тоо байхгүй тул B үсгийн ишийг хасаж, хоёр гэдсийг нь З болгосон.'],
+    'Ч': [['H'], 'H үсгийн зүүн доод хөлийг хасаж угсарсан.'],
+    'Ш': [['U', 'H'], 'U-г голоор нь хувааж, завсрыг U-гийн өөрийн ёроолоор холбоод, дунд нь H-ийн хөлийн дээд хэсгийг иш болгосон.'],
+    'Щ': [['U', 'H'], 'Ш-ийн адилаар угсраад, баруун доод буланд H-ийн хөлийн үзүүрийг сүүл болгож залгасан.'],
+    'Ц': [['U', 'H'], 'U үсгийн баруун доод буланд H-ийн хөлийн үзүүрийг сүүл болгож залгасан.'],
+    'Ж': [['K', 'H'], 'K үсгийн гарыг толин тусгалаар хоёр тал руу нь тавьж, дунд нь иш нэмсэн.'],
+    'Ф': [['O', 'H'], 'O үсгийг голоор нь хувааж, хооронд нь H-ийн хөлийг иш болгон сунгаж тавьсан.'],
+    'Ю': [['H', 'O'], 'H-ийн иш, H-ийн хөндлөн зураас, O үсгийг залгасан.'],
+    'Д': [['H', 'T'], 'H-ийн хөлөөр П үүсгэж, доор нь T-гийн дээд зураасыг сунгаж суурь болгоод, H-ийн хөлийн үзүүрээр хоёр хөл хийсэн.'],
+    'Л': [['Y', 'T'], 'Y-гийн дээд гарыг тасдаж доод ишийг нь зүүн хөл болгоод, баруун талын зураасыг нь тасалсан T-тэй залгасан.'],
+    'Б': [['P', 'E'], 'P-г урвуулж Ь болгоод, дээр нь E үсгийн дээд гарыг нэмсэн.'],
+    'Ъ': [['T', 'P'], 'T үсгийн зүүн гарыг урвуулсан P (Ь)-д залгасан.'],
+    'Э': [['C', 'H'], 'C үсгийг толин тусгал болгож, H-ийн хөндлөн зураасыг дунд нь тавьсан.'],
+    'Ё': [['E'], 'E үсгийн дээр хоёр цэг нэмсэн.'],
+    'У': [['V'], 'V үсгийг дээд хэсэгт нь багтааж, баруун гарыг нь доош суурь шугам хүртэл үргэлжлүүлсэн.'],
+    'Й': [['N'], 'N-ийг толин тусгал болгож (И), дээр нь тэмдэг нэмсэн.'],
+    'П': [['H', 'T'], 'H үсгийн хоёр хөл дээр T-гийн дээд зураасыг сунгаж тавьсан.'],
+    'Ы': [['P', 'H'], 'Урвуулсан P (Ь)-ийн хажууд H-ийн ишийг залгасан.'],
+    'Ө': [['O'], 'O үсгийн дотор хөндлөн зураас нэмсэн.'],
+  };
+  const TFTXT = { none: 'хэлбэрийг шууд ашигласан', mirror: 'толин тусгал болгосон (↔)', flip: 'дээш доош нь урвуулсан (↕)', rot: '180° эргүүлсэн (⟲)' };
+  function glyphTile(ch, label, res) {
+    const d = document.createElement('div'); d.className = 'gl' + (res ? ' res' : '');
+    const g = document.createElement('div'); g.className = 'g';
+    g.textContent = ch;
+    if (currentFace) g.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
+    const s = document.createElement('small'); s.textContent = label;
+    d.append(g, s); return d;
+  }
+  function showHow(ch, st) {
+    const eq = $('howEq'); eq.innerHTML = '';
+    let text = '';
+    if (st && st.make || !st) {
+      const r = RECIPES[ch] || [[], 'Фонтын өөрийн хэсгүүдээс угсарсан.'];
+      r[0].forEach((src, i) => {
+        if (i) { const op = document.createElement('span'); op.className = 'op'; op.textContent = '+'; eq.appendChild(op); }
+        eq.appendChild(glyphTile(src, 'эх үсэг'));
+      });
+      text = r[1];
+    } else {
+      eq.appendChild(glyphTile(st.src, 'эх үсэг'));
+      if (st.src2) { const op = document.createElement('span'); op.className = 'op'; op.textContent = '+'; eq.append(op, glyphTile(st.src2, 'эх үсэг')); }
+      text = '«' + st.src + '» үсгийн ' + (TFTXT[st.t] || TFTXT.none) + (st.src2 ? ', хажууд нь «' + st.src2 + '»-г залгасан.' : '.');
+    }
+    const ar = document.createElement('span'); ar.className = 'op'; ar.textContent = '→';
+    eq.append(ar, glyphTile(ch, 'үр дүн', true));
+    $('howTitle').textContent = ch + ' үсгийг хэрхэн үүсгэсэн бэ';
+    howCh = ch;
+    $('howText').textContent = text + ' Жижиг «' + ch.toLowerCase() + '» нь үүнтэй ижил хэлбэртэй.';
+    lastHowFocus = document.activeElement;
+    const m = $('howModal'); m.hidden = false; $('howClose').focus();
+  }
+  let lastHowFocus = null, howCh = null;
+  $('howEdit').addEventListener('click', () => {
+    $('howModal').hidden = true;
+    const cp = howCh.codePointAt(0);
+    if (E) selectLetter(cp); else openEditor(cp);
+  });
+  function showCustom(ch, srcs, text) {
+    showHow(ch, { make: true });
+    const eq = $('howEq'); eq.innerHTML = '';
+    srcs.forEach((src, i) => {
+      if (i) { const op = document.createElement('span'); op.className = 'op'; op.textContent = '+'; eq.appendChild(op); }
+      eq.appendChild(glyphTile(src, 'эх үсэг'));
+    });
+    const ar = document.createElement('span'); ar.className = 'op'; ar.textContent = '→';
+    eq.append(ar, glyphTile(ch, 'үр дүн', true));
+    $('howText').textContent = text + ' Жижиг «' + ch.toLowerCase() + '» нь үүнтэй ижил хэлбэртэй.';
+  }
+  function fauxMap() { // "B→Б Y→Ч" → {Б: 'B', Ч: 'Y'}
+    const m = {};
+    (info && info.fauxFound || '').split(/\s+/).forEach(p => { const [a, b] = p.split('→'); if (a && b && !m[b]) m[b] = a.toUpperCase(); });
+    return m;
+  }
+  const TFBADGE = { mirror: '↔', flip: '↕', rot: '⟲' };
+  let howNotes = {};
+  function howData(up) { // {srcs, badge, text} for a generated letter, by its capital's code point
+    const ch = String.fromCodePoint(up);
+    const note = howNotes[up];
+    if (note) return note[1] === 'FAIL'
+      ? { srcs: [], text: 'Энэ үсгийг фонтын хэсгүүдээс автоматаар үүсгэж чадсангүй. «Өөрөө засах» дарж зурж, эсвэл өөр үсгээс хуулж нэмээрэй.' }
+      : { srcs: note[0], text: note[1] };
+    if (up === 0x04E8) return { srcs: ['O'], text: 'O үсгийн дотор хөндлөн зураас нэмсэн.' };
+    if (up === 0x04AE) {
+      const k = info && info.ue && info.ue[0];
+      if (k && k[0] === 'copy') return { srcs: [k[1]], text: '«' + k[1] + '» үсгийг шууд хуулсан.' };
+      if (k && (k[0] === 'fork' || k[0] === 'xfork')) return { srcs: [k[1], 'I'], text: '«' + k[1] + '» үсгийн доор шулуун хөл залгасан.' };
+      if (k && k[0] === 'stem') return { srcs: [k[1]], text: '«' + k[1] + '» үсэгт доош сүүл нэмсэн.' };
+      return { srcs: ['Y'], text: 'Y үсгээс үүсгэсэн.' };
+    }
+    const fx = fauxMap();
+    if (fx[ch]) return { srcs: [fx[ch]], text: 'Энэ фонтын «' + fx[ch] + '» үсгийн байранд ' + ch + ' хэлбэр зурагдсан байсныг таньж, шууд ашигласан.' };
+    const st = (autoMap() || {})[up];
+    if (st && st.make) { const r = RECIPES[ch] || [[], 'Фонтын өөрийн хэсгүүдээс угсарсан.']; return { srcs: r[0], text: r[1] }; }
+    if (st) return { srcs: [fixSrc(st.src)].concat(st.src2 ? [fixSrc(st.src2)] : []), badge: TFBADGE[st.t],
+      text: '«' + fixSrc(st.src) + '» үсгийн ' + (TFTXT[st.t] || TFTXT.none) + (st.src2 ? ', хажууд нь «' + st.src2 + '»-г залгасан.' : '.') };
+    return { srcs: [], text: 'Латин үсгүүдээс ижил хэлбэртэйг нь хуулсан.' };
+  }
+  function fixSrc(L) { // a Latin slot drawn as Cyrillic was replaced by its lowercase twin
+    const alt = new Set((info && info.fauxFound || '').split(/\s+/).map(p => p.split('→')[0]).filter(Boolean));
+    return alt.has(L) ? L.toLowerCase() : L;
+  }
+  function howFor(up) {
+    const ch = String.fromCodePoint(up), st = (autoMap() || {})[up];
+    if (st && !st.make && !fauxMap()[ch] && up !== 0x04E8 && up !== 0x04AE) return showHow(ch, st);
+    const d = howData(up); showCustom(ch, d.srcs, d.text);
+  }
+  function renderRecipes() {
+    const box = $('recipes'); box.innerHTML = '';
+    if (mode !== 'all' || !info || !info.suggest) return;
+    const had = new Set(info.suggest.letters.filter(l => l.has).map(l => l.cp)), fx = fauxMap();
+    const ups = [...ALPHA].map(c => c.codePointAt(0)).filter(cp => !had.has(cp) || fx[String.fromCodePoint(cp)]);
+    if (!ups.length) return;
+    const h = document.createElement('h2'); h.textContent = 'Үсэг бүрийг хэрхэн үүсгэсэн бэ';
+    const sub = document.createElement('div'); sub.className = 'sub';
+    sub.textContent = ups.length + ' үсгийг фонтын өөрийн үсгүүдээс үүсгэлээ. Таалагдахгүй байвал «Засах» дарж өөрөө засаарай.';
+    const grid = document.createElement('div'); grid.className = 'rgrid';
+    const ff = currentFace ? '"' + currentFace.family + '", Inter, sans-serif' : '';
+    ups.forEach(up => {
+      const ch = String.fromCodePoint(up), lo = up === 0x04E8 ? 'ө' : up === 0x04AE ? 'ү' : ch.toLowerCase(), d = howData(up);
+      const c = document.createElement('div'); c.className = 'rcard';
+      const eq = document.createElement('div'); eq.className = 'eq';
+      d.srcs.forEach((sc, i) => {
+        if (i) { const op = document.createElement('span'); op.className = 'op'; op.textContent = '+'; eq.appendChild(op); }
+        const g = document.createElement('span'); g.className = 'sg pv'; g.textContent = sc; if (ff) g.style.fontFamily = ff;
+        if (i === 0 && d.badge) { const b = document.createElement('i'); b.textContent = d.badge; g.appendChild(b); }
+        eq.appendChild(g);
+      });
+      if (d.srcs.length) { const ar = document.createElement('span'); ar.className = 'op'; ar.textContent = '→'; eq.appendChild(ar); }
+      const r = document.createElement('span'); r.className = 'rs pv'; r.textContent = ch + lo; if (ff) r.style.fontFamily = ff;
+      eq.appendChild(r);
+      const p = document.createElement('p'); const b = document.createElement('b'); b.textContent = ch + ' — ';
+      p.append(b, document.createTextNode(d.text));
+      const e = document.createElement('button'); e.type = 'button'; e.className = 'redit'; e.textContent = '✎ Засах';
+      e.setAttribute('aria-label', ch + ' үсгийг засах'); e.onclick = () => openEditor(up);
+      c.append(eq, p, e); grid.appendChild(c);
+    });
+    box.append(h, sub, grid);
+  }
+  function hideHow() { $('howModal').hidden = true; if (lastHowFocus && lastHowFocus.focus) lastHowFocus.focus(); }
+  $('howClose').addEventListener('click', hideHow);
+  $('howModal').addEventListener('click', e => { if (e.target === $('howModal')) hideHow(); });
+  $('howModal').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); hideHow(); } });
+
+  // ----- all-letters grid -----
+  function renderAlpha() {
+    const box = $('alpha'); box.innerHTML = '';
+    if (mode !== 'all' || !info) return;
+    const had = new Set((info.suggest && info.suggest.letters || []).filter(l => l.has).map(l => l.cp));
+    ALL_CPS.forEach((cp, i) => {
+      if (i === 35) { const br = document.createElement('div'); br.style.cssText = 'grid-column:1/-1;height:6px'; box.appendChild(br); }
+      const ch = String.fromCodePoint(cp), up = cp >= 0x0430 && cp <= 0x044F ? cp - 0x20 : cp === 0x0451 ? 0x0401 : cp === 0x04E9 ? 0x04E8 : cp === 0x04AF ? 0x04AE : cp;
+      const t = document.createElement('div'); t.className = 'tile';
+      const hit = document.createElement('button'); hit.type = 'button'; hit.className = 'ed-hit';
+      hit.setAttribute('aria-label', ch + ' үсгийг засах'); hit.title = 'Засах';
+      hit.onclick = () => openEditor(cp);
+      const g = document.createElement('div'); g.className = 'g pv'; g.textContent = ch;
+      if (currentFace) g.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
+      t.append(hit, g);
+      if (!had.has(up)) t.classList.add('new');
+      if (!had.has(up) || fauxMap()[String.fromCodePoint(up)]) {
+        const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'howi'; hb.textContent = '?';
+        hb.title = 'Хэрхэн үүсгэснийг харах'; hb.setAttribute('aria-label', ch + ' үсгийг хэрхэн үүсгэснийг харах');
+        hb.onclick = e => { e.stopPropagation(); howFor(up); };
+        t.appendChild(hb);
+      }
+      box.appendChild(t);
+    });
+    markEdited();
+    renderRecipes();
+  }
+  function markEdited() {
+    const ae = activeEdits();
+    document.querySelectorAll('.tile').forEach(t => t.classList.toggle('edited', !!ae[t.querySelector('.g').textContent.codePointAt(0)]));
+  }
+
+  // ----- boolean operations on contours (keeps the original curves) -----
+  // contour = [[x, y, 'on'|'q'|'c'], ...]. Curves are flattened only to find
+  // where the outlines cross; the result is rebuilt from pieces of the original
+  // segments, so curves stay curves.
+  const BOOL = (() => {
+    const EPS = 1e-9;
+    function segsOf(c) { // [[i0, offs[], i1]]
+      const n = c.length, out = [], ons = [];
+      c.forEach((p, i) => { if (p[2] === 'on') ons.push(i); });
+      for (let k = 0; k < ons.length; k++) {
+        const a = ons[k], b = ons[(k + 1) % ons.length], offs = [];
+        for (let j = (a + 1) % n; j !== b; j = (j + 1) % n) offs.push(j);
+        out.push([a, offs, b]);
+      }
+      return out;
+    }
+    // normalise a segment to control points: line [P0,P1], quad [P0,Q,P1], cubic [P0,C1,C2,P1]
+    function segPts(c, [a, offs, b]) {
+      const P = i => [c[i][0], c[i][1]];
+      if (!offs.length) return [P(a), P(b)];
+      if (c[offs[0]][2] === 'c' && offs.length >= 2) return [P(a), P(offs[0]), P(offs[1]), P(b)];
+      if (offs.length === 1) return [P(a), P(offs[0]), P(b)];
+      return null; // several quadratic off-curves: split first (see explode)
+    }
+    function explode(c) { // list of control-point arrays, one per segment
+      const out = [];
+      segsOf(c).forEach(s => {
+        const pts = segPts(c, s);
+        if (pts) { out.push(pts); return; }
+        const [a, offs, b] = s, P = i => [c[i][0], c[i][1]];
+        let prev = P(a);
+        for (let j = 0; j < offs.length; j++) {
+          const q = P(offs[j]), nx = j + 1 < offs.length ? P(offs[j + 1]) : null;
+          const end = nx ? [(q[0] + nx[0]) / 2, (q[1] + nx[1]) / 2] : P(b);
+          out.push([prev, q, end]); prev = end;
+        }
+      });
+      return out;
+    }
+    const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    function evalSeg(s, t) {
+      if (s.length === 2) return lerp(s[0], s[1], t);
+      if (s.length === 3) return lerp(lerp(s[0], s[1], t), lerp(s[1], s[2], t), t);
+      const a = lerp(s[0], s[1], t), b = lerp(s[1], s[2], t), c = lerp(s[2], s[3], t);
+      return lerp(lerp(a, b, t), lerp(b, c, t), t);
+    }
+    function splitSeg(s, t) { // [left, right]
+      if (s.length === 2) { const m = lerp(s[0], s[1], t); return [[s[0], m], [m, s[1]]]; }
+      if (s.length === 3) { const a = lerp(s[0], s[1], t), b = lerp(s[1], s[2], t), m = lerp(a, b, t); return [[s[0], a, m], [m, b, s[2]]]; }
+      const a = lerp(s[0], s[1], t), b = lerp(s[1], s[2], t), c = lerp(s[2], s[3], t), d = lerp(a, b, t), e = lerp(b, c, t), m = lerp(d, e, t);
+      return [[s[0], a, d, m], [m, e, c, s[3]]];
+    }
+    function subSeg(s, t0, t1) { // piece of s between t0 and t1 (t0 may exceed t1)
+      const rev = t0 > t1; if (rev) [t0, t1] = [t1, t0];
+      let r = s;
+      if (t1 < 1 - EPS) r = splitSeg(r, t1)[0];
+      if (t0 > EPS) r = splitSeg(r, t0 / t1)[1];
+      return rev ? r.slice().reverse() : r;
+    }
+    // ---- flatten operands into tagged edges ----
+    function flatten(contours, op) {
+      const rings = [], edges = [];
+      contours.forEach((c, ci) => {
+        const ring = [];
+        explode(c).forEach((s, si) => {
+          const n = s.length === 2 ? 1 : 24;
+          for (let k = 0; k < n; k++) {
+            const t0 = k / n, t1 = (k + 1) / n;
+            const a = k === 0 ? s[0] : evalSeg(s, t0), b = k === n - 1 ? s[s.length - 1] : evalSeg(s, t1);
+            if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-7) continue;
+            edges.push({ a, b, op, ci, si, seg: s, t0, t1 });
+            ring.push(a);
+          }
+        });
+        if (ring.length > 2) rings.push(ring);
+      });
+      return { rings, edges };
+    }
+    function wind(rings, p) { // nonzero winding number of p
+      let w = 0;
+      for (const r of rings) for (let i = 0, n = r.length; i < n; i++) {
+        const a = r[i], b = r[(i + 1) % n];
+        if (a[1] <= p[1]) { if (b[1] > p[1] && (b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1]) > 0) w++; }
+        else if (b[1] <= p[1] && (b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1]) < 0) w--;
+      }
+      return w;
+    }
+    // split every edge where it meets another (including collinear overlaps)
+    function splitAll(edges) {
+      const cuts = edges.map(() => []);
+      const bb = edges.map(e => [Math.min(e.a[0], e.b[0]), Math.min(e.a[1], e.b[1]), Math.max(e.a[0], e.b[0]), Math.max(e.a[1], e.b[1])]);
+      for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
+        const A = bb[i], B = bb[j];
+        if (A[2] < B[0] - 1e-6 || B[2] < A[0] - 1e-6 || A[3] < B[1] - 1e-6 || B[3] < A[1] - 1e-6) continue;
+        const e = edges[i], f = edges[j];
+        const r = [e.b[0] - e.a[0], e.b[1] - e.a[1]], s = [f.b[0] - f.a[0], f.b[1] - f.a[1]];
+        const den = r[0] * s[1] - r[1] * s[0], qp = [f.a[0] - e.a[0], f.a[1] - e.a[1]];
+        const lr = Math.hypot(r[0], r[1]), ls = Math.hypot(s[0], s[1]);
+        if (Math.abs(den) < 1e-9 * lr * ls) { // parallel
+          if (Math.abs(qp[0] * r[1] - qp[1] * r[0]) > 1e-6 * lr) continue; // not collinear
+          const proj = (p, o, d, l2) => ((p[0] - o[0]) * d[0] + (p[1] - o[1]) * d[1]) / l2;
+          const lr2 = lr * lr, ls2 = ls * ls;
+          [[f.a, i], [f.b, i]].forEach(([p]) => { const u = proj(p, e.a, r, lr2); if (u > 1e-7 && u < 1 - 1e-7) cuts[i].push([u, p]); });
+          [[e.a], [e.b]].forEach(([p]) => { const u = proj(p, f.a, s, ls2); if (u > 1e-7 && u < 1 - 1e-7) cuts[j].push([u, p]); });
+          continue;
+        }
+        const t = (qp[0] * s[1] - qp[1] * s[0]) / den, u = (qp[0] * r[1] - qp[1] * r[0]) / den;
+        if (t < -1e-9 || t > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) continue;
+        let P;
+        if (t <= 1e-9) P = e.a; else if (t >= 1 - 1e-9) P = e.b; else if (u <= 1e-9) P = f.a; else if (u >= 1 - 1e-9) P = f.b;
+        else P = [e.a[0] + r[0] * t, e.a[1] + r[1] * t];
+        if (t > 1e-9 && t < 1 - 1e-9) cuts[i].push([t, P]);
+        if (u > 1e-9 && u < 1 - 1e-9) cuts[j].push([u, P]);
+      }
+      const out = [];
+      edges.forEach((e, i) => {
+        const cs = cuts[i].sort((x, y) => x[0] - y[0]);
+        let pa = e.a, ua = 0;
+        for (const [u, p] of cs.concat([[1, e.b]])) {
+          if (u - ua < 1e-9) continue;
+          out.push({ ...e, a: pa, b: p, t0: e.t0 + (e.t1 - e.t0) * ua, t1: e.t0 + (e.t1 - e.t0) * u });
+          pa = p; ua = u;
+        }
+      });
+      return out;
+    }
+    const key = p => Math.round(p[0] * 1e4) + ',' + Math.round(p[1] * 1e4);
+    // inside(wa, wb) decides the result region from the two winding numbers
+    function run(A, B, inside) {
+      const fa = flatten(A, 'A'), fb = flatten(B, 'B');
+      const edges = splitAll(fa.edges.concat(fb.edges));
+      const kept = [], seen = new Set();
+      let scale = 1;
+      edges.forEach(e => { scale = Math.max(scale, Math.abs(e.a[0]), Math.abs(e.a[1])); });
+      const eps = Math.max(1e-3, scale * 2e-5);
+      for (const e of edges) {
+        const d = [e.b[0] - e.a[0], e.b[1] - e.a[1]], l = Math.hypot(d[0], d[1]);
+        if (l < 1e-9) continue;
+        const m = [(e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2], nrm = [-d[1] / l * eps, d[0] / l * eps];
+        const pl = [m[0] + nrm[0], m[1] + nrm[1]], pr = [m[0] - nrm[0], m[1] - nrm[1]];
+        const il = inside(wind(fa.rings, pl), wind(fb.rings, pl)), ir = inside(wind(fa.rings, pr), wind(fb.rings, pr));
+        if (il === ir) continue;
+        const ed = il ? e : { ...e, a: e.b, b: e.a, t0: e.t1, t1: e.t0 };
+        const k = key(ed.a) + '>' + key(ed.b);
+        if (seen.has(k)) continue; // the same boundary piece coming from both operands
+        seen.add(k); kept.push(ed);
+      }
+      // link edges head to tail into rings
+      const from = new Map();
+      kept.forEach((e, i) => { const k = key(e.a); if (!from.has(k)) from.set(k, []); from.get(k).push(i); });
+      const used = new Uint8Array(kept.length), rings = [];
+      for (let s = 0; s < kept.length; s++) {
+        if (used[s]) continue;
+        const ring = []; let i = s, guard = 0;
+        while (i != null && !used[i] && guard++ < 100000) {
+          used[i] = 1; ring.push(kept[i]);
+          const cand = (from.get(key(kept[i].b)) || []).filter(j => !used[j]);
+          if (!cand.length) break;
+          if (cand.length === 1) { i = cand[0]; continue; }
+          // several ways on: take the sharpest left turn so rings don't cross
+          const d0 = [kept[i].b[0] - kept[i].a[0], kept[i].b[1] - kept[i].a[1]];
+          let best = null, ba = Infinity;
+          cand.forEach(j => {
+            const d1 = [kept[j].b[0] - kept[j].a[0], kept[j].b[1] - kept[j].a[1]];
+            const ang = Math.atan2(d0[0] * d1[1] - d0[1] * d1[0], d0[0] * d1[0] + d0[1] * d1[1]);
+            const v = -ang; if (v < ba) { ba = v; best = j; }
+          });
+          i = best;
+        }
+        if (ring.length > 2 && key(ring[ring.length - 1].b) === key(ring[0].a)) rings.push(ring);
+      }
+      return rings.map(rebuild).filter(c => c.length > 2);
+    }
+    // turn a ring of tagged edges back into an outline with the original curves
+    function rebuild(ring) {
+      const runs = [];
+      for (const e of ring) {
+        const last = runs[runs.length - 1];
+        if (last && last.op === e.op && last.ci === e.ci && last.si === e.si && Math.abs(last.t1 - e.t0) < 1e-7) { last.t1 = e.t1; last.b = e.b; }
+        else runs.push({ op: e.op, ci: e.ci, si: e.si, seg: e.seg, t0: e.t0, t1: e.t1, a: e.a, b: e.b });
+      }
+      // a run cut by the ring's start point may wrap around: join it
+      if (runs.length > 1) {
+        const f = runs[0], l = runs[runs.length - 1];
+        if (f.op === l.op && f.ci === l.ci && f.si === l.si && Math.abs(l.t1 - f.t0) < 1e-7) { l.t1 = f.t1; l.b = f.b; runs.shift(); }
+      }
+      const R = v => Math.round(v), out = [];
+      for (const r of runs) {
+        const s = r.seg;
+        if (s.length === 2) { out.push([R(r.b[0]), R(r.b[1]), 'on']); continue; }
+        const sub = subSeg(s, r.t0, r.t1), tag = s.length === 3 ? 'q' : 'c';
+        for (let k = 1; k < sub.length - 1; k++) out.push([R(sub[k][0]), R(sub[k][1]), tag]);
+        out.push([R(r.b[0]), R(r.b[1]), 'on']);
+      }
+      // drop repeated points and straight-line points that add nothing
+      const clean = [];
+      out.forEach(p => { const q = clean[clean.length - 1]; if (!q || q[0] !== p[0] || q[1] !== p[1] || q[2] !== p[2]) clean.push(p); });
+      while (clean.length > 1 && clean[0][0] === clean[clean.length - 1][0] && clean[0][1] === clean[clean.length - 1][1] && clean[0][2] === clean[clean.length - 1][2]) clean.pop();
+      for (let pass = 0; pass < 2; pass++) for (let i = clean.length - 1; i >= 0 && clean.length > 3; i--) {
+        const n = clean.length, p = clean[(i - 1 + n) % n], q = clean[i], r = clean[(i + 1) % n];
+        if (p[2] !== 'on' || q[2] !== 'on' || r[2] !== 'on') continue;
+        const cr = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+        if (Math.abs(cr) <= Math.hypot(r[0] - p[0], r[1] - p[1]) * 0.5) clean.splice(i, 1);
+      }
+      return clean;
+    }
+    return {
+      union: (A, B) => run(A, B, (a, b) => a !== 0 || b !== 0),
+      subtract: (A, B) => run(A, B, (a, b) => a !== 0 && b === 0),
+      intersect: (A, B) => run(A, B, (a, b) => a !== 0 && b !== 0),
+    };
+  })();
+
+  // ----- glyph editor -----
+  const ALPHA = 'АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ';
+  const ALL_CPS = [...ALPHA].map(c => c.codePointAt(0)).concat([...ALPHA.toLowerCase()].map(c => c.codePointAt(0)));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  let E = null;            // editor session
+  let CLIP = null;         // copied contours, shared between letters
+  let lastEdFocus = null;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const key = (c, p) => c + ',' + p;
+  const unkey = k => k.split(',').map(Number);
+
+  // a lowercase drawn exactly like its capital (or missing along with it)
+  // shows the capital's hand edit, as the built font does
+  function followsUpper(cp) {
+    const up = upperOf(cp);
+    if (up === cp || !edits[up]) return false;
+    if (!E.base[up]) E.base[up] = pyOutline(up);
+    if (!E.base[cp]) E.base[cp] = pyOutline(cp);
+    const a = E.base[up], b = E.base[cp];
+    if (!a || !b) return false;
+    if (a.missing && b.missing) return true;
+    return !a.missing && !b.missing && a.width === b.width && JSON.stringify(a.contours) === JSON.stringify(b.contours);
+  }
+  function upperOf(cp) {
+    if (cp >= 0x0430 && cp <= 0x044F) return cp - 0x20;
+    if (cp >= 0x0450 && cp <= 0x045F) return cp - 0x50;
+    return cp === 0x04E9 ? 0x04E8 : cp === 0x04AF ? 0x04AE : cp;
+  }
+  function pyOutline(cp) {
+    py.globals.set('bb_js', baseBytes); py.globals.set('cp_js', cp);
+    return JSON.parse(py.runPython('json.dumps(mnfont.glyph_outline(bytes(bb_js.to_py()), cp_js))'));
+  }
+  function openEditor(cp) {
+    if (!py || !baseBytes) return;
+    const cps = (mode === 'ou' ? OU : ALL_CPS).slice();
+    Object.keys(edits).map(Number).filter(c => !ALL_CPS.includes(c) && !extraCps.includes(c)).forEach(c => extraCps.push(c));
+    extraCps.forEach(c => { if (!cps.includes(c)) cps.push(c); });
+    py.globals.set('bb_js', baseBytes); py.globals.set('cps_js', JSON.stringify(cps));
+    const present = new Set(JSON.parse(py.runPython('json.dumps(mnfont.present_cps(bytes(bb_js.to_py()), json.loads(cps_js)))')));
+    const allCps = JSON.parse(py.runPython('json.dumps(mnfont.font_cps(bytes(bb_js.to_py())))'));
+    E = { cps, present, allCps, work: {}, base: {}, cp: null, tool: 'move', sel: new Set(), draft: null, drag: null,
+          view: null, space: false, touches: new Map(), snapY: null };
+    if (!cps.includes(cp)) cp = cps.find(c => present.has(c)) || cps[0];
+    if (cp == null) { E = null; return; }
+    lastEdFocus = document.activeElement;
+    $('edModal').hidden = false;
+    selectLetter(cp);
+    $('edCanvas').focus({ preventScroll: true });
+  }
+  function selectLetter(cp) {
+    if (E.cp != null && E.tool === 'draw' && E.draft && E.draft.length) closeDraft();
+    if (!E.base[cp]) E.base[cp] = pyOutline(cp);
+    if (!E.work[cp]) {
+      // a lowercase drawn exactly like its capital follows the capital's edit
+      let src = edits[cp] ? edits[cp] : E.base[cp];
+      const up = upperOf(cp);
+      if (!edits[cp] && followsUpper(cp)) src = edits[upperOf(cp)];
+      E.work[cp] = { width: src.width, contours: clone(src.contours), touched: false, undo: [], redo: [] };
+      if (src === edits[cp] && src.lay) applyLayerState(E.work[cp], src.lay);
+      else { E.cp = cp; layerName(edits[cp] || src !== E.base[cp] ? 'Засварласан хэлбэр' : LNAMES.base); }
+    }
+    E.cp = cp; E.sel = new Set(); E.draft = null; E.view = null; E.hov = null;
+    setTool(E.tool === 'add' || E.tool === 'move' ? E.tool : 'move');
+    renderLetters(); render();
+  }
+  function renderLetters() {
+    const box = $('edLetters'); box.innerHTML = '';
+    E.cps.forEach(cp => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = String.fromCodePoint(cp);
+      if (!E.present.has(cp) && !edits[cp] && !(E.work[cp] && E.work[cp].contours.length) && !(E.present.has(cp) === false && edits[upperOf(cp)] && !E.present.has(upperOf(cp)))) { b.classList.add('miss'); b.title = 'Энэ үсэг фонтод алга — өөрөө зурж нэмж болно'; }
+      b.setAttribute('aria-pressed', cp === E.cp);
+      if ((E.work[cp] && E.work[cp].touched) || edits[cp]) b.classList.add('mod');
+      if (!ALL_CPS.includes(cp) && !OU.includes(cp)) { b.classList.add('xtra'); b.title = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }
+      if (currentFace && !ALL_CPS.includes(cp) && !OU.includes(cp)) b.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
+      b.onclick = () => selectLetter(cp);
+      box.appendChild(b);
+    });
+    const cur = box.querySelector('[aria-pressed=true]');
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    $('edTitle').textContent = '«' + String.fromCodePoint(E.cp) + '» үсгийг засах';
+    $('edHow').hidden = !isGenerated(E.cp);
+  }
+  const W = () => E.work[E.cp];
+  // ----- layers: every shape belongs to one; one operation makes one layer -----
+  let layerOf = new WeakMap(), layerSeq = 1;
+  const LNAMES = { base: 'Үндсэн хэлбэр' };
+  function layerName(n) { E.layerName = n; }
+  function syncLayers() {
+    const w = W(); if (!w) return;
+    if (!w.layers) { w.layers = []; w.stash = {}; }
+    const loose = w.contours.filter(c => !layerOf.has(c));
+    if (loose.length) {
+      let id = E.layerTo && w.layers.some(l => l.id === E.layerTo) ? E.layerTo : null;
+      if (!id) { id = 'L' + (layerSeq++); w.layers.push({ id, name: E.layerName || ('Дүрс ' + (w.layers.length + 1)), hidden: false, locked: false }); }
+      loose.forEach(c => layerOf.set(c, id));
+    }
+    E.layerName = null; E.layerTo = null;
+    const used = new Set(w.contours.map(c => layerOf.get(c)));
+    w.layers = w.layers.filter(l => used.has(l.id) || (l.hidden && w.stash[l.id] && w.stash[l.id].length));
+  }
+  const layerOfCi = ci => layerOf.get(W().contours[ci]);
+  const lockedCi = ci => { const l = W().layers && W().layers.find(x => x.id === layerOfCi(ci)); return !!(l && l.locked); };
+  function layerState() {
+    const w = W();
+    return { layers: w.layers || [], lid: w.contours.map(c => layerOf.get(c) || null), stash: w.stash || {} };
+  }
+  function applyLayerState(w, s) {
+    w.layers = clone(s.layers || []); w.stash = clone(s.stash || {});
+    (s.lid || []).forEach((id, i) => { if (id && w.contours[i]) layerOf.set(w.contours[i], id); });
+    Object.values(w.stash).forEach(cs => cs.forEach(c => layerOf.set(c, null)));
+    w.layers.forEach(l => { const n = parseInt(String(l.id).slice(1), 10); if (n >= layerSeq) layerSeq = n + 1; });
+  }
+  function layerSelect(id, add) {
+    if (!add) E.sel = new Set();
+    W().contours.forEach((c, ci) => { if (layerOf.get(c) === id) selectContour(ci, true); });
+    render();
+  }
+  function layerToggleHide(id) {
+    const w = W(), l = w.layers.find(x => x.id === id); if (!l) return;
+    push();
+    if (!l.hidden) {
+      w.stash[id] = w.contours.filter(c => layerOf.get(c) === id);
+      w.contours = w.contours.filter(c => layerOf.get(c) !== id);
+      l.hidden = true;
+    } else {
+      (w.stash[id] || []).forEach(c => { w.contours.push(c); layerOf.set(c, id); });
+      delete w.stash[id]; l.hidden = false;
+    }
+    E.sel = new Set(); render();
+  }
+  function layerToggleLock(id) {
+    const l = W().layers.find(x => x.id === id); if (!l) return;
+    push(); l.locked = !l.locked;
+    if (l.locked) E.sel = new Set([...E.sel].filter(k => layerOfCi(unkey(k)[0]) !== id));
+    render();
+  }
+  function layerDelete(id) {
+    const w = W(); push();
+    w.contours = w.contours.filter(c => layerOf.get(c) !== id);
+    delete w.stash[id]; w.layers = w.layers.filter(l => l.id !== id);
+    E.sel = new Set(); render();
+  }
+  function layerRename(id, name) {
+    const l = W().layers.find(x => x.id === id); if (!l) return;
+    name = String(name || '').trim().slice(0, 40); if (!name || name === l.name) return;
+    push(); l.name = name; render();
+  }
+  function renderLayers() {
+    const w = W(), box = $('layList'); if (!box) return;
+    box.innerHTML = '';
+    const selC = new Set([...E.sel].map(k => unkey(k)[0]));
+    $('layCount').textContent = w.layers.length ? w.layers.length + '' : '';
+    w.layers.slice().reverse().forEach(l => {
+      const cs = l.hidden ? (w.stash[l.id] || []) : w.contours.filter(c => layerOf.get(c) === l.id);
+      const row = document.createElement('div'); row.className = 'lay' + (l.hidden ? ' off' : ''); row.setAttribute('role', 'listitem');
+      const mine = w.contours.map((c, ci) => layerOf.get(c) === l.id ? ci : -1).filter(ci => ci >= 0);
+      if (mine.length && mine.every(ci => selC.has(ci))) row.classList.add('on');
+      const eye = document.createElement('button'); eye.type = 'button'; eye.textContent = l.hidden ? '◌' : '👁';
+      eye.title = l.hidden ? 'Харуулах' : 'Нуух (фонтод орохгүй)'; eye.setAttribute('aria-label', (l.hidden ? 'Харуулах: ' : 'Нуух: ') + l.name);
+      eye.onclick = () => layerToggleHide(l.id);
+      const lock = document.createElement('button'); lock.type = 'button'; lock.textContent = l.locked ? '🔒' : '🔓';
+      lock.setAttribute('aria-pressed', l.locked); lock.title = l.locked ? 'Түгжээ тайлах' : 'Түгжих (санамсаргүй засахаас хамгаална)';
+      lock.setAttribute('aria-label', (l.locked ? 'Түгжээ тайлах: ' : 'Түгжих: ') + l.name);
+      lock.onclick = () => layerToggleLock(l.id);
+      const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'lthumb');
+      const m = M(), top = Math.max(m.asc, m.cap), bot = Math.min(m.desc, 0), h = top - bot;
+      th.setAttribute('viewBox', Math.min(0, w.width / 2 - h / 2) + ' ' + (-top) + ' ' + Math.max(w.width, h) + ' ' + h);
+      th.innerHTML = '<path transform="scale(1,-1)" fill-rule="nonzero" d="' + cs.map(pathD).join('') + '"/>';
+      const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'ln';
+      nm.textContent = l.name; const sm = document.createElement('small'); sm.textContent = cs.length > 1 ? cs.length + ' дүрс' : ''; nm.appendChild(sm);
+      nm.title = 'Дарж сонгоно · давхар дарж нэр солино';
+      let tmr = 0;
+      nm.onclick = ev => {   // wait a moment so a double click can rename instead
+        clearTimeout(tmr);
+        if (ev.detail > 1) { startRename(); return; }
+        const add = ev.shiftKey;
+        tmr = setTimeout(() => { if (!l.hidden && !l.locked) layerSelect(l.id, add); }, 230);
+      };
+      nm.onkeydown = ev => { if (ev.key === 'F2') { ev.preventDefault(); startRename(); } };
+      const startRename = () => {
+        const inp = document.createElement('input'); inp.value = l.name; inp.setAttribute('aria-label', 'Давхаргын нэр');
+        nm.replaceWith(inp); inp.focus(); inp.select();
+        const done = ok => { if (ok) layerRename(l.id, inp.value); else renderLayers(); };
+        inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); };
+        inp.onblur = () => done(true);
+      };
+      const del = document.createElement('button'); del.type = 'button'; del.textContent = '🗑'; del.title = 'Давхаргыг устгах';
+      del.setAttribute('aria-label', 'Устгах: ' + l.name); del.onclick = () => layerDelete(l.id);
+      row.append(eye, lock, th, nm, del);
+      box.appendChild(row);
+    });
+    if (!w.layers.length) { const e = document.createElement('p'); e.className = 'lnote'; e.textContent = 'Давхарга алга.'; box.appendChild(e); }
+  }
+  const M = () => E.base[E.cp];
+
+  // ----- history -----
+  function snap() { return JSON.stringify({ w: W().width, c: W().contours, L: layerState() }); }
+  function push() {
+    const w = W(); w.undo.push(snap()); if (w.undo.length > 200) w.undo.shift();
+    w.redo = []; w.touched = true; E.hov = null;
+  }
+  function restore(s) { E.hov = null; const o = JSON.parse(s); W().width = o.w; W().contours = o.c; if (o.L) applyLayerState(W(), o.L); E.sel = new Set(); render(); }
+  function undo() { const w = W(); if (!w.undo.length) return; w.redo.push(snap()); restore(w.undo.pop()); }
+  function redo() { const w = W(); if (!w.redo.length) return; w.undo.push(snap()); restore(w.redo.pop()); }
+
+  // ----- tools -----
+  const HINTS = {
+    move: 'Цэг, шугам эсвэл дүрс дээр дарж сонгоно · хоосон газар чирж олон цэг сонгоно · Shift — нэмж сонгох · дугуй — томруулах.',
+    add: 'Үсгийн хүрээн дээр товшиж шинэ цэг нэмнэ.',
+    draw: 'Товшвол шулуун цэг, дараад чирвэл муруй цэг тавина · эхний цэг дээр дарж эсвэл Enter дарж хаана · Esc — болих.',
+    rect: 'Чирж дөрвөлжин зурна · Shift дарвал тэгш дөрвөлжин.',
+    ellipse: 'Чирж дугуй зурна · Shift дарвал тойрог.',
+    crop: 'Үлдээх хэсгээ хүрээгээр чирж тэмдэглэ · сонгосон дүрсүүдээс (сонгоогүй бол бүгдээс) хүрээн доторх хэсэг л үлдэнэ.',
+  };
+  function setTool(t) {
+    E.tool = t; E.draft = t === 'draw' ? [] : null; E.hover = null;
+    [['tMove', 'move'], ['tAdd', 'add'], ['tCrop', 'crop']].forEach(([id, n]) => $(id).setAttribute('aria-pressed', t === n));
+    const shape = ['draw', 'rect', 'ellipse'].includes(t);
+    $('tDraw').setAttribute('aria-pressed', shape);
+    if (shape) {
+      const item = document.querySelector('#shapeMenu [data-shape="' + t + '"]');
+      document.querySelectorAll('#shapeMenu [data-shape]').forEach(b => b.setAttribute('aria-checked', b === item));
+      $('tDrawIco').innerHTML = item.querySelector('svg').outerHTML;
+      $('tDrawLbl').textContent = { draw: 'Цэгээр', rect: 'Дөрвөлжин', ellipse: 'Дугуй' }[t];
+    }
+    $('edCanvas').className = 'canvas t-' + t;
+    $('edHint').textContent = HINTS[t];
+  }
+
+  // ----- geometry -----
+  function segs(c) { // [[i0, [offIdx..], i1]] from on-curve to on-curve
+    const n = c.length, out = [], ons = [];
+    c.forEach((p, i) => { if (p[2] === 'on') ons.push(i); });
+    for (let k = 0; k < ons.length; k++) {
+      const a = ons[k], b = ons[(k + 1) % ons.length], offs = [];
+      for (let j = (a + 1) % n; j !== b; j = (j + 1) % n) offs.push(j);
+      out.push([a, offs, b]);
+    }
+    return out;
+  }
+  function pathD(c) {
+    if (c.length < 2 || !c.some(p => p[2] === 'on')) return '';
+    let d = '';
+    segs(c).forEach(([a, offs, b], k) => {
+      const P = i => c[i][0] + ' ' + c[i][1];
+      if (k === 0) d += 'M' + P(a);
+      if (!offs.length) d += 'L' + P(b);
+      else if (c[offs[0]][2] === 'c' && offs.length >= 2) d += 'C' + P(offs[0]) + ' ' + P(offs[1]) + ' ' + P(b);
+      else if (offs.length === 1) d += 'Q' + P(offs[0]) + ' ' + P(b);
+      else for (let j = 0; j < offs.length; j++) {
+        const p = c[offs[j]], q = j + 1 < offs.length ? c[offs[j + 1]] : null;
+        d += 'Q' + p[0] + ' ' + p[1] + ' ' + (q ? ((p[0] + q[0]) / 2) + ' ' + ((p[1] + q[1]) / 2) : P(b));
+      }
+    });
+    return d + 'Z';
+  }
+  function segD(c, [a, offs, b]) {
+    const P = i => c[i][0] + ' ' + c[i][1];
+    let d = 'M' + P(a);
+    if (!offs.length) return d + 'L' + P(b);
+    if (c[offs[0]][2] === 'c' && offs.length >= 2) return d + 'C' + P(offs[0]) + ' ' + P(offs[1]) + ' ' + P(b);
+    if (offs.length === 1) return d + 'Q' + P(offs[0]) + ' ' + P(b);
+    for (let j = 0; j < offs.length; j++) {
+      const p = c[offs[j]], q = j + 1 < offs.length ? c[offs[j + 1]] : null;
+      d += 'Q' + p[0] + ' ' + p[1] + ' ' + (q ? ((p[0] + q[0]) / 2) + ' ' + ((p[1] + q[1]) / 2) : P(b));
+    }
+    return d;
+  }
+  const area = c => { let s = 0; for (let i = 0; i < c.length; i++) { const p = c[i], q = c[(i + 1) % c.length]; s += p[0] * q[1] - q[0] * p[1]; } return s / 2; };
+  function inside(pt, c) {
+    let r = false;
+    for (let i = 0, j = c.length - 1; i < c.length; j = i++) {
+      const a = c[i], b = c[j];
+      if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) r = !r;
+    }
+    return r;
+  }
+  function fixDirs() { // outer shapes clockwise, holes the other way (nonzero fill)
+    const cs = W().contours;
+    // a shape is a hole only when it lies (almost) wholly inside another one;
+    // shapes that just overlap — like a pasted foot — stay filled
+    const bb = c => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; c.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); return [x0, y0, x1, y1]; };
+    const boxes = cs.map(bb);
+    const within = (i, j) => {
+      const a = boxes[i], b = boxes[j];
+      if (a[0] < b[0] || a[1] < b[1] || a[2] > b[2] || a[3] > b[3]) return false;
+      const pts = cs[i].filter(q => q[2] === 'on'); if (!pts.length) return false;
+      return pts.filter(q => inside(q, cs[j])).length >= pts.length * 0.9;
+    };
+    cs.forEach((c, i) => {
+      let depth = 0; cs.forEach((o, j) => { if (j !== i && o.length > 2 && within(i, j)) depth++; });
+      if ((depth % 2 === 0) !== (area(c) < 0)) {
+        c.reverse();
+        // keep the selection pointing at the same points
+        const sel = new Set(); E.sel.forEach(k => { const [ci, pi] = unkey(k); sel.add(ci === i ? key(ci, c.length - 1 - pi) : k); }); E.sel = sel;
+      }
+    });
+  }
+  const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  function segPoint(c, [a, offs, b], t) {
+    const P = c[a], Q = c[b];
+    if (!offs.length) return lerp(P, Q, t);
+    if (offs.length === 1) { const o = c[offs[0]]; return lerp(lerp(P, o, t), lerp(o, Q, t), t); }
+    const o1 = c[offs[0]], o2 = c[offs[1]], a1 = lerp(P, o1, t), a2 = lerp(o1, o2, t), a3 = lerp(o2, Q, t);
+    return lerp(lerp(a1, a2, t), lerp(a2, a3, t), t);
+  }
+  function nearestSeg(pt) {
+    let best = null;
+    W().contours.forEach((c, ci) => lockedCi(ci) || segs(c).forEach(s => {
+      for (let k = 0; k <= 32; k++) {
+        const t = k / 32, q = segPoint(c, s, t), d = Math.hypot(q[0] - pt[0], q[1] - pt[1]);
+        if (!best || d < best.dist) best = { c: ci, seg: s, t, dist: d };
+      }
+    }));
+    return best;
+  }
+  function splitAt(ci, s, t) {
+    const c = W().contours[ci], [a, offs, b] = s, P = c[a], Q = c[b], R = v => [Math.round(v[0]), Math.round(v[1])];
+    let ins;
+    if (!offs.length) ins = [[...R(lerp(P, Q, t)), 'on']];
+    else if (offs.length === 1) {
+      const o = c[offs[0]], l = lerp(P, o, t), r = lerp(o, Q, t);
+      ins = [[...R(l), 'q'], [...R(lerp(l, r, t)), 'on'], [...R(r), 'q']];
+    } else {
+      const o1 = c[offs[0]], o2 = c[offs[1]], a1 = lerp(P, o1, t), a2 = lerp(o1, o2, t), a3 = lerp(o2, Q, t);
+      const b1 = lerp(a1, a2, t), b2 = lerp(a2, a3, t);
+      ins = [[...R(a1), 'c'], [...R(b1), 'c'], [...R(lerp(b1, b2, t)), 'on'], [...R(b2), 'c'], [...R(a3), 'c']];
+    }
+    const out = [], skip = new Set(offs);
+    for (let i = 0; i < c.length; i++) { if (skip.has(i)) continue; out.push(c[i]); if (i === a) out.push(...ins); }
+    W().contours[ci] = out;
+    return out.indexOf(ins.find(p => p[2] === 'on'));
+  }
+  function bounds() {
+    const w = W(), m = M();
+    let x0 = Math.min(0, ...[].concat(...w.contours).map(p => p[0])), x1 = Math.max(w.width, ...[].concat(...w.contours).map(p => p[0]));
+    const top = Math.max(m.asc, m.cap), bot = Math.min(m.desc, 0);
+    return { x0, x1, top, bot };
+  }
+
+  // ----- view (zoom / pan) -----
+  function fitView() {
+    const m = M(), b = bounds(), pad = m.upm * 0.1;
+    E.view = { x: b.x0 - pad, y: -(b.top + pad), w: (b.x1 - b.x0) + pad * 2, h: (b.top - b.bot) + pad * 2 };
+  }
+  function viewScale() { // font units per screen pixel
+    const r = $('edSvg').getBoundingClientRect();
+    return Math.max(E.view.w / (r.width || 600), E.view.h / (r.height || 400));
+  }
+  function zoomAt(f, cx, cy) { // f>1 zooms in; cx, cy in font units (y up)
+    const v = E.view, sy = -cy;
+    const nw = Math.min(Math.max(v.w / f, M().upm * 0.05), M().upm * 20), k = nw / v.w;
+    E.view = { x: cx - (cx - v.x) * k, y: sy - (sy - v.y) * k, w: v.w * k, h: v.h * k };
+    render();
+  }
+  function zoomCenter(f) { const v = E.view; zoomAt(f, v.x + v.w / 2, -(v.y + v.h / 2)); }
+
+  // ----- rendering -----
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e); return e;
+  }
+  let G = null, R0 = 10;
+  function render() {
+    syncLayers();
+    const svg = $('edSvg'), w = W(), m = M();
+    if (!E.view) fitView();
+    svg.innerHTML = '';
+    const v = E.view;
+    svg.setAttribute('viewBox', v.x + ' ' + v.y + ' ' + v.w + ' ' + v.h);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const upp = viewScale(); R0 = upp * 5;
+    const far = m.upm * 50;
+    G = el('g', { transform: 'scale(1,-1)' }, svg);
+    [[0, 'Суурь шугам', 'base'], [m.cap, 'Том үсэг'], [m.xh && m.xh < m.cap * 0.92 ? m.xh : null, 'Жижиг үсэг'], [m.desc, ''], [m.asc, '']]
+      .forEach(([y, label, cls]) => {
+        if (y == null) return;
+        el('line', { x1: -far, x2: far, y1: y, y2: y, class: 'guide ' + (cls || '') + (E.snapY === y ? ' snap' : '') }, G);
+        if (label) { const t = el('text', { x: v.x + upp * 8, y: -y - upp * 5, class: 'glabel', transform: 'scale(1,-1)', 'font-size': upp * 11 }, G); t.textContent = label; }
+      });
+    el('line', { x1: 0, x2: 0, y1: -far, y2: far, class: 'guide' }, G);
+    if (w.touched || edits[E.cp]) { const d0 = m.contours.map(pathD).join(''); if (d0) el('path', { d: d0, class: 'ghost' }, G); }
+    const selC = new Set([...E.sel].map(k => unkey(k)[0]));
+    const fullC = new Set([...selC].filter(ci => W().contours[ci] && W().contours[ci].every((_, pi) => E.sel.has(key(ci, pi)))));
+    const lockedSet = new Set(w.contours.map((_, ci) => ci).filter(lockedCi));
+    w.contours.forEach((c, ci) => el('path', { d: pathD(c), class: 'shape' + (fullC.has(ci) ? ' sel' : '') + (lockedSet.has(ci) ? ' locked' : ''), 'data-c': ci, 'fill-rule': 'nonzero' }, G));
+    w.contours.forEach((c, ci) => lockedSet.has(ci) || segs(c).forEach(([a, offs, b]) => {
+      if (!offs.length) return;
+      el('line', { x1: c[a][0], y1: c[a][1], x2: c[offs[0]][0], y2: c[offs[0]][1], class: 'hl' }, G);
+      const l = offs[offs.length - 1];
+      el('line', { x1: c[b][0], y1: c[b][1], x2: c[l][0], y2: c[l][1], class: 'hl' }, G);
+    }));
+    w.contours.forEach((c, ci) => segs(c).forEach(sg => {
+      if (E.sel.has(key(ci, sg[0])) && E.sel.has(key(ci, sg[2])) && !fullC.has(ci)) el('path', { d: segD(c, sg), class: 'segsel' }, G);
+    }));
+    if (E.hov && !E.drag && E.tool === 'move' && w.contours[E.hov.c]) el('path', { d: segD(w.contours[E.hov.c], E.hov.seg), class: 'seghov' }, G);
+    w.contours.forEach((c, ci) => lockedSet.has(ci) || c.forEach((p, pi) => {
+      const on = p[2] === 'on', s = E.sel.has(key(ci, pi));
+      el('circle', { cx: p[0], cy: p[1], r: R0 * 2.2, class: 'hit', 'data-c': ci, 'data-p': pi }, G);
+      el(on ? 'rect' : 'circle', on
+        ? { x: p[0] - R0, y: p[1] - R0, width: R0 * 2, height: R0 * 2, class: 'pt' + (s ? ' sel' : ''), 'data-c': ci, 'data-p': pi }
+        : { cx: p[0], cy: p[1], r: R0 * 0.85, class: 'pt off' + (s ? ' sel' : ''), 'data-c': ci, 'data-p': pi }, G);
+    }));
+    el('line', { x1: w.width, x2: w.width, y1: -far, y2: far, class: 'wline' }, G);
+    el('line', { x1: w.width, x2: w.width, y1: -far, y2: far, class: 'whit', 'data-w': 1 }, G);
+    if (E.draft && E.draft.length) {
+      const pts = E.draft.concat(E.hover && !E.drag ? [{ p: E.hover }] : []);
+      let d = 'M' + pts[0].p.join(' ');
+      for (let i = 1; i < pts.length; i++) d += penSeg(pts[i - 1], pts[i]);
+      el('path', { d, class: 'draft', style: 'fill:none' }, G);
+      E.draft.forEach((a, i) => {
+        [a.hin, a.hout].forEach(h => { if (h) { el('line', { x1: a.p[0], y1: a.p[1], x2: h[0], y2: h[1], class: 'hdl' }, G); el('circle', { cx: h[0], cy: h[1], r: R0 * 0.7, class: 'hdot' }, G); } });
+        el('rect', { x: a.p[0] - R0, y: a.p[1] - R0, width: R0 * 2, height: R0 * 2, class: 'pt' + (i === 0 ? ' sel' : '') }, G);
+      });
+    }
+    if (E.drag && ['marq', 'rect', 'ellipse', 'crop'].includes(E.drag.kind) && E.drag.cur) {
+      const [x0, y0, x1, y1] = dragBox(E.drag);
+      if (E.drag.kind === 'ellipse') el('ellipse', { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, rx: (x1 - x0) / 2, ry: (y1 - y0) / 2, class: 'draft' }, G);
+      else el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, class: E.drag.kind === 'rect' ? 'draft' : 'marq' }, G);
+    }
+    renderMini(); renderLayers();
+    $('edWidth').textContent = 'Өргөн ' + Math.round(w.width);
+    $('edEmpty').hidden = !(E.present && !E.present.has(E.cp) && !w.contours.length && !E.draft);
+    const sel = [...E.sel].map(unkey);
+    if (sel.length === 1) { const p = w.contours[sel[0][0]][sel[0][1]]; $('edRead').textContent = 'x ' + p[0] + '   y ' + p[1]; }
+    else $('edRead').textContent = sel.length ? sel.length + ' цэг сонгосон' : '';
+    $('tDel').disabled = !sel.length;
+    $('tDup').disabled = !fullC.size;
+    $('tFlipH').disabled = $('tFlipV').disabled = $('tRot').disabled = !sel.length;
+    $('tUnite').disabled = $('tSub').disabled = !E.sel.size || w.contours.length < 2;
+    $('tCurve').disabled = !(sel.length === 1 && w.contours[sel[0][0]][sel[0][1]][2] === 'on' && lineAfter(sel[0][0], sel[0][1]));
+    $('tUndo').disabled = !w.undo.length; $('tRedo').disabled = !w.redo.length;
+    const b = $('edLetters').querySelector('[aria-pressed=true]');
+    if (b) b.classList.toggle('mod', !!(w.touched || edits[E.cp]));
+  }
+  function renderMini() {
+    const svg = $('edMini'), w = W(), m = M();
+    const top = Math.max(m.asc, m.cap), bot = Math.min(m.desc, 0), h = top - bot;
+    const x0 = Math.min(0, w.width / 2 - h * 0.45), wd = Math.max(w.width, h * 0.9);
+    svg.setAttribute('viewBox', x0 + ' ' + (-top) + ' ' + wd + ' ' + h);
+    svg.innerHTML = '<path transform="scale(1,-1)" fill-rule="nonzero" d="' + w.contours.map(pathD).join('') + '"/>';
+  }
+  function penSeg(a, b) { // SVG path piece from pen anchor a to b
+    if (!a.hout && !b.hin) return 'L' + b.p.join(' ');
+    const c1 = a.hout || a.p, c2 = b.hin || b.p;
+    return 'C' + c1.join(' ') + ' ' + c2.join(' ') + ' ' + b.p.join(' ');
+  }
+  function dragBox(d) { // drag rectangle, Shift makes it square
+    const a = d.start; let b = d.cur;
+    if (d.square && d.kind !== 'marq') {
+      const s = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+      b = [a[0] + Math.sign(b[0] - a[0] || 1) * s, a[1] + Math.sign(b[1] - a[1] || 1) * s];
+    }
+    return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+  }
+  function ellipseContour(x0, y0, x1, y1) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2, k = 0.5523, R = Math.round;
+    return [[R(x1), R(cy), 'on'], [R(x1), R(cy + ry * k), 'c'], [R(cx + rx * k), R(y1), 'c'], [R(cx), R(y1), 'on'],
+            [R(cx - rx * k), R(y1), 'c'], [R(x0), R(cy + ry * k), 'c'], [R(x0), R(cy), 'on'],
+            [R(x0), R(cy - ry * k), 'c'], [R(cx - rx * k), R(y0), 'c'], [R(cx), R(y0), 'on'],
+            [R(cx + rx * k), R(y0), 'c'], [R(x1), R(cy - ry * k), 'c']];
+  }
+  const lineAfter = (ci, pi) => segs(W().contours[ci]).some(([a, offs]) => a === pi && !offs.length);
+
+  // ----- pointer input -----
+  const svgEl = $('edSvg'), canvas = $('edCanvas');
+  function fontPt(ev) {
+    const pt = svgEl.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(G.getScreenCTM().inverse());
+    return [Math.round(p.x), Math.round(p.y)];
+  }
+  function selectContour(ci, add) {
+    if (!add) E.sel = new Set();
+    W().contours[ci].forEach((_, pi) => E.sel.add(key(ci, pi)));
+  }
+  function beginMove(pt) { // remember where every point that will move started
+    const cs = W().contours, moving = new Set(E.sel);
+    E.sel.forEach(k => { // on-curve points carry their handles along
+      const [ci, pi] = unkey(k), c = cs[ci];
+      if (c[pi][2] !== 'on') return;
+      const n = c.length;
+      [-1, 1].forEach(d => { const j = (pi + d + n) % n; if (c[j][2] !== 'on') moving.add(key(ci, j)); });
+    });
+    const orig = new Map(); moving.forEach(k => { const [ci, pi] = unkey(k); orig.set(k, cs[ci][pi].slice(0, 2)); });
+    E.drag = { kind: 'move', start: pt, orig, pushed: false };
+  }
+  function doMove(pt, shift) {
+    const d = E.drag;
+    let dx = pt[0] - d.start[0], dy = pt[1] - d.start[1];
+    if (shift) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+    E.snapY = null;
+    if (E.sel.size === 1 && !shift) { // snap a single point to the guide lines
+      const [ci, pi] = unkey([...E.sel][0]), o = d.orig.get(key(ci, pi)), m = M(), tol = viewScale() * 7;
+      const ty = o[1] + dy;
+      for (const g of [0, m.cap, m.xh, m.asc, m.desc]) if (g != null && Math.abs(ty - g) < tol) { dy = g - o[1]; E.snapY = g; break; }
+      const tx = o[0] + dx;
+      for (const g of [0, W().width]) if (Math.abs(tx - g) < tol) { dx = g - o[0]; break; }
+    }
+    if (!dx && !dy && !d.pushed) return;
+    if (!d.pushed) { push(); d.pushed = true; }
+    const cs = W().contours;
+    d.orig.forEach((o, k) => { const [ci, pi] = unkey(k); cs[ci][pi][0] = o[0] + dx; cs[ci][pi][1] = o[1] + dy; });
+    render();
+  }
+  function pinchStart() {
+    const [a, b] = [...E.touches.values()];
+    E.drag = { kind: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y), m0: [(a.x + b.x) / 2, (a.y + b.y) / 2], v0: { ...E.view } };
+  }
+  svgEl.addEventListener('pointerdown', ev => {
+    if (!E) return;
+    canvas.focus({ preventScroll: true });
+    if (ev.pointerType === 'touch') {
+      E.touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (E.touches.size === 2) { if (E.drag && E.drag.pushed) undo(); pinchStart(); return; }
+    }
+    const pt = fontPt(ev), ds = ev.target.dataset || {};
+    if (ev.button === 1 || E.space) { // pan
+      ev.preventDefault();
+      E.drag = { kind: 'pan', sx: ev.clientX, sy: ev.clientY, v0: { ...E.view } };
+      canvas.classList.add('panning'); svgEl.setPointerCapture(ev.pointerId); return;
+    }
+    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (E.tool === 'draw') {
+      const f = E.draft[0];
+      if (f && E.draft.length >= 2 && Math.hypot(f.p[0] - pt[0], f.p[1] - pt[1]) < R0 * 2.5) { closeDraft(); return; }
+      E.draft.push({ p: pt });
+      svgEl.setPointerCapture(ev.pointerId);
+      E.drag = { kind: 'pen', start: pt }; render(); return;
+    }
+    if (E.tool === 'add') {
+      const b = nearestSeg(pt);
+      if (b && b.dist < R0 * 5) { push(); const i = splitAt(b.c, b.seg, Math.min(0.98, Math.max(0.02, b.t))); E.sel = new Set([key(b.c, i)]); render(); }
+      return;
+    }
+    svgEl.setPointerCapture(ev.pointerId);
+    if (E.tool === 'rect' || E.tool === 'ellipse' || E.tool === 'crop') { E.drag = { kind: E.tool, start: pt, cur: null }; return; }
+    if (ds.w) { push(); E.drag = { kind: 'w' }; return; }
+    if (ds.p != null) {
+      const k = key(+ds.c, +ds.p);
+      if (ev.shiftKey) { if (E.sel.has(k)) E.sel.delete(k); else E.sel.add(k); render(); E.drag = null; return; }
+      if (!E.sel.has(k)) E.sel = new Set([k]);
+      beginMove(pt); render(); return;
+    }
+    const sh = ds.p == null ? nearestSeg(pt) : null;
+    if (sh && sh.dist < R0 * 2.6) { // a segment between two points
+      const ks = [sh.seg[0], ...sh.seg[1], sh.seg[2]].map(i => key(sh.c, i));
+      const has = ks.every(k => E.sel.has(k));
+      if (ev.shiftKey) { ks.forEach(k => has ? E.sel.delete(k) : E.sel.add(k)); render(); return; }
+      if (!has) E.sel = new Set(ks);
+      E.hov = null; beginMove(pt); render(); return;
+    }
+    if (ds.c != null) {
+      const ci = +ds.c, all = W().contours[ci].every((_, pi) => E.sel.has(key(ci, pi)));
+      if (ev.shiftKey && all) { W().contours[ci].forEach((_, pi) => E.sel.delete(key(ci, pi))); render(); return; }
+      if (!all) selectContour(ci, ev.shiftKey);
+      beginMove(pt); render(); return;
+    }
+    E.drag = { kind: 'marq', start: pt, cur: null, add: ev.shiftKey, prev: new Set(E.sel) };
+    if (!ev.shiftKey) { E.sel = new Set(); render(); }
+  });
+  svgEl.addEventListener('pointermove', ev => {
+    if (!E) return;
+    if (ev.pointerType === 'touch' && E.touches.has(ev.pointerId)) {
+      E.touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (E.drag && E.drag.kind === 'pinch' && E.touches.size === 2) {
+        const [a, b] = [...E.touches.values()], d = E.drag, r = svgEl.getBoundingClientRect();
+        const k = d.d0 / Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), upp = Math.max(d.v0.w / r.width, d.v0.h / r.height);
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const fx = d.v0.x + (d.m0[0] - r.left) * upp, fy = d.v0.y + (d.m0[1] - r.top) * upp; // focus in view coords
+        const nw = d.v0.w * k, nh = d.v0.h * k, nupp = upp * k;
+        E.view = { x: fx - (mx - r.left) * nupp, y: fy - (my - r.top) * nupp, w: nw, h: nh };
+        render(); return;
+      }
+    }
+    const pt = fontPt(ev);
+    if (E.drag && E.drag.kind === 'pen') { // dragging out the handles of a curve point
+      const a = E.draft[E.draft.length - 1];
+      if (Math.hypot(pt[0] - a.p[0], pt[1] - a.p[1]) > R0 * 1.5) { a.hout = pt; a.hin = [2 * a.p[0] - pt[0], 2 * a.p[1] - pt[1]]; }
+      else { a.hout = a.hin = null; }
+      render(); return;
+    }
+    if (E.tool === 'draw' && E.draft && E.draft.length) { E.hover = pt; render(); return; }
+    const d = E.drag;
+    if (!d) {
+      if (E.tool === 'move' && !(ev.target.dataset && ev.target.dataset.p != null)) {
+        const sh = nearestSeg(pt), h = sh && sh.dist < R0 * 2.6 ? { c: sh.c, seg: sh.seg } : null;
+        const same = (h && E.hov && h.c === E.hov.c && h.seg[0] === E.hov.seg[0]) || (!h && !E.hov);
+        if (!same) { E.hov = h; render(); }
+      } else if (E.hov) { E.hov = null; render(); }
+      return;
+    }
+    if (d.kind === 'pan') {
+      const upp = viewScale();
+      E.view = { ...d.v0, x: d.v0.x - (ev.clientX - d.sx) * upp, y: d.v0.y - (ev.clientY - d.sy) * upp };
+      render(); return;
+    }
+    if (d.kind === 'w') { W().width = Math.max(0, pt[0]); render(); return; }
+    if (d.kind === 'move') { doMove(pt, ev.shiftKey); return; }
+    if (d.kind === 'marq' || d.kind === 'rect' || d.kind === 'ellipse' || d.kind === 'crop') {
+      d.cur = pt; d.square = d.kind !== 'crop' && ev.shiftKey;
+      if (d.kind === 'marq') {
+        const x0 = Math.min(d.start[0], pt[0]), x1 = Math.max(d.start[0], pt[0]), y0 = Math.min(d.start[1], pt[1]), y1 = Math.max(d.start[1], pt[1]);
+        E.sel = new Set(d.add ? d.prev : []);
+        W().contours.forEach((c, ci) => lockedCi(ci) || c.forEach((p, pi) => { if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) E.sel.add(key(ci, pi)); }));
+      }
+      render();
+    }
+  });
+  function endDrag(ev) {
+    if (!E) return;
+    if (ev && ev.pointerType === 'touch') { E.touches.delete(ev.pointerId); if (E.drag && E.drag.kind === 'pinch') { if (E.touches.size < 2) E.drag = null; return; } }
+    const d = E.drag; E.drag = null; E.snapY = null;
+    canvas.classList.remove('panning');
+    if (!d) return;
+    if ((d.kind === 'rect' || d.kind === 'ellipse') && d.cur) {
+      const [x0, y0, x1, y1] = dragBox(d);
+      if (x1 - x0 > 2 && y1 - y0 > 2) {
+        push();
+        W().contours.push(d.kind === 'ellipse' ? ellipseContour(x0, y0, x1, y1) : [[x0, y0, 'on'], [x0, y1, 'on'], [x1, y1, 'on'], [x1, y0, 'on']]);
+        layerName(d.kind === 'ellipse' ? 'Дугуй' : 'Дөрвөлжин');
+        const ci = W().contours.length - 1; selectContour(ci); fixDirs();
+        setTool('move');
+      }
+    }
+    if (d.kind === 'crop' && d.cur) cropTo(dragBox(d));
+    if (d.kind === 'move' && d.pushed) fixDirs();
+    render();
+  }
+  // keep only what lies inside the box, of the selected shapes (or of all of them)
+  function cropTo([x0, y0, x1, y1]) {
+    if (x1 - x0 < 2 || y1 - y0 < 2) return;
+    const cs = W().contours;
+    let S = fullContours();
+    if (!S.length) S = [...new Set([...E.sel].map(k => unkey(k)[0]))];
+    if (!S.length) S = cs.map((_, i) => i).filter(i => !lockedCi(i));
+    if (!S.length) return;
+    const box = [[x0, y0, 'on'], [x1, y0, 'on'], [x1, y1, 'on'], [x0, y1, 'on']];
+    let res;
+    try { res = BOOL.intersect(S.map(i => cs[i]), [box]); } catch (e) { $('edHint').textContent = 'Энэ дүрсүүд дээр тайрч чадсангүй.'; return; }
+    push();
+    const used = new Set(S), keep = cs.filter((_, i) => !used.has(i));
+    const srcL = new Set(S.map(i => layerOf.get(cs[i])));
+    if (srcL.size === 1) E.layerTo = [...srcL][0]; else layerName('Тайрсан');
+    W().contours = keep.concat(res);
+    E.sel = new Set(); for (let ci = keep.length; ci < W().contours.length; ci++) selectContour(ci, true);
+    fixDirs(); setTool('move');
+    $('edHint').textContent = res.length ? 'Тайрлаа — үлдсэн хэсэг сонгогдсон байгаа тул чирж байранд нь тавина уу. Буцаах бол Ctrl+Z.' : 'Хүрээн дотор юу ч байсангүй.';
+  }
+  svgEl.addEventListener('pointerup', endDrag);
+  svgEl.addEventListener('pointercancel', endDrag);
+  svgEl.addEventListener('dblclick', ev => {
+    if (!E || E.tool !== 'move') return;
+    const pt = fontPt(ev), b = nearestSeg(pt);
+    if (!b || b.dist > R0 * 4) return;
+    push();
+    const i = splitAt(b.c, b.seg, Math.min(0.98, Math.max(0.02, b.t)));
+    E.sel = new Set([key(b.c, i)]); render();
+  });
+  canvas.addEventListener('wheel', ev => {
+    if (!E) return;
+    ev.preventDefault();
+    const pt = fontPt(ev);
+    const dy = ev.deltaMode === 1 ? ev.deltaY * 16 : ev.deltaY;
+    zoomAt(Math.exp(-dy * (ev.ctrlKey ? 0.01 : 0.0022)), pt[0], pt[1]);
+  }, { passive: false });
+
+  // ----- actions -----
+  function closeDraft() {
+    const A = E.draft || [];
+    const curved = A.some(a => a.hout);
+    if (A.length < (curved ? 2 : 3)) return;
+    push();
+    const c = [], R = v => Math.round(v);
+    A.forEach((a, i) => {
+      if (i > 0) { const b = A[i - 1]; if (b.hout || a.hin) c.push([R((b.hout || b.p)[0]), R((b.hout || b.p)[1]), 'c'], [R((a.hin || a.p)[0]), R((a.hin || a.p)[1]), 'c']); }
+      c.push([R(a.p[0]), R(a.p[1]), 'on']);
+    });
+    const l = A[A.length - 1], f = A[0]; // closing segment back to the first point
+    if (l.hout || f.hin) c.push([R((l.hout || l.p)[0]), R((l.hout || l.p)[1]), 'c'], [R((f.hin || f.p)[0]), R((f.hin || f.p)[1]), 'c']);
+    W().contours.push(c); layerName('Зурсан дүрс');
+    selectContour(W().contours.length - 1); fixDirs();
+    setTool('move'); render();
+  }
+  function del() {
+    if (!E.sel.size) return;
+    push();
+    const byC = new Map();
+    E.sel.forEach(k => { const [ci, pi] = unkey(k); if (!byC.has(ci)) byC.set(ci, new Set()); byC.get(ci).add(pi); });
+    const cs = W().contours, remove = new Set();
+    byC.forEach((ps, ci) => {
+      const c = cs[ci];
+      if (ps.size === c.length) { remove.add(ci); return; }
+      const drop = new Set(), sg = segs(c);
+      ps.forEach(i => {
+        if (c[i][2] === 'on') { drop.add(i); const s = sg.find(([a]) => a === i); if (s) s[1].forEach(j => drop.add(j)); }
+        else { const s = sg.find(([, offs]) => offs.includes(i)); if (s) s[1].forEach(j => drop.add(j)); }
+      });
+      const rest = c.filter((_, j) => !drop.has(j));
+      if (rest.filter(q => q[2] === 'on').length < 2) remove.add(ci); else { layerOf.set(rest, layerOf.get(c)); cs[ci] = rest; }
+    });
+    W().contours = cs.filter((_, ci) => !remove.has(ci));
+    E.sel = new Set(); render();
+  }
+  function fullContours() {
+    return [...new Set([...E.sel].map(k => unkey(k)[0]))].filter(ci => W().contours[ci].every((_, pi) => E.sel.has(key(ci, pi))));
+  }
+  function copySel() {
+    let cis = fullContours();
+    if (!cis.length) cis = [...new Set([...E.sel].map(k => unkey(k)[0]))];
+    if (cis.length) CLIP = cis.map(ci => clone(W().contours[ci]));
+    return cis.length;
+  }
+  function paste(off) {
+    if (!CLIP) return;
+    push();
+    const start = W().contours.length;
+    CLIP.forEach(c => W().contours.push(c.map(p => [p[0] + off, p[1] - off, p[2]])));
+    layerName(off ? 'Хувилсан' : 'Буулгасан');
+    E.sel = new Set(); for (let ci = start; ci < W().contours.length; ci++) selectContour(ci, true);
+    fixDirs(); render();
+  }
+  function duplicate() { const keep = CLIP; if (copySel()) paste(Math.round(M().upm * 0.03)); CLIP = keep; }
+  function boolOp(kind) {
+    const cs = W().contours;
+    let S = fullContours();
+    if (!S.length) S = [...new Set([...E.sel].map(k => unkey(k)[0]))];
+    if (!S.length || cs.length < 2) return;
+    S.sort((a, b) => a - b);
+    let base, cut;
+    if (kind === 'sub') { cut = [S[S.length - 1]]; base = S.length > 1 ? S.slice(0, -1) : cs.map((_, i) => i).filter(i => i !== cut[0]); }
+    else { base = S.length > 1 ? S : cs.map((_, i) => i); cut = []; }
+    const used = new Set(base.concat(cut));
+    const A = base.map(i => cs[i]), B = cut.map(i => cs[i]);
+    let res;
+    try { res = kind === 'sub' ? BOOL.subtract(A, B) : BOOL.union(A, B); } catch (e) { $('edHint').textContent = 'Энэ дүрсүүд дээр хийж чадсангүй.'; return; }
+    push();
+    const keep = cs.filter((_, i) => !used.has(i));
+    const srcL = new Set([...used].map(i => layerOf.get(cs[i])));
+    if (srcL.size === 1) E.layerTo = [...srcL][0]; else layerName(kind === 'sub' ? 'Хассан' : 'Нэгтгэсэн');
+    W().contours = keep.concat(res);
+    E.sel = new Set(); for (let ci = keep.length; ci < W().contours.length; ci++) selectContour(ci, true);
+    fixDirs(); render();
+    $('edHint').textContent = kind === 'sub' ? 'Хаслаа. Буцаах бол Ctrl+Z.' : 'Нэгтгэлээ. Буцаах бол Ctrl+Z.';
+  }
+  function toCurve() {
+    const sel = [...E.sel].map(unkey); if (sel.length !== 1) return;
+    const [ci, i] = sel[0], c = W().contours[ci], s = segs(c).find(([a, offs]) => a === i && !offs.length);
+    if (!s) return;
+    push();
+    const P = c[s[0]], Q = c[s[2]], R = v => [Math.round(v[0]), Math.round(v[1])];
+    c.splice(i + 1, 0, [...R(lerp(P, Q, 1 / 3)), 'c'], [...R(lerp(P, Q, 2 / 3)), 'c']);
+    E.sel = new Set([key(ci, i + 1)]); render();
+  }
+  function nudge(dx, dy) {
+    if (!E.sel.size) return;
+    push(); beginMove([0, 0]); const d = E.drag; E.drag = null;
+    const cs = W().contours; d.orig.forEach((o, k) => { const [ci, pi] = unkey(k); cs[ci][pi][0] = o[0] + dx; cs[ci][pi][1] = o[1] + dy; });
+    render();
+  }
+  $('tMove').onclick = () => { setTool('move'); render(); };
+  $('tAdd').onclick = () => { setTool('add'); render(); };
+  function toggleShapeMenu(open) {
+    const m = $('shapeMenu'); open = open == null ? m.hidden : open;
+    m.hidden = !open; $('tDraw').setAttribute('aria-expanded', open);
+    if (open) (m.querySelector('[aria-checked=true]') || m.querySelector('button')).focus();
+  }
+  $('tDraw').onclick = e => { e.stopPropagation(); toggleShapeMenu(); };
+  document.querySelectorAll('#shapeMenu [data-shape]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); toggleShapeMenu(false);
+    setTool(b.dataset.shape); E.sel = new Set(); render();
+  });
+  document.addEventListener('click', () => { if (!$('shapeMenu').hidden) toggleShapeMenu(false); });
+  $('tDel').onclick = del;
+  $('tCrop').onclick = () => { setTool(E.tool === 'crop' ? 'move' : 'crop'); render(); };
+  // ----- take shapes from another letter -----
+  // every drawable character of the font, in groups
+  const isBlank = c => c < 0x21 || (c >= 0x7F && c <= 0xA0) || c === 0xAD || (c >= 0x2000 && c <= 0x200F) || (c >= 0x2028 && c <= 0x202F)
+    || (c >= 0x205F && c <= 0x206F) || c === 0x3000 || (c >= 0xFE00 && c <= 0xFE0F) || c === 0xFEFF || (c >= 0xE000 && c <= 0xF8FF);
+  function charGroups(cps) {
+    const G = [['Том латин', []], ['Жижиг латин', []], ['Тоо', []], ['Кирилл', []], ['Цэг таслал, тэмдэгт', []], ['Латин нэмэлт үсэг', []], ['Бусад', []]];
+    cps.forEach(c => {
+      if (isBlank(c)) return;
+      const i = c >= 0x41 && c <= 0x5A ? 0 : c >= 0x61 && c <= 0x7A ? 1 : c >= 0x30 && c <= 0x39 ? 2 : c >= 0x0400 && c <= 0x052F ? 3
+        : c < 0x80 || (c >= 0xA1 && c <= 0xBF) || c === 0xD7 || c === 0xF7 || (c >= 0x2010 && c <= 0x2BFF) ? 4
+        : (c >= 0xC0 && c <= 0x024F) || (c >= 0x1E00 && c <= 0x1EFF) ? 5 : 6;
+      G[i][1].push(c);
+    });
+    G[6][1] = G[6][1].slice(0, 600);
+    return G.filter(g => g[1].length);
+  }
+  function fillChars(m, groups, pick, extraClass) {
+    groups.forEach(([name, list]) => {
+      m.appendChild(document.createElement('b')).textContent = name;
+      const g = document.createElement('div'); g.className = 'fg';
+      list.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = String.fromCodePoint(c);
+        b.title = 'U+' + c.toString(16).toUpperCase().padStart(4, '0'); b.dataset.cp = c;
+        if (currentFace) b.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
+        if (extraClass && extraClass(c)) b.classList.add('on');
+        b.onclick = e => { e.stopPropagation(); pick(c); };
+        g.appendChild(b);
+      });
+      m.appendChild(g);
+    });
+  }
+  function fromLetters() {
+    const m = $('fromMenu'); m.innerHTML = '';
+    m.appendChild(document.createElement('p')).textContent = 'Сонгосон үсгийн хэлбэр энэ үсэг дээр нэмэгдэнэ. Дараа нь «Тайрах»-аар хэрэгтэй хэсгийг нь үлдээгээд, чирж байранд нь тавина.';
+    fillChars(m, charGroups(E.allCps.filter(c => c !== E.cp)), c => { toggleFrom(false); takeFrom(c); });
+  }
+  // ----- open any other character of the font for editing -----
+  function moreLetters(q) {
+    const m = $('moreMenu');
+    let list = E.allCps.filter(c => !E.cps.includes(c));
+    if (q) { const want = new Set([...q].map(ch => ch.codePointAt(0))); const hex = /^(u\+)?[0-9a-f]{2,6}$/i.test(q.trim()) ? parseInt(q.trim().replace(/^u\+/i, ''), 16) : null;
+      list = list.filter(c => want.has(c) || c === hex); }
+    [...m.querySelectorAll('b,.fg,.none')].forEach(n => n.remove());
+    const groups = charGroups(list);
+    if (!groups.length) { const n = m.appendChild(document.createElement('p')); n.className = 'none'; n.textContent = q ? 'Ийм тэмдэгт фонтод алга.' : 'Бүх тэмдэгт аль хэдийн нээлттэй байна.'; return; }
+    fillChars(m, groups, c => { toggleMore(false); addExtra(c); });
+  }
+  function toggleMore(open) {
+    const m = $('moreMenu'); open = open == null ? m.hidden : open;
+    if (open) {
+      m.innerHTML = '';
+      m.appendChild(document.createElement('p')).textContent = 'Фонтын бусад тэмдэгтийг (латин, тоо, цэг таслал…) энд нээж засна. Засвар чинь татах фонтод орно.';
+      const s = m.appendChild(document.createElement('input')); s.type = 'search'; s.placeholder = 'Тэмдэгт бичиж хайх (жишээ нь: & @ 7 Ä)';
+      s.oninput = () => moreLetters(s.value);
+      s.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { toggleMore(false); $('edMore').focus(); } if (e.key === 'Enter') { const b = m.querySelector('.fg button'); if (b) b.click(); } };
+      moreLetters('');
+    }
+    m.hidden = !open; $('edMore').setAttribute('aria-expanded', open);
+    if (open) m.querySelector('input').focus();
+  }
+  function addExtra(cp) {
+    if (!extraCps.includes(cp)) extraCps.push(cp);
+    if (!E.cps.includes(cp)) E.cps.push(cp);
+    E.present.add(cp);
+    selectLetter(cp);
+    $('edHint').textContent = '«' + String.fromCodePoint(cp) + '» тэмдэгтийг нээлээ. Зассан хэлбэр чинь татах фонтод орно.';
+  }
+  $('edMore').onclick = e => { e.stopPropagation(); toggleMore(); };
+  $('moreMenu').addEventListener('click', e => e.stopPropagation());
+  $('moreMenu').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleMore(false); $('edMore').focus(); } });
+  document.addEventListener('click', () => { if (!$('moreMenu').hidden) toggleMore(false); });
+  // ----- mirror and rotate the selected shapes -----
+  function transformTargets() {
+    let cis = fullContours();
+    if (!cis.length) cis = [...new Set([...E.sel].map(k => unkey(k)[0]))];
+    return cis.filter(ci => !lockedCi(ci));
+  }
+  function transformSel(f, what) {
+    const cis = transformTargets();
+    if (!cis.length) { $('edHint').textContent = 'Эхлээд дүрсээ сонго (дүрс дээр дарах эсвэл хүрээгээр чирэх).'; return; }
+    push();
+    const cs = W().contours;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    cis.forEach(ci => cs[ci].forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    cis.forEach(ci => cs[ci].forEach(q => { const r = f(q[0] - cx, q[1] - cy); q[0] = Math.round(cx + r[0]); q[1] = Math.round(cy + r[1]); }));
+    fixDirs(); render();
+    $('edHint').textContent = what;
+  }
+  const flipH = () => transformSel((x, y) => [-x, y], 'Хэвтээ толин тусгал хийлээ.');
+  const flipV = () => transformSel((x, y) => [x, -y], 'Босоо толин тусгал хийлээ.');
+  function rotateSel(deg) {
+    deg = Number(deg); if (!isFinite(deg) || !deg) return;
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    transformSel((x, y) => [x * c + y * s, -x * s + y * c], Math.round(deg * 10) / 10 + '° эргүүллээ.');
+  }
+  function toggleRot(open) {
+    const m = $('rotMenu'); open = open == null ? m.hidden : open;
+    m.hidden = !open; $('tRot').setAttribute('aria-expanded', open);
+    if (open) m.querySelector('button').focus();
+  }
+  $('tFlipH').onclick = flipH;
+  $('tFlipV').onclick = flipV;
+  $('tRot').onclick = e => { e.stopPropagation(); toggleRot(); };
+  $('rotMenu').addEventListener('click', e => e.stopPropagation());
+  document.querySelectorAll('#rotMenu [data-rot]').forEach(b => b.onclick = () => { toggleRot(false); rotateSel(b.dataset.rot); });
+  $('rotGo').onclick = () => { toggleRot(false); rotateSel($('rotDeg').value); };
+  $('rotDeg').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('rotGo').click(); if (e.key === 'Escape') { toggleRot(false); $('tRot').focus(); } };
+  $('rotMenu').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleRot(false); $('tRot').focus(); } });
+  document.addEventListener('click', () => { if (!$('rotMenu').hidden) toggleRot(false); });
+  function toggleFrom(open) {
+    const m = $('fromMenu'); open = open == null ? m.hidden : open;
+    if (open) fromLetters();
+    m.hidden = !open; $('tFrom').setAttribute('aria-expanded', open);
+    if (open) { const f = m.querySelector('button'); if (f) f.focus(); }
+  }
+  function takeFrom(cp) {
+    const o = pyOutline(cp);
+    if (!o || o.missing || !o.contours.length) { $('edHint').textContent = '«' + String.fromCodePoint(cp) + '» үсэг энэ фонтод алга.'; return; }
+    push();
+    const start = W().contours.length;
+    o.contours.forEach(c => W().contours.push(c.map(p => [p[0], p[1], p[2]])));
+    layerName('«' + String.fromCodePoint(cp) + '» үсгээс');
+    E.sel = new Set(); for (let ci = start; ci < W().contours.length; ci++) selectContour(ci, true);
+    fixDirs(); setTool('crop'); render();
+    $('edHint').textContent = '«' + String.fromCodePoint(cp) + '»-г нэмлээ (сонгогдсон). Одоо үлдээх хэсгээ хүрээгээр чирж тэмдэглэ — бусад нь арилна.';
+  }
+  $('tFrom').onclick = e => { e.stopPropagation(); toggleFrom(); };
+  $('fromMenu').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleFrom(false); $('tFrom').focus(); } });
+  document.addEventListener('click', e => { if (!$('fromMenu').hidden && !$('fromMenu').contains(e.target)) toggleFrom(false); });
+  $('tDup').onclick = duplicate;
+  $('tUnite').onclick = () => boolOp('union');
+  $('tSub').onclick = () => boolOp('sub');
+  $('tCurve').onclick = toCurve;
+  $('tUndo').onclick = undo;
+  $('tRedo').onclick = redo;
+  $('zIn').onclick = () => zoomCenter(1.25);
+  $('zOut').onclick = () => zoomCenter(0.8);
+  $('zFit').onclick = () => { fitView(); render(); };
+  $('tReset').onclick = () => { push(); const m = M(); W().width = m.width; W().contours = clone(m.contours); E.sel = new Set(); render(); };
+  function upOf(cp) { return cp >= 0x0430 && cp <= 0x044F ? cp - 0x20 : cp === 0x0451 ? 0x0401 : cp === 0x04E9 ? 0x04E8 : cp === 0x04AF ? 0x04AE : cp; }
+  function isGenerated(cp) {
+    const up = upOf(cp);
+    if (up === 0x04E8 || up === 0x04AE) return true;
+    const l = info && info.suggest && info.suggest.letters.find(x => x.cp === up);
+    return !!(l && !l.has) || !!fauxMap()[String.fromCodePoint(up)];
+  }
+  $('edHow').onclick = () => howFor(upOf(E.cp));
+  $('edHelpBtn').onclick = () => { const h = $('edHelp'), open = h.hidden; h.hidden = !open; $('edHelpBtn').setAttribute('aria-expanded', open); };
+  function closeEditor() { $('edModal').hidden = true; $('edHelp').hidden = true; $('moreMenu').hidden = true; $('rotMenu').hidden = true; $('fromMenu').hidden = true; $('edHelpBtn').setAttribute('aria-expanded', false); E = null; if (lastEdFocus && lastEdFocus.focus) lastEdFocus.focus(); }
+  $('edCancel').onclick = closeEditor;
+  $('edSave').onclick = () => {
+    if (E && E.tool === 'draw' && E.draft && E.draft.length) closeDraft(); // keep a shape that wasn't closed yet
+    let changed = false;
+    Object.entries(E.work).forEach(([cp, w]) => {
+      if (!w.touched) return;
+      changed = true;
+      const same = JSON.stringify(w.contours) === JSON.stringify(E.base[cp].contours) && w.width === E.base[cp].width;
+      const hasHidden = w.layers && w.layers.some(l => l.hidden);
+      if (same && !hasHidden) delete edits[cp];
+      else { edits[cp] = { width: Math.round(w.width), contours: w.contours, lay: JSON.parse(JSON.stringify({ layers: w.layers, lid: w.contours.map(c => layerOf.get(c) || null), stash: w.stash })) }; }
+    });
+    closeEditor();
+    if (changed) { regenerate(); msg('Засварыг хадгаллаа. Татахад таны зурсан хэлбэр орно.'); }
+  };
+  document.addEventListener('keydown', ev => {
+    if (!E || $('edModal').hidden || !$('howModal').hidden) return;
+    const k = ev.key, mod = ev.ctrlKey || ev.metaKey, lk = k.toLowerCase();
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
+    if (k === ' ' && !E.space) { E.space = true; canvas.classList.add('pan'); ev.preventDefault(); return; }
+    if (mod && lk === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
+    if (mod && lk === 'y') { ev.preventDefault(); redo(); return; }
+    if (mod && lk === 'a') { ev.preventDefault(); E.sel = new Set(); W().contours.forEach((_, ci) => lockedCi(ci) || selectContour(ci, true)); render(); return; }
+    if (mod && lk === 'c') { if (copySel()) { ev.preventDefault(); $('edHint').textContent = 'Хууллаа. Ctrl+V дарж энэ эсвэл өөр үсэгт буулгана.'; } return; }
+    if (mod && lk === 'v') { if (CLIP) { ev.preventDefault(); paste(0); } return; }
+    if (mod && lk === 'd') { ev.preventDefault(); duplicate(); return; }
+    if (k === 'Escape') {
+      ev.preventDefault();
+      if (!$('edHelp').hidden) { $('edHelpBtn').click(); return; }
+      if (!$('shapeMenu').hidden) { toggleShapeMenu(false); $('tDraw').focus(); return; }
+      if (!$('rotMenu').hidden) { toggleRot(false); $('tRot').focus(); return; }
+      if (!$('moreMenu').hidden) { toggleMore(false); $('edMore').focus(); return; }
+      if (E.tool === 'draw' && E.draft && E.draft.length) { E.draft = []; E.hover = null; render(); return; }
+      if (E.tool !== 'move') { setTool('move'); render(); return; }
+      if (E.sel.size) { E.sel = new Set(); render(); return; }
+      closeEditor(); return;
+    }
+    if (k === 'Enter' && E.tool === 'draw') { ev.preventDefault(); closeDraft(); return; }
+    if ((k === 'Delete' || k === 'Backspace') && E.sel.size) { ev.preventDefault(); del(); return; }
+    const dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+    if (dirs[k] && E.sel.size) { ev.preventDefault(); const s = ev.shiftKey ? 10 : 1; nudge(dirs[k][0] * s, dirs[k][1] * s); return; }
+    if (mod || ev.altKey) return;
+    if (ev.shiftKey && lk === 'h') { ev.preventDefault(); flipH(); return; }
+    if (ev.shiftKey && lk === 'v') { ev.preventDefault(); flipV(); return; }
+    if ((ev.code === 'BracketLeft' || ev.code === 'BracketRight') && E.sel.size) {
+      ev.preventDefault(); const st = ev.shiftKey ? 1 : 15; rotateSel(ev.code === 'BracketRight' ? st : -st); return; }
+    const tools = { v: 'move', a: 'add', p: 'draw', r: 'rect', o: 'ellipse', k: 'crop' };
+    if (tools[lk]) { ev.preventDefault(); setTool(tools[lk]); if (lk === 'p') E.sel = new Set(); render(); return; }
+    if (k === '+' || k === '=') { ev.preventDefault(); zoomCenter(1.25); return; }
+    if (k === '-' || k === '_') { ev.preventDefault(); zoomCenter(0.8); return; }
+    if (k === '0') { ev.preventDefault(); fitView(); render(); }
+  });
+  document.addEventListener('keyup', ev => { if (E && ev.key === ' ') { E.space = false; canvas.classList.remove('pan'); } });
+  window.addEventListener('resize', () => { if (E) render(); });
+  $('edLetters').addEventListener('wheel', ev => { // mouse wheel scrolls the letter row sideways
+    const box = $('edLetters');
+    if (box.scrollWidth <= box.clientWidth) return;
+    const d = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY;
+    if (!d) return;
+    ev.preventDefault();
+    box.scrollLeft += ev.deltaMode === 1 ? d * 36 : d;
+  }, { passive: false });
+  $('editBtn').onclick = () => openEditor(0x04E8);
+  document.querySelectorAll('.tiles .tile').forEach(t => t.addEventListener('click', () => openEditor(t.querySelector('.g').textContent.codePointAt(0))));
+  document.querySelectorAll('.tiles .tile').forEach(t => {
+    const cp = t.querySelector('.g').textContent.codePointAt(0);
+    const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'howi big'; hb.textContent = '?';
+    hb.title = 'Хэрхэн үүсгэснийг харах'; hb.setAttribute('aria-label', String.fromCodePoint(cp) + ' үсгийг хэрхэн үүсгэснийг харах');
+    hb.onclick = e => { e.stopPropagation(); howFor(upOf(cp)); };
+    t.appendChild(hb);
+  });
+
+  // ----- download counter (private: counted, never shown) -----
+  function countDownload(ext) {
+    try { fetch('/api/download', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ext }), keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+
+  // ----- download -----
+  let downloadsP;
+  try { downloadsP = window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null); }
+  catch (e) { downloadsP = Promise.resolve(null); }
+
+  // ----- the public font library: offered after a download -----
+  let libBytes = null, libFocus = null;
+  function libChanges() {
+    const fx = fauxMap(), had = new Set(((info.suggest && info.suggest.letters) || []).filter(l => l.has).map(l => l.cp));
+    let ups;
+    if (mode === 'ou') ups = [0x04E8, 0x04AE].filter(cp => !info.has || !info.has[String.fromCodePoint(cp)] || overwrite);
+    else ups = [...ALPHA].map(c => c.codePointAt(0)).filter(cp => !had.has(cp) || fx[String.fromCodePoint(cp)]);
+    const how = {};
+    ups.forEach(up => { const d = howData(up); how[String.fromCodePoint(up)] = { src: d.srcs, text: d.text }; });
+    if (fixCtx) return { mode, family: info.family, style: info.style, fix: true, added: '',
+                         edited: Object.keys(activeEdits()).map(cp => String.fromCodePoint(+cp)).join(''), faux: '', how: {} };
+    return { mode, family: info.family, style: info.style, added: ups.map(cp => String.fromCodePoint(cp)).join(''),
+             edited: Object.keys(activeEdits()).map(cp => String.fromCodePoint(+cp)).join(''), faux: info.fauxFound || '', how };
+  }
+  function offerLibrary(bytes) {
+    libBytes = bytes; libFocus = document.activeElement;
+    const fx = !!fixCtx;
+    $('libTitle').textContent = fx ? 'Засвараа Фонт санд илгээх үү?' : 'Фонт санд хадгалах уу?';
+    $('libLead').innerHTML = fx ? 'Таны засвар «<b></b>» фонтын шинэ хувилбар болж нэмэгдэнэ. Анхны хувилбар хэвээр үлдэнэ.'
+      : 'Засварласан фонтоо <a href="/fontsan/" target="_blank" style="color:var(--accent)">Фонт сан</a>-д нийтэлбэл бусад хүмүүс харж, татаж, сэтгэгдэл үлдээж болно.';
+    if (fx) $('libLead').querySelector('b').textContent = fixCtx.title || '';
+    $('libLicText').textContent = fx ? 'Би энэ засварыг өөрөө хийсэн бөгөөд Фонт санд нийтлэхийг зөвшөөрч байна.'
+      : 'Энэ фонтыг өөрчилж, бусдад түгээх эрх надад байгаа. Лиценз нь зөвшөөрдөг (жишээ нь SIL Open Font License, эсвэл миний өөрийн фонт).';
+    $('libNote').placeholder = fx ? 'Юуг яаж зассан бэ…' : 'Юу зассан, ямар зорилгоор…';
+    $('libYes').textContent = fx ? 'Засвараа илгээх' : 'Фонт санд хадгалах';
+    $('libDone').hidden = true; $('libModal').classList.remove('closing'); clearTimeout(libTimer); $('libNo').textContent = 'Үгүй';
+    $('libMsg').textContent = ''; $('libYes').disabled = !$('libLic').checked || $('libNick').value.trim().length < 2;
+    try { const n = localStorage.getItem('ou-nick'); if (n && !$('libNick').value) $('libNick').value = n; } catch (e) {}
+    $('libYes').disabled = !$('libLic').checked || $('libNick').value.trim().length < 2;
+    $('libModal').hidden = false; $('libNick').focus();
+  }
+  let libTimer = 0;
+  function closeLib() { clearTimeout(libTimer); $('libModal').classList.remove('closing'); $('libModal').hidden = true; if (libFocus && libFocus.focus) libFocus.focus(); }
+  const libValid = () => { $('libYes').disabled = !$('libLic').checked || $('libNick').value.trim().length < 2; };
+  $('libNick').addEventListener('input', libValid); $('libLic').addEventListener('change', libValid);
+  $('libNo').onclick = closeLib;
+  $('libModal').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeLib(); } });
+  $('libModal').addEventListener('click', e => { if (e.target === $('libModal')) closeLib(); });
+  // one key per browser: fonts saved with it can later be edited or removed from this browser
+  function ownerKey() {
+    let k = '';
+    try { k = localStorage.getItem('ou-owner') || ''; } catch (e) {}
+    if (k.length < 16) {
+      k = (crypto.randomUUID ? crypto.randomUUID() + '-' + crypto.randomUUID() : String(Math.random()).slice(2) + Date.now() + String(Math.random()).slice(2));
+      try { localStorage.setItem('ou-owner', k); } catch (e) {}
+    }
+    return k;
+  }
+  function libCelebrate(text, href) {
+    const d = $('libDone');
+    d.querySelectorAll('.cf').forEach(n => n.remove());
+    $('libDoneText').textContent = text;
+    const cols = ['#2f54eb', '#ff8c5a', '#22c55e', '#f5b400', '#e5484d', '#7b93ff'];
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement('i'); c.className = 'cf';
+      const a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 140;
+      c.style.background = cols[i % cols.length];
+      c.style.setProperty('--dx', Math.cos(a) * r + 'px'); c.style.setProperty('--dy', Math.sin(a) * r + 40 + 'px');
+      c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); c.style.animationDelay = (Math.random() * .12) + 's';
+      d.appendChild(c);
+    }
+    d.querySelector('.ldbar i').style.animation = 'none'; void d.offsetWidth; d.querySelector('.ldbar i').style.animation = '';
+    d.hidden = false;
+    libTimer = setTimeout(() => {
+      $('libModal').classList.add('closing');
+      libTimer = setTimeout(() => { closeLib(); $('libDone').hidden = true; libToast(href); }, 340);
+    }, 2600);
+  }
+  function libToast(href) {
+    let t = $('libToast');
+    if (!t) { t = document.createElement('a'); t.id = 'libToast'; t.target = '_blank';
+      t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font:600 14px/1 Inter,sans-serif;text-decoration:none;z-index:60;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:opacity .3s, transform .3s';
+      document.body.appendChild(t); }
+    t.href = href; t.textContent = 'Фонт санд харах →'; t.style.opacity = '1';
+    clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 320); }, 6000);
+  }
+  $('libYes').onclick = async () => {
+    if (!libBytes) return;
+    $('libYes').disabled = true; $('libMsg').textContent = 'Хадгалж байна…';
+    let woff;
+    try {
+      py.globals.set('lb_js', libBytes);
+      const w = py.runPython('mnfont.to_woff(bytes(lb_js.to_py()))'); woff = bytesFromPy(w); w.destroy();
+    } catch (e) { $('libMsg').textContent = 'Хөрвүүлж чадсангүй.'; libValid(); return; }
+    if (woff.length > 1900000) { $('libMsg').textContent = 'Фонт хэт том байна (2 MB хүртэл).'; libValid(); return; }
+    const nick = $('libNick').value.trim();
+    try { localStorage.setItem('ou-nick', nick); } catch (e) {}
+    let b64 = ''; for (let i = 0; i < woff.length; i += 0x8000) b64 += String.fromCharCode.apply(null, woff.subarray(i, i + 0x8000));
+    const payload = { nickname: nick, title: fixCtx ? fixCtx.title : info.family + ' ' + info.style, note: $('libNote').value.trim(),
+                      changes: libChanges(), license: true, font: btoa(b64),
+                      src_sha: srcSha, family: info.family || '', style: info.style || '' };
+    if (fixCtx) { payload.parent_id = fixCtx.id; if (fixCtx.reqId) payload.request_id = fixCtx.reqId; }
+    payload.owner_key = ownerKey();
+    try {
+      const res = await fetch('/api/lib', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) { $('libMsg').textContent = j.error === 'rate_limited' ? 'Өнөөдөр хэт олон фонт нийтэллээ. Маргааш дахин оролдоорой.' : 'Хадгалж чадсангүй.'; libValid(); return; }
+      $('libMsg').textContent = '';
+      const wasFix = !!fixCtx;
+      libCelebrate(j.held ? 'Шалгагдсаны дараа Фонт санд гарна.' : j.duplicate ? 'Энэ фонт Фонт санд аль хэдийн байна.'
+        : wasFix ? 'Таны засвар шинэ хувилбар болж нэмэгдлээ.' : 'Таны фонт Фонт санд нэмэгдлээ.', '/fontsan/f/' + j.id);
+      if (wasFix && !j.duplicate) { $('fixSend').disabled = true; $('fixSend').textContent = 'Илгээсэн ✓'; fixCtx.reqId = null; }
+    } catch (e) { $('libMsg').textContent = 'Хадгалж чадсангүй (сүлжээ).'; libValid(); }
+  };
+
+  $('dl').addEventListener('click', async () => {
+    if (!py || !srcBytes) return;
+    $('dl').disabled = true; msg('Бэлтгэж байна…');
+    let r;
+    const family = outFamily();
+    try { r = build(family); } catch (e) { msg('Алдаа: ' + shortErr(e)); $('dl').disabled = false; return; }
+    const fam = family.replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/\s+/g, '');
+    const fontName = fam + '-' + info.style.replace(/\s+/g, '') + '.' + r.ext;
+    let filename = fontName, data = r.bytes;
+    let dl = null; try { dl = await downloadsP; } catch (e) {}
+    // inside Claude the save allowlist has no .otf, so it travels in a zip;
+    // on a normal website the .otf downloads directly
+    if (r.ext === 'otf' && dl) {
+      py.globals.set('fb_js', r.bytes); py.globals.set('fn_js', fontName);
+      const z = py.runPython('mnfont.zip_one(fn_js, bytes(fb_js.to_py()))');
+      data = bytesFromPy(z); z.destroy(); filename = fam + '.zip';
+    }
+    try {
+      if (dl) await dl.save({ filename, data: new Blob([data]) });
+      else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+        a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+      msg('Татагдлаа · ' + fontName);
+      countDownload(r.ext);
+      offerLibrary(r.bytes);
+    } catch (e) {
+      const c = e && e.code;
+      msg(c === 'declined' ? 'Цуцаллаа.' : c === 'rate_limited' ? 'Түр хүлээгээд дахин оролдоно уу.' : 'Татаж чадсангүй.');
+    } finally { $('dl').disabled = false; }
+  });
+  bootFix();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('stats'); if(!box) return;
+  fetch('/api/stats').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.fonts) return;
+    box.classList.add('on');
+    var els=box.querySelectorAll('b[data-k]'), t0=performance.now(), dur=1200;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(t){
+      var k=still?1:Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      els.forEach(function(el){ el.textContent=Math.round((d[el.dataset.k]||0)*e).toLocaleString('en-US'); });
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

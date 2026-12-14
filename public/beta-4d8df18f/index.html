@@ -335,6 +335,18 @@
   .ed .shapewrap{position:relative;display:flex}
   .ed .frommenu{position:absolute;top:calc(100% + 6px);left:0;z-index:5;background:var(--surface);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:10px;width:min(380px,86vw);max-height:300px;overflow:auto}
   .ed .frommenu[hidden]{display:none}
+  .ed .letrow{display:flex;gap:6px;align-items:flex-start}
+  .ed .letrow .letters{flex:1;min-width:0}
+  .ed .morebtn{font:600 12.5px/1 Inter,sans-serif;height:36px;padding:0 12px;border-radius:10px;border:1px dashed var(--line2);background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap}
+  .ed .morebtn:hover,.ed .morebtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+  .ed .moremenu{left:auto;right:0;width:min(420px,90vw);max-height:min(420px,60vh)}
+  .ed .moremenu input[type=search]{width:100%;box-sizing:border-box;font:500 14px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--bg);color:var(--ink);margin:0 0 8px}
+  .ed .letters button.xtra{border-color:var(--line2);font-style:normal}
+  .ed .rotmenu{min-width:220px}
+  .ed .rotmenu .rotrow{display:flex;align-items:center;gap:6px;padding:6px 8px}
+  .ed .rotmenu .rotrow input{width:70px;font:500 13px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
+  .ed .rotmenu .rotrow button{width:auto;padding:6px 10px!important;background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:8px}
+  .ed .rotmenu small{display:block;padding:4px 8px 2px;color:var(--faint);font-size:11px}
   .ed .frommenu p{font-size:12px;color:var(--soft);margin:2px 2px 8px;line-height:1.4}
   .ed .frommenu .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;margin-bottom:8px}
   .ed .frommenu .fg button{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:17px;cursor:pointer;padding:0}
@@ -556,7 +568,13 @@
       <button type="button" class="howbtn2" id="edHow" title="Програм энэ үсгийг хэрхэн үүсгэснийг харах">Хэрхэн үүсгэсэн бэ?</button>
       <button type="button" class="icon" id="edHelpBtn" aria-expanded="false" title="Товчлолууд">?</button>
     </div>
-    <div class="letters" id="edLetters" role="toolbar" aria-label="Засах үсэг"></div>
+    <div class="letrow">
+      <div class="letters" id="edLetters" role="toolbar" aria-label="Засах үсэг"></div>
+      <span class="shapewrap morewrap">
+        <button type="button" class="morebtn" id="edMore" aria-haspopup="menu" aria-expanded="false" title="Фонтын бусад тэмдэгтийг (латин, тоо, цэг таслал…) нээж засах">+ Бусад тэмдэгт</button>
+        <div class="frommenu moremenu" id="moreMenu" role="menu" aria-label="Засах тэмдэгт сонгох" hidden></div>
+      </span>
+    </div>
     <div class="tools" role="toolbar" aria-label="Хэрэгслүүд">
       <div class="seg">
         <button type="button" id="tMove" aria-pressed="true" title="Сонгох, зөөх (V)"><svg viewBox="0 0 16 16"><path d="M3 2l9 5.5-4 1 2.5 4.5-1.6.9L6.4 9.4 3 12z"/></svg>Сонгох</button>
@@ -576,6 +594,20 @@
           <div class="frommenu" id="fromMenu" role="menu" aria-label="Аль үсгээс авах" hidden></div>
         </span>
         <button type="button" id="tCrop" aria-pressed="false" title="Тайрах (K): сонгосон дүрсүүдээс чирсэн хүрээн доторх хэсгийг л үлдээнэ">✂ Тайрах</button>
+      </div>
+      <div class="seg">
+        <button type="button" id="tFlipH" disabled title="Хэвтээ толин тусгал — зүүн баруунаар нь эргүүлэх (Shift+H)"><svg viewBox="0 0 16 16"><path d="M8 1.5v13" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.6" fill="none"/><path d="M6.3 3.5 1.5 12.5h4.8z"/><path d="M9.7 3.5l4.8 9H9.7z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Толь ↔</button>
+        <button type="button" id="tFlipV" disabled title="Босоо толин тусгал — дээш доош нь эргүүлэх (Shift+V)"><svg viewBox="0 0 16 16"><path d="M1.5 8h13" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 1.6" fill="none"/><path d="M3.5 6.3l9-4.8v4.8z"/><path d="M3.5 9.7l9 4.8V9.7z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Толь ↕</button>
+        <span class="shapewrap">
+          <button type="button" id="tRot" disabled aria-haspopup="menu" aria-expanded="false" title="Эргүүлэх · [ ] — 15°, Shift+[ ] — 1°"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 1.8v4h-4z"/></svg>Эргүүлэх ▾</button>
+          <div class="shapemenu rotmenu" id="rotMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-rot="90">↻ 90° баруун тийш</button>
+            <button type="button" role="menuitem" data-rot="-90">↺ 90° зүүн тийш</button>
+            <button type="button" role="menuitem" data-rot="180">⟲ 180°</button>
+            <div class="rotrow"><input type="number" id="rotDeg" value="15" step="1" min="-360" max="360" aria-label="Эргүүлэх өнцөг (градус)"><span>°</span><button type="button" id="rotGo">Эргүүлэх</button></div>
+            <small>Гараар: [ ] — 15°, Shift + [ ] — 1°</small>
+          </div>
+        </span>
       </div>
       <div class="seg">
         <button type="button" id="tCurve" disabled title="Сонгосон цэгийн дараах шулууныг муруй болгох">⌒ Муруй</button>
@@ -626,6 +658,8 @@
         <span>Delete</span><i>устгах</i>
         <span>⊕ Нэгтгэх</span><i>сонгосон дүрсүүдийг нэг дүрс болгох</i>
         <span>⊖ Хасах</span><i>сүүлд зурсан дүрсийг бусдаас хасах (жишээ нь тэгш өнцөгт зураад хас)</i>
+        <span>Shift+H · Shift+V</span><i>сонгосныг хэвтээ · босоо толин тусгал</i>
+        <span>[ · ]</span><i>сонгосныг 15° эргүүлэх (Shift — 1°)</i>
         <span>+ · − · 0</span><i>томруулах · жижигрүүлэх · бүтэн харах</i>
         <b>Давхарга</b>
         <span>👁 · 🔒</span><i>нуух (фонтод орохгүй) · түгжих (засагдахгүй)</i>
@@ -1471,6 +1505,35 @@ def _symmetry(gs, name, slant=0.0):
     return ov / tot if tot else 0.0
 
 
+def _y_bent(font, name):
+    """True when a Y's lower part is not one upright, centred stem (e.g. a Y
+    drawn like у, with a tail sweeping left or below the baseline), so it
+    cannot stand in for Ү."""
+    ch = chr(_rev(font.getBestCmap(), name) or 0x59)
+    pieces, _ = _load(font, ch)
+    if not pieces:
+        return False
+    P = _flatP(pieces)
+    if not P:
+        return False
+    x0, y0, x1, y1 = _bbox(P)
+    W, top = x1 - x0, y1
+    if W <= 0 or top <= 0:
+        return False
+    if y0 < -0.2 * top:           # tail goes down into the descender
+        return True
+    cs = []
+    for f in (0.14, 0.24, 0.34):
+        h = _hits(P, "y", top * f)
+        if len(h) < 2:
+            return True           # no ink low down: the stem is missing
+        lo, hi = h[0], h[-1]
+        if f < 0.3 and hi - lo > 0.5 * W:   # two strokes or one long diagonal
+            return True
+        cs.append((lo + hi) / 2)
+    return max(cs) - min(cs) > 0.07 * W
+
+
 def plan_ue(font, opts=None):
     """Decide how to make Ү and ү. Returns ((kind, src), (kind, src), stats)."""
     opts = opts or {}
@@ -1486,7 +1549,7 @@ def plan_ue(font, opts=None):
         # a "Y" whose silhouette looks more like Ч than like Y is not usable
         if cY:
             sy, sc = st[key]
-            if not (sc > sy + 0.05 and sc >= 0.5):
+            if not (sc > sy + 0.05 and sc >= 0.5) and not (key == "Y" and (cV or cX) and _y_bent(font, cY)):
                 return ("copy", cY)
         if cV:
             return ("fork", cV)
@@ -3140,6 +3203,9 @@ def build(data, opts):
     if src_o:
         plan.append((0x04E9, "bar", src_o, opts.get("barL", 85), opts.get("offL", 0)))
     up, lo, st = plan_ue(font, opts)
+    if up and up[0] in ("fork", "xfork") and src_Y and opts.get("uUMode", "auto") == "auto" and _y_bent(font, src_Y):
+        _note(0x04AE, [chr(_rev(cmap, up[1]) or 86), "I"],
+              "Энэ фонтын Y нь у шиг муруй хөлтэй тул Ү-г " + chr(_rev(cmap, up[1]) or 86) + "-д I-ийн шулуун хөлийг нэмж хийлээ.")
     mapped = [] if opts.get("onlyOU") else cyr_lookalikes(font, st)
     for cp, g in ([] if opts.get("onlyOU") else found.items()):
         if cp not in cmap:
@@ -3491,6 +3557,11 @@ def glyph_outline(data, cp):
     return out
 
 
+def font_cps(data):
+    """Every character the font draws (for the editor's "other characters")."""
+    return sorted(TTFont(io.BytesIO(data)).getBestCmap())
+
+
 def present_cps(data, cps):
     cmap = TTFont(io.BytesIO(data)).getBestCmap()
     return [c for c in cps if c in cmap]
@@ -3719,7 +3790,7 @@ def font_info(data):
   const $ = id => document.getElementById(id);
   let py = null, srcBytes = null, srcName = '', info = null, faceN = 0, currentFace = null, overwrite = false;
   const BETA = true;
-  let mode = BETA ? 'all' : 'ou', edits = {}, baseBytes = null;
+  let mode = BETA ? 'all' : 'ou', edits = {}, baseBytes = null, extraCps = [];
   try { const sm = localStorage.getItem('ou-mode'); if (sm === 'ou' || sm === 'all') mode = sm; } catch (e) {}
 
   function engine(state, text) {
@@ -3753,7 +3824,7 @@ def font_info(data):
   $('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) { endFix(); loadFile(f); } e.target.value = ''; });
 
   async function loadFile(file) {
-    srcName = file.name; overwrite = false; edits = {}; baseBytes = null;
+    srcName = file.name; overwrite = false; edits = {}; baseBytes = null; extraCps = [];
     srcBytes = new Uint8Array(await file.arrayBuffer());
     msg('Уншиж байна…');
     try { await pyReady; } catch (e) { msg('Боловсруулагч ачаалагдаагүй байна. Хуудсаа дахин ачаална уу.'); return; }
@@ -3993,7 +4064,7 @@ def font_info(data):
 
   function activeEdits() {
     const e = {};
-    Object.keys(edits).forEach(k => { if (mode === 'all' || OU.includes(+k)) e[k] = edits[k]; });
+    Object.keys(edits).forEach(k => { if (mode === 'all' || OU.includes(+k) || !ALL_CPS.includes(+k)) e[k] = edits[k]; });
     return e;
   }
   function build(family) {
@@ -4479,10 +4550,13 @@ def font_info(data):
   }
   function openEditor(cp) {
     if (!py || !baseBytes) return;
-    const cps = mode === 'ou' ? OU : ALL_CPS;
+    const cps = (mode === 'ou' ? OU : ALL_CPS).slice();
+    Object.keys(edits).map(Number).filter(c => !ALL_CPS.includes(c) && !extraCps.includes(c)).forEach(c => extraCps.push(c));
+    extraCps.forEach(c => { if (!cps.includes(c)) cps.push(c); });
     py.globals.set('bb_js', baseBytes); py.globals.set('cps_js', JSON.stringify(cps));
     const present = new Set(JSON.parse(py.runPython('json.dumps(mnfont.present_cps(bytes(bb_js.to_py()), json.loads(cps_js)))')));
-    E = { cps, present, work: {}, base: {}, cp: null, tool: 'move', sel: new Set(), draft: null, drag: null,
+    const allCps = JSON.parse(py.runPython('json.dumps(mnfont.font_cps(bytes(bb_js.to_py())))'));
+    E = { cps, present, allCps, work: {}, base: {}, cp: null, tool: 'move', sel: new Set(), draft: null, drag: null,
           view: null, space: false, touches: new Map(), snapY: null };
     if (!cps.includes(cp)) cp = cps.find(c => present.has(c)) || cps[0];
     if (cp == null) { E = null; return; }
@@ -4515,6 +4589,8 @@ def font_info(data):
       if (!E.present.has(cp) && !edits[cp] && !(E.work[cp] && E.work[cp].contours.length) && !(E.present.has(cp) === false && edits[upperOf(cp)] && !E.present.has(upperOf(cp)))) { b.classList.add('miss'); b.title = 'Энэ үсэг фонтод алга — өөрөө зурж нэмж болно'; }
       b.setAttribute('aria-pressed', cp === E.cp);
       if ((E.work[cp] && E.work[cp].touched) || edits[cp]) b.classList.add('mod');
+      if (!ALL_CPS.includes(cp) && !OU.includes(cp)) { b.classList.add('xtra'); b.title = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }
+      if (currentFace && !ALL_CPS.includes(cp) && !OU.includes(cp)) b.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
       b.onclick = () => selectLetter(cp);
       box.appendChild(b);
     });
@@ -4870,6 +4946,7 @@ def font_info(data):
     else $('edRead').textContent = sel.length ? sel.length + ' цэг сонгосон' : '';
     $('tDel').disabled = !sel.length;
     $('tDup').disabled = !fullC.size;
+    $('tFlipH').disabled = $('tFlipV').disabled = $('tRot').disabled = !sel.length;
     $('tUnite').disabled = $('tSub').disabled = !E.sel.size || w.contours.length < 2;
     $('tCurve').disabled = !(sel.length === 1 && w.contours[sel[0][0]][sel[0][1]][2] === 'on' && lineAfter(sel[0][0], sel[0][1]));
     $('tUndo').disabled = !w.undo.length; $('tRedo').disabled = !w.redo.length;
@@ -5216,24 +5293,115 @@ def font_info(data):
   $('tDel').onclick = del;
   $('tCrop').onclick = () => { setTool(E.tool === 'crop' ? 'move' : 'crop'); render(); };
   // ----- take shapes from another letter -----
-  function fromLetters() {
-    const groups = [['Том латин', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], ['Жижиг латин', 'abcdefghijklmnopqrstuvwxyz'], ['Тоо', '0123456789'],
-      ['Кирилл', [...E.present].filter(c => c >= 0x0400 && c <= 0x04FF).sort((a, b) => a - b).map(c => String.fromCodePoint(c)).join('')]];
-    const m = $('fromMenu'); m.innerHTML = '';
-    m.appendChild(document.createElement('p')).textContent = 'Сонгосон үсгийн хэлбэр энэ үсэг дээр нэмэгдэнэ. Дараа нь «Тайрах»-аар хэрэгтэй хэсгийг нь үлдээгээд, чирж байранд нь тавина.';
-    groups.forEach(([name, chars]) => {
-      if (!chars) return;
+  // every drawable character of the font, in groups
+  const isBlank = c => c < 0x21 || (c >= 0x7F && c <= 0xA0) || c === 0xAD || (c >= 0x2000 && c <= 0x200F) || (c >= 0x2028 && c <= 0x202F)
+    || (c >= 0x205F && c <= 0x206F) || c === 0x3000 || (c >= 0xFE00 && c <= 0xFE0F) || c === 0xFEFF || (c >= 0xE000 && c <= 0xF8FF);
+  function charGroups(cps) {
+    const G = [['Том латин', []], ['Жижиг латин', []], ['Тоо', []], ['Кирилл', []], ['Цэг таслал, тэмдэгт', []], ['Латин нэмэлт үсэг', []], ['Бусад', []]];
+    cps.forEach(c => {
+      if (isBlank(c)) return;
+      const i = c >= 0x41 && c <= 0x5A ? 0 : c >= 0x61 && c <= 0x7A ? 1 : c >= 0x30 && c <= 0x39 ? 2 : c >= 0x0400 && c <= 0x052F ? 3
+        : c < 0x80 || (c >= 0xA1 && c <= 0xBF) || c === 0xD7 || c === 0xF7 || (c >= 0x2010 && c <= 0x2BFF) ? 4
+        : (c >= 0xC0 && c <= 0x024F) || (c >= 0x1E00 && c <= 0x1EFF) ? 5 : 6;
+      G[i][1].push(c);
+    });
+    G[6][1] = G[6][1].slice(0, 600);
+    return G.filter(g => g[1].length);
+  }
+  function fillChars(m, groups, pick, extraClass) {
+    groups.forEach(([name, list]) => {
       m.appendChild(document.createElement('b')).textContent = name;
       const g = document.createElement('div'); g.className = 'fg';
-      [...chars].forEach(ch => {
-        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = ch;
+      list.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = String.fromCodePoint(c);
+        b.title = 'U+' + c.toString(16).toUpperCase().padStart(4, '0'); b.dataset.cp = c;
         if (currentFace) b.style.fontFamily = '"' + currentFace.family + '", Inter, sans-serif';
-        b.onclick = e => { e.stopPropagation(); toggleFrom(false); takeFrom(ch.codePointAt(0)); };
+        if (extraClass && extraClass(c)) b.classList.add('on');
+        b.onclick = e => { e.stopPropagation(); pick(c); };
         g.appendChild(b);
       });
       m.appendChild(g);
     });
   }
+  function fromLetters() {
+    const m = $('fromMenu'); m.innerHTML = '';
+    m.appendChild(document.createElement('p')).textContent = 'Сонгосон үсгийн хэлбэр энэ үсэг дээр нэмэгдэнэ. Дараа нь «Тайрах»-аар хэрэгтэй хэсгийг нь үлдээгээд, чирж байранд нь тавина.';
+    fillChars(m, charGroups(E.allCps.filter(c => c !== E.cp)), c => { toggleFrom(false); takeFrom(c); });
+  }
+  // ----- open any other character of the font for editing -----
+  function moreLetters(q) {
+    const m = $('moreMenu');
+    let list = E.allCps.filter(c => !E.cps.includes(c));
+    if (q) { const want = new Set([...q].map(ch => ch.codePointAt(0))); const hex = /^(u\+)?[0-9a-f]{2,6}$/i.test(q.trim()) ? parseInt(q.trim().replace(/^u\+/i, ''), 16) : null;
+      list = list.filter(c => want.has(c) || c === hex); }
+    [...m.querySelectorAll('b,.fg,.none')].forEach(n => n.remove());
+    const groups = charGroups(list);
+    if (!groups.length) { const n = m.appendChild(document.createElement('p')); n.className = 'none'; n.textContent = q ? 'Ийм тэмдэгт фонтод алга.' : 'Бүх тэмдэгт аль хэдийн нээлттэй байна.'; return; }
+    fillChars(m, groups, c => { toggleMore(false); addExtra(c); });
+  }
+  function toggleMore(open) {
+    const m = $('moreMenu'); open = open == null ? m.hidden : open;
+    if (open) {
+      m.innerHTML = '';
+      m.appendChild(document.createElement('p')).textContent = 'Фонтын бусад тэмдэгтийг (латин, тоо, цэг таслал…) энд нээж засна. Засвар чинь татах фонтод орно.';
+      const s = m.appendChild(document.createElement('input')); s.type = 'search'; s.placeholder = 'Тэмдэгт бичиж хайх (жишээ нь: & @ 7 Ä)';
+      s.oninput = () => moreLetters(s.value);
+      s.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { toggleMore(false); $('edMore').focus(); } if (e.key === 'Enter') { const b = m.querySelector('.fg button'); if (b) b.click(); } };
+      moreLetters('');
+    }
+    m.hidden = !open; $('edMore').setAttribute('aria-expanded', open);
+    if (open) m.querySelector('input').focus();
+  }
+  function addExtra(cp) {
+    if (!extraCps.includes(cp)) extraCps.push(cp);
+    if (!E.cps.includes(cp)) E.cps.push(cp);
+    E.present.add(cp);
+    selectLetter(cp);
+    $('edHint').textContent = '«' + String.fromCodePoint(cp) + '» тэмдэгтийг нээлээ. Зассан хэлбэр чинь татах фонтод орно.';
+  }
+  $('edMore').onclick = e => { e.stopPropagation(); toggleMore(); };
+  $('moreMenu').addEventListener('click', e => e.stopPropagation());
+  $('moreMenu').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleMore(false); $('edMore').focus(); } });
+  document.addEventListener('click', () => { if (!$('moreMenu').hidden) toggleMore(false); });
+  // ----- mirror and rotate the selected shapes -----
+  function transformTargets() {
+    let cis = fullContours();
+    if (!cis.length) cis = [...new Set([...E.sel].map(k => unkey(k)[0]))];
+    return cis.filter(ci => !lockedCi(ci));
+  }
+  function transformSel(f, what) {
+    const cis = transformTargets();
+    if (!cis.length) { $('edHint').textContent = 'Эхлээд дүрсээ сонго (дүрс дээр дарах эсвэл хүрээгээр чирэх).'; return; }
+    push();
+    const cs = W().contours;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    cis.forEach(ci => cs[ci].forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    cis.forEach(ci => cs[ci].forEach(q => { const r = f(q[0] - cx, q[1] - cy); q[0] = Math.round(cx + r[0]); q[1] = Math.round(cy + r[1]); }));
+    fixDirs(); render();
+    $('edHint').textContent = what;
+  }
+  const flipH = () => transformSel((x, y) => [-x, y], 'Хэвтээ толин тусгал хийлээ.');
+  const flipV = () => transformSel((x, y) => [x, -y], 'Босоо толин тусгал хийлээ.');
+  function rotateSel(deg) {
+    deg = Number(deg); if (!isFinite(deg) || !deg) return;
+    const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    transformSel((x, y) => [x * c + y * s, -x * s + y * c], Math.round(deg * 10) / 10 + '° эргүүллээ.');
+  }
+  function toggleRot(open) {
+    const m = $('rotMenu'); open = open == null ? m.hidden : open;
+    m.hidden = !open; $('tRot').setAttribute('aria-expanded', open);
+    if (open) m.querySelector('button').focus();
+  }
+  $('tFlipH').onclick = flipH;
+  $('tFlipV').onclick = flipV;
+  $('tRot').onclick = e => { e.stopPropagation(); toggleRot(); };
+  $('rotMenu').addEventListener('click', e => e.stopPropagation());
+  document.querySelectorAll('#rotMenu [data-rot]').forEach(b => b.onclick = () => { toggleRot(false); rotateSel(b.dataset.rot); });
+  $('rotGo').onclick = () => { toggleRot(false); rotateSel($('rotDeg').value); };
+  $('rotDeg').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('rotGo').click(); if (e.key === 'Escape') { toggleRot(false); $('tRot').focus(); } };
+  $('rotMenu').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleRot(false); $('tRot').focus(); } });
+  document.addEventListener('click', () => { if (!$('rotMenu').hidden) toggleRot(false); });
   function toggleFrom(open) {
     const m = $('fromMenu'); open = open == null ? m.hidden : open;
     if (open) fromLetters();
@@ -5273,7 +5441,7 @@ def font_info(data):
   }
   $('edHow').onclick = () => howFor(upOf(E.cp));
   $('edHelpBtn').onclick = () => { const h = $('edHelp'), open = h.hidden; h.hidden = !open; $('edHelpBtn').setAttribute('aria-expanded', open); };
-  function closeEditor() { $('edModal').hidden = true; $('edHelp').hidden = true; $('edHelpBtn').setAttribute('aria-expanded', false); E = null; if (lastEdFocus && lastEdFocus.focus) lastEdFocus.focus(); }
+  function closeEditor() { $('edModal').hidden = true; $('edHelp').hidden = true; $('moreMenu').hidden = true; $('rotMenu').hidden = true; $('fromMenu').hidden = true; $('edHelpBtn').setAttribute('aria-expanded', false); E = null; if (lastEdFocus && lastEdFocus.focus) lastEdFocus.focus(); }
   $('edCancel').onclick = closeEditor;
   $('edSave').onclick = () => {
     if (E && E.tool === 'draw' && E.draft && E.draft.length) closeDraft(); // keep a shape that wasn't closed yet
@@ -5304,6 +5472,8 @@ def font_info(data):
       ev.preventDefault();
       if (!$('edHelp').hidden) { $('edHelpBtn').click(); return; }
       if (!$('shapeMenu').hidden) { toggleShapeMenu(false); $('tDraw').focus(); return; }
+      if (!$('rotMenu').hidden) { toggleRot(false); $('tRot').focus(); return; }
+      if (!$('moreMenu').hidden) { toggleMore(false); $('edMore').focus(); return; }
       if (E.tool === 'draw' && E.draft && E.draft.length) { E.draft = []; E.hover = null; render(); return; }
       if (E.tool !== 'move') { setTool('move'); render(); return; }
       if (E.sel.size) { E.sel = new Set(); render(); return; }
@@ -5314,6 +5484,10 @@ def font_info(data):
     const dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
     if (dirs[k] && E.sel.size) { ev.preventDefault(); const s = ev.shiftKey ? 10 : 1; nudge(dirs[k][0] * s, dirs[k][1] * s); return; }
     if (mod || ev.altKey) return;
+    if (ev.shiftKey && lk === 'h') { ev.preventDefault(); flipH(); return; }
+    if (ev.shiftKey && lk === 'v') { ev.preventDefault(); flipV(); return; }
+    if ((ev.code === 'BracketLeft' || ev.code === 'BracketRight') && E.sel.size) {
+      ev.preventDefault(); const st = ev.shiftKey ? 1 : 15; rotateSel(ev.code === 'BracketRight' ? st : -st); return; }
     const tools = { v: 'move', a: 'add', p: 'draw', r: 'rect', o: 'ellipse', k: 'crop' };
     if (tools[lk]) { ev.preventDefault(); setTool(tools[lk]); if (lk === 'p') E.sel = new Set(); render(); return; }
     if (k === '+' || k === '=') { ev.preventDefault(); zoomCenter(1.25); return; }
